@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sunlit Mediterranean open water in Limassol, Cyprus">
+	<defs>
+		<linearGradient id="cyprusSky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#DDF1F6" />
+			<stop offset="65%" stop-color="#F7EFE4" />
+			<stop offset="100%" stop-color="#FDEEE7" />
+		</linearGradient>
+		<linearGradient id="medSea" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#0C6E87" />
+			<stop offset="48%" stop-color="#0E7C94" />
+			<stop offset="100%" stop-color="#1E9AB3" />
+		</linearGradient>
+		<linearGradient id="limestone" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0%" stop-color="#F5EFE3" />
+			<stop offset="100%" stop-color="#E2D6C1" />
+		</linearGradient>
+	</defs>
+
+	<!-- Mediterranean sky -->
+	<rect width="800" height="205" fill="url(#cyprusSky)" />
+
+	<!-- Warm Cyprus sun -->
+	<circle cx="628" cy="96" r="56" fill="#FDEEE7" opacity="0.85" />
+	<circle cx="628" cy="96" r="34" fill="#E86A33" opacity="0.9" />
+
+	<!-- Distant Troodos coastal ridge -->
+	<path d="M0 205 Q130 165 265 186 T510 198 L510 205 Z" fill="#C9D7DC" opacity="0.7" />
+
+	<!-- Deep Aegean sea -->
+	<rect y="205" width="800" height="295" fill="url(#medSea)" />
+
+	<!-- Sun reflection path on water -->
+	<g fill="#FDEEE7" opacity="0.55">
+		<rect x="596" y="220" width="64" height="5" rx="2.5" />
+		<rect x="580" y="240" width="96" height="6" rx="3" />
+		<rect x="564" y="264" width="128" height="6" rx="3" />
+		<rect x="586" y="290" width="84" height="5" rx="2.5" />
+		<rect x="550" y="318" width="142" height="6" rx="3" />
+		<rect x="576" y="348" width="94" height="5" rx="2.5" />
+	</g>
+
+	<!-- Gentle Mediterranean swells -->
+	<g stroke="#E3F4F7" stroke-opacity="0.34" stroke-width="3" fill="none" stroke-linecap="round">
+		<path d="M40 250 q45 -10 90 0 t90 0 t90 0" />
+		<path d="M120 315 q50 -10 100 0 t100 0" />
+		<path d="M290 380 q45 -9 90 0 t90 0" />
+	</g>
+
+	<!-- Orange open-water tow buoy bobbing -->
+	<ellipse cx="268" cy="288" rx="18" ry="12" fill="#E86A33" />
+	<path d="M255 284 q13 -6 26 0" stroke="#FDEEE7" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+	<!-- Warm limestone ledge foreground -->
+	<path d="M0 412 Q210 388 430 436 T800 442 L800 500 L0 500 Z" fill="url(#limestone)" />
+	<path d="M0 412 Q210 388 430 436 T800 442" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="4" fill="none" />
+</svg>

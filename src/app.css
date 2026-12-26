@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+/* ==========================================================================
+   Lanemate Design Tokens — "Sunlit Poolside & Mediterranean Salt"
+   Source of truth: docs/design-guideline.md
+   ========================================================================== */
+
+:root {
+	--bg-canvas: #f7f6f2;
+	--bg-surface: #ffffff;
+	--bg-subtle: #efece4;
+	--border-subtle: #e3dfd5;
+
+	--ink-primary: #122026;
+	--ink-secondary: #4a5d66;
+	--ink-muted: #7a8d96;
+
+	--brand-pool: #0e7c94;
+	--brand-pool-hover: #0a6276;
+	--brand-pool-soft: #e3f4f7;
+
+	--accent-buoy: #e86a33;
+	--accent-buoy-soft: #fdeee7;
+
+	--swimmer-a: #0e7c94;
+	--swimmer-b: #d97724;
+
+	--semantic-success: #1e8e68;
+	--semantic-success-soft: #e4f5ee;
+	--semantic-warning: #c77d1a;
+	--semantic-warning-soft: #fbf0df;
+	--semantic-danger: #c93b3b;
+	--semantic-danger-soft: #fceaea;
+
+	--shadow-float: 0 8px 24px -8px rgba(18, 32, 38, 0.1);
+	--ease-buoyant: cubic-bezier(0.22, 1, 0.36, 1);
+
+	--font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+	--font-serif: 'Instrument Serif', Georgia, serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.dark {
+	--bg-canvas: #0d171c;
+	--bg-surface: #14232a;
+	--bg-subtle: #1d313b;
+	--border-subtle: #263e4a;
+
+	--ink-primary: #f2f6f7;
+	--ink-secondary: #9fb3bd;
+	--ink-muted: #6f8691;
+
+	--brand-pool: #34b3ce;
+	--brand-pool-hover: #4ac2dc;
+	--brand-pool-soft: #133640;
+
+	--accent-buoy: #f28452;
+	--accent-buoy-soft: #382319;
+
+	--swimmer-a: #34b3ce;
+	--swimmer-b: #f09543;
+
+	--semantic-success: #34b889;
+	--semantic-success-soft: #133429;
+	--semantic-warning: #e6a23c;
+	--semantic-warning-soft: #362914;
+	--semantic-danger: #e46060;
+	--semantic-danger-soft: #381a1a;
+
+	--shadow-float: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+	--font-sans: var(--font-sans);
+	--font-serif: var(--font-serif);
+	--font-mono: var(--font-mono);
+
+	--color-canvas: var(--bg-canvas);
+	--color-surface: var(--bg-surface);
+	--color-subtle: var(--bg-subtle);
+	--color-border-subtle: var(--border-subtle);
+
+	--color-ink-primary: var(--ink-primary);
+	--color-ink-secondary: var(--ink-secondary);
+	--color-ink-muted: var(--ink-muted);
+
+	--color-pool: var(--brand-pool);
+	--color-pool-hover: var(--brand-pool-hover);
+	--color-pool-soft: var(--brand-pool-soft);
+
+	--color-buoy: var(--accent-buoy);
+	--color-buoy-soft: var(--accent-buoy-soft);
+
+	--color-swimmer-a: var(--swimmer-a);
+	--color-swimmer-b: var(--swimmer-b);
+
+	--color-success: var(--semantic-success);
+	--color-success-soft: var(--semantic-success-soft);
+	--color-warning: var(--semantic-warning);
+	--color-warning-soft: var(--semantic-warning-soft);
+	--color-danger: var(--semantic-danger);
+	--color-danger-soft: var(--semantic-danger-soft);
+}
+
+html {
+	background-color: var(--bg-canvas);
+	color: var(--ink-primary);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	-webkit-tap-highlight-color: transparent;
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+	background-color: var(--bg-canvas);
+	color: var(--ink-primary);
+}
+
+.tabular-nums {
+	font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+
+@keyframes sheet-up {
+	from {
+		opacity: 0;
+		transform: translateY(28px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes crossing-ripple {
+	0% {
+		box-shadow: 0 0 0 0 rgba(14, 124, 148, 0.35);
+	}
+	70% {
+		box-shadow: 0 0 0 10px rgba(14, 124, 148, 0);
+	}
+	100% {
+		box-shadow: 0 0 0 0 rgba(14, 124, 148, 0);
+	}
+}
+
+.animate-sheet-up {
+	animation: sheet-up 260ms var(--ease-buoyant) both;
+}
+
+.animate-crossing-ripple {
+	animation: crossing-ripple 900ms var(--ease-buoyant) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animate-sheet-up,
+	.animate-crossing-ripple {
+		animation: none;
+	}
+	* {
+		transition-duration: 0.01ms !important;
+	}
+}
