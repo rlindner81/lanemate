@@ -1,144 +1,194 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sunlit Kato Paphos Mediterranean sea steps at morning">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sunlit open Mediterranean sea and rocky coastline in Paphos, Cyprus">
 	<defs>
-		<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#CBE7F0" />
-			<stop offset="52%" stop-color="#EBF3F2" />
-			<stop offset="86%" stop-color="#FBF0E4" />
-			<stop offset="100%" stop-color="#FBE5D3" />
+		<!-- Sunlit Cyprus morning sky -->
+		<linearGradient id="medSky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#9ACFE2" />
+			<stop offset="50%" stop-color="#D7EBF0" />
+			<stop offset="84%" stop-color="#F7EFE2" />
+			<stop offset="100%" stop-color="#FCE6D0" />
 		</linearGradient>
-		<radialGradient id="sunHalo" cx="76%" cy="22%" r="34%">
-			<stop offset="0%" stop-color="#FFF7EC" stop-opacity="0.95" />
-			<stop offset="35%" stop-color="#F9CFAF" stop-opacity="0.45" />
-			<stop offset="100%" stop-color="#F9CFAF" stop-opacity="0" />
+
+		<!-- Atmospheric sun halo centered directly on the sun (576, 108) -->
+		<radialGradient id="sunGlow" cx="576" cy="108" r="140" gradientUnits="userSpaceOnUse">
+			<stop offset="0%" stop-color="#FFF9EE" stop-opacity="0.92" />
+			<stop offset="32%" stop-color="#FCDDBB" stop-opacity="0.48" />
+			<stop offset="68%" stop-color="#F7C79E" stop-opacity="0.14" />
+			<stop offset="100%" stop-color="#F7C79E" stop-opacity="0" />
 		</radialGradient>
-		<linearGradient id="seaDepth" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#0B5F7A" />
-			<stop offset="32%" stop-color="#0E7C94" />
-			<stop offset="72%" stop-color="#1999B2" />
-			<stop offset="100%" stop-color="#3DB5C9" />
+
+		<!-- Luminous sun disc gradient -->
+		<radialGradient id="sunDisc" cx="50%" cy="45%" r="55%">
+			<stop offset="0%" stop-color="#FFF5E4" />
+			<stop offset="55%" stop-color="#F8C28B" />
+			<stop offset="100%" stop-color="#EC8E52" />
+		</radialGradient>
+
+		<!-- Vast open Mediterranean sea depth -->
+		<linearGradient id="openSea" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#0B5C78" />
+			<stop offset="26%" stop-color="#0E7591" />
+			<stop offset="64%" stop-color="#148DA7" />
+			<stop offset="100%" stop-color="#1FA3B8" />
 		</linearGradient>
-		<linearGradient id="shallowWater" x1="0" y1="0" x2="1" y2="1">
-			<stop offset="0%" stop-color="#5AC6D6" stop-opacity="0.55" />
+
+		<!-- Turquoise shallow cove water hugging the shore -->
+		<radialGradient id="coveShallows" cx="24%" cy="88%" r="48%">
+			<stop offset="0%" stop-color="#7EE0E8" stop-opacity="0.88" />
+			<stop offset="45%" stop-color="#3BB9CC" stop-opacity="0.52" />
 			<stop offset="100%" stop-color="#0E7C94" stop-opacity="0" />
+		</radialGradient>
+
+		<!-- Soft diffused sunlight sheen on the open sea (no hard cone edges) -->
+		<radialGradient id="seaSunSheen" cx="576" cy="238" rx="160" ry="180" r="175" gradientUnits="userSpaceOnUse">
+			<stop offset="0%" stop-color="#FFF4DF" stop-opacity="0.34" />
+			<stop offset="45%" stop-color="#FCE3C0" stop-opacity="0.14" />
+			<stop offset="100%" stop-color="#FCE3C0" stop-opacity="0" />
+		</radialGradient>
+
+		<!-- Distant headland haze -->
+		<linearGradient id="farHeadland" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#B9CDD4" />
+			<stop offset="100%" stop-color="#9BB7C1" />
 		</linearGradient>
-		<linearGradient id="limestoneTop" x1="0" y1="0" x2="1" y2="0.6">
-			<stop offset="0%" stop-color="#F8F3EA" />
-			<stop offset="100%" stop-color="#E7DAC6" />
+
+		<!-- Mid-ground Paphos limestone cliffs -->
+		<linearGradient id="midHeadland" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0%" stop-color="#CBBFA9" />
+			<stop offset="100%" stop-color="#9A9488" />
 		</linearGradient>
-		<linearGradient id="limestoneSide" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#D9C8AE" />
-			<stop offset="100%" stop-color="#BFA98A" />
+
+		<!-- Sun-bleached foreground sandy cove & limestone -->
+		<linearGradient id="warmSand" x1="0" y1="0" x2="1" y2="0.8">
+			<stop offset="0%" stop-color="#F6EBD8" />
+			<stop offset="65%" stop-color="#E7D4B5" />
+			<stop offset="100%" stop-color="#D9C19E" />
 		</linearGradient>
-		<linearGradient id="pierShadow" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#073D4E" stop-opacity="0.34" />
-			<stop offset="100%" stop-color="#073D4E" stop-opacity="0" />
+
+		<linearGradient id="rockLight" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0%" stop-color="#E5D5BC" />
+			<stop offset="100%" stop-color="#C3AF91" />
 		</linearGradient>
-		<clipPath id="waterClip">
-			<rect y="198" width="800" height="302" />
-		</clipPath>
+
+		<linearGradient id="rockShade" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#A8967B" />
+			<stop offset="100%" stop-color="#877862" />
+		</linearGradient>
 	</defs>
 
-	<!-- Sky & morning sun glow -->
-	<rect width="800" height="202" fill="url(#sky)" />
-	<rect width="800" height="202" fill="url(#sunHalo)" />
+	<!-- 1. Expansive Mediterranean Sky -->
+	<rect width="800" height="214" fill="url(#medSky)" />
+	<rect width="800" height="214" fill="url(#sunGlow)" />
 
-	<!-- Soft morning clouds -->
-	<g fill="#FFFFFF" fill-opacity="0.55">
-		<rect x="92" y="72" width="136" height="12" rx="6" />
-		<rect x="128" y="64" width="72" height="10" rx="5" />
-		<rect x="330" y="96" width="108" height="9" rx="4.5" fill-opacity="0.4" />
+	<!-- Warm luminous Cyprus sun -->
+	<circle cx="576" cy="108" r="25" fill="url(#sunDisc)" />
+
+	<!-- Soft distant gulls high in the morning air -->
+	<g fill="none" stroke="#5A7A87" stroke-width="1.5" stroke-linecap="round" opacity="0.5">
+		<path d="M292 84 q6 -5 12 0 q6 -5 12 0" />
+		<path d="M332 70 q4.5 -4 9 0 q4.5 -4 9 0" />
+		<path d="M312 100 q4 -3.5 8 0 q4 -3.5 8 0" />
 	</g>
 
-	<!-- Warm Cyprus sun -->
-	<circle cx="608" cy="108" r="46" fill="#FCE5D2" opacity="0.65" />
-	<circle cx="608" cy="108" r="29" fill="#F29B63" />
-	<circle cx="608" cy="108" r="22" fill="#FFF3E4" opacity="0.45" />
+	<!-- Distant hazy Cypriot headland along the left horizon -->
+	<path
+		d="M0 212 L0 162 Q48 148 106 164 Q168 180 236 184 Q290 187 348 212 Z"
+		fill="url(#farHeadland)"
+		opacity="0.72"
+	/>
+	<!-- Closer sunlit rocky cape jutting into the sea -->
+	<path
+		d="M0 214 L0 174 Q44 166 94 182 Q136 195 196 202 Q226 206 248 214 Z"
+		fill="url(#midHeadland)"
+		opacity="0.82"
+	/>
 
-	<!-- Distant Paphos coastal headlands (layered atmospheric perspective) -->
-	<path d="M0 198 Q95 162 210 176 Q305 186 410 198 Z" fill="#A9C4CE" opacity="0.55" />
-	<path d="M0 198 Q75 174 165 184 Q245 191 315 198 Z" fill="#8AAEB9" opacity="0.55" />
-	<!-- Tiny white lighthouse silhouette on the distant cape -->
-	<rect x="116" y="162" width="4.5" height="14" rx="1" fill="#F8F5EE" opacity="0.9" />
-	<circle cx="118.25" cy="161" r="2.2" fill="#E86A33" opacity="0.85" />
+	<!-- 2. Vast Open Mediterranean Sea -->
+	<rect y="212" width="800" height="288" fill="url(#openSea)" />
+	<!-- Crisp sunlit horizon line -->
+	<line x1="0" y1="212.5" x2="800" y2="212.5" stroke="#FFF6E8" stroke-opacity="0.58" stroke-width="1.5" />
 
-	<!-- Distant tiny sailboat on the horizon -->
-	<g transform="translate(462 184)" opacity="0.85">
-		<polygon points="0,13 0,0 7,13" fill="#FFFFFF" />
-		<polygon points="-2,13 -2,3 -7,13" fill="#F3EFE7" />
-		<path d="M-8,14 L8,14 L6,16 L-6,16 Z" fill="#2A5868" />
+	<!-- Shallow translucent turquoise water near the natural cove -->
+	<rect y="212" width="800" height="288" fill="url(#coveShallows)" />
+
+	<!-- Soft diffused sunlight sheen on the open sea -->
+	<rect y="212" width="800" height="288" fill="url(#seaSunSheen)" />
+
+	<!-- Natural broken sunlit wave-crest highlights shimmering on open water -->
+	<g fill="#FFF7E9">
+		<!-- Near horizon (tight & bright) -->
+		<rect x="556" y="218" width="40" height="2" rx="1" opacity="0.82" />
+		<rect x="546" y="224" width="60" height="2.2" rx="1.1" opacity="0.74" />
+		<rect x="562" y="231" width="32" height="2" rx="1" opacity="0.66" />
+		<rect x="536" y="238" width="78" height="2.5" rx="1.25" opacity="0.68" />
+		<!-- Mid-sea broken glints -->
+		<rect x="524" y="249" width="46" height="2.6" rx="1.3" opacity="0.56" />
+		<rect x="582" y="250" width="42" height="2.5" rx="1.25" opacity="0.54" />
+		<rect x="540" y="264" width="68" height="2.8" rx="1.4" opacity="0.5" />
+		<rect x="508" y="279" width="52" height="3" rx="1.5" opacity="0.42" />
+		<rect x="576" y="281" width="64" height="3" rx="1.5" opacity="0.44" />
+		<rect x="532" y="299" width="84" height="3.2" rx="1.6" opacity="0.38" />
+		<!-- Foreground wider sparkles -->
+		<rect x="494" y="322" width="62" height="3.4" rx="1.7" opacity="0.32" />
+		<rect x="584" y="326" width="74" height="3.4" rx="1.7" opacity="0.34" />
+		<rect x="528" y="354" width="96" height="3.6" rx="1.8" opacity="0.28" />
+		<rect x="486" y="388" width="70" height="3.8" rx="1.9" opacity="0.22" />
+		<rect x="596" y="394" width="82" height="3.8" rx="1.9" opacity="0.22" />
 	</g>
 
-	<!-- Deep Mediterranean Sea -->
-	<rect y="198" width="800" height="302" fill="url(#seaDepth)" />
-	<polygon points="0,330 420,380 380,500 0,500" fill="url(#shallowWater)" />
-
-	<!-- Crisp horizon highlight -->
-	<line x1="0" y1="198.5" x2="800" y2="198.5" stroke="#FFF6EA" stroke-opacity="0.6" stroke-width="1.5" />
-
-	<!-- Perspective sunlight shimmer path on the water -->
-	<g clip-path="url(#waterClip)" fill="#FFF5E6">
-		<rect x="590" y="206" width="36" height="2.5" rx="1.25" opacity="0.72" />
-		<rect x="578" y="214" width="60" height="3" rx="1.5" opacity="0.68" />
-		<rect x="568" y="224" width="80" height="3.5" rx="1.75" opacity="0.62" />
-		<rect x="582" y="236" width="52" height="3" rx="1.5" opacity="0.52" />
-		<rect x="556" y="248" width="104" height="4" rx="2" opacity="0.56" />
-		<rect x="570" y="264" width="76" height="4" rx="2" opacity="0.46" />
-		<rect x="544" y="282" width="128" height="4.5" rx="2.25" opacity="0.48" />
-		<rect x="562" y="302" width="92" height="4.5" rx="2.25" opacity="0.38" />
-		<rect x="530" y="326" width="156" height="5" rx="2.5" opacity="0.4" />
-		<rect x="552" y="352" width="110" height="5" rx="2.5" opacity="0.32" />
-		<rect x="520" y="384" width="170" height="5.5" rx="2.75" opacity="0.28" />
+	<!-- Open-sea swells & gentle rhythmic wave crests -->
+	<g fill="none" stroke-linecap="round">
+		<!-- Deep distant swells -->
+		<path d="M268 238 q44 -4 88 0 t88 0" stroke="#A6DCE6" stroke-opacity="0.28" stroke-width="1.6" />
+		<path d="M636 246 q42 -4 84 0 t84 0" stroke="#D9F2F6" stroke-opacity="0.32" stroke-width="1.6" />
+		<path d="M126 266 q56 -5 112 0 t112 0" stroke="#9ED8E3" stroke-opacity="0.26" stroke-width="1.8" />
+		<!-- Mid-sea swells -->
+		<path d="M294 298 q64 -7 128 0 t128 0" stroke="#B9E5ED" stroke-opacity="0.25" stroke-width="2" />
+		<path d="M598 318 q54 -6 108 0 t108 0" stroke="#DCF3F7" stroke-opacity="0.3" stroke-width="2" />
+		<path d="M174 342 q68 -8 136 0 t136 0" stroke="#BCE8EF" stroke-opacity="0.28" stroke-width="2.2" />
+		<!-- Sweeping open-water foreground swell -->
+		<path d="M356 382 q72 -9 144 0 t144 0" stroke="#C8ECF2" stroke-opacity="0.28" stroke-width="2.4" />
+		<path d="M446 440 q78 -10 156 0 t156 0" stroke="#D7F3F7" stroke-opacity="0.24" stroke-width="2.6" />
 	</g>
 
-	<!-- Subtle water swells & caustics -->
-	<g stroke="#DCF3F7" stroke-opacity="0.26" stroke-width="2" fill="none" stroke-linecap="round">
-		<path d="M260 236 q28 -4 56 0 t56 0" />
-		<path d="M350 278 q34 -5 68 0 t68 0" />
-		<path d="M210 318 q36 -5 72 0 t72 0" />
-		<path d="M390 362 q40 -6 80 0 t80 0" />
-		<path d="M280 420 q44 -6 88 0 t88 0" />
+	<!-- 3. Natural Curved Sandy Shore & Sunlit Cypriot Limestone Rocks (bottom-left foreground) -->
+	<!-- Translucent wet-sand wave wash -->
+	<path
+		d="M0 378 Q128 380 232 418 Q326 452 448 500 L0 500 Z"
+		fill="#A8E8EE"
+		opacity="0.42"
+	/>
+	<!-- Delicate white sea-foam line hugging the curved cove -->
+	<path
+		d="M0 388 Q122 390 222 428 Q304 459 396 500"
+		fill="none"
+		stroke="#FFFFFF"
+		stroke-opacity="0.72"
+		stroke-width="4"
+		stroke-linecap="round"
+	/>
+	<path
+		d="M0 398 Q112 400 206 436 Q278 464 354 500"
+		fill="none"
+		stroke="#FFFFFF"
+		stroke-opacity="0.4"
+		stroke-width="2"
+		stroke-linecap="round"
+	/>
+
+	<!-- Warm golden Mediterranean sand curve -->
+	<path
+		d="M0 404 Q118 408 212 444 Q282 470 342 500 L0 500 Z"
+		fill="url(#warmSand)"
+	/>
+
+	<!-- Sculpted natural limestone coastal rocks on the left edge (Paphos shore) -->
+	<g>
+		<!-- Back rock mass -->
+		<path d="M0 368 Q34 360 66 374 Q94 386 112 414 L0 422 Z" fill="url(#rockLight)" />
+		<!-- Shaded rock facet -->
+		<path d="M0 388 Q30 384 56 398 Q78 410 92 434 L0 442 Z" fill="url(#rockShade)" opacity="0.65" />
+		<!-- Foreground sunlit limestone boulder -->
+		<path d="M0 416 Q42 408 78 426 Q116 446 138 486 L0 500 Z" fill="url(#rockLight)" />
+		<path d="M0 444 Q38 440 72 456 Q104 472 118 500 L0 500 Z" fill="url(#rockShade)" opacity="0.55" />
 	</g>
-
-	<!-- Kato Paphos Municipal Baths: sunlit limestone deck & stainless sea ladder -->
-	<!-- Water shadow under limestone ledge -->
-	<path d="M0 378 L286 418 L278 446 L0 412 Z" fill="url(#pierShadow)" />
-
-	<!-- Limestone sea-wall vertical face -->
-	<path d="M0 364 L292 406 L284 436 L0 398 Z" fill="url(#limestoneSide)" />
-
-	<!-- Limestone top promenade -->
-	<path d="M0 324 L308 386 Q316 388 312 398 L292 406 L0 364 Z" fill="url(#limestoneTop)" />
-	<!-- Subtle stone joint lines -->
-	<line x1="78" y1="340" x2="54" y2="372" stroke="#D8CBB4" stroke-width="1.5" opacity="0.7" />
-	<line x1="176" y1="360" x2="152" y2="386" stroke="#D8CBB4" stroke-width="1.5" opacity="0.7" />
-	<line x1="0" y1="364" x2="292" y2="406" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2" />
-
-	<!-- Folded terracotta & cream striped beach towel on the stone -->
-	<g transform="translate(56 332) rotate(11)">
-		<rect x="0" y="0" width="88" height="30" rx="5" fill="#E86A33" />
-		<rect x="0" y="7" width="88" height="4.5" fill="#F8F3EA" opacity="0.9" />
-		<rect x="0" y="18.5" width="88" height="4.5" fill="#F8F3EA" opacity="0.9" />
-		<rect x="0" y="25" width="88" height="5" rx="2" fill="#C85322" opacity="0.45" />
-	</g>
-
-	<!-- Chrome sea ladder descending into clear turquoise water -->
-	<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-		<!-- Subtle underwater continuation -->
-		<line x1="258" y1="418" x2="258" y2="468" stroke="#D9F4F8" stroke-width="4.5" opacity="0.45" />
-		<line x1="286" y1="422" x2="286" y2="472" stroke="#D9F4F8" stroke-width="4.5" opacity="0.45" />
-		<line x1="258" y1="444" x2="286" y2="448" stroke="#D9F4F8" stroke-width="4" opacity="0.45" />
-
-		<!-- Above-water stainless steel handrails -->
-		<path d="M236 378 L236 346 Q236 332 250 334 L256 335 Q262 336 262 346 L262 418" stroke="#FFFFFF" stroke-width="5.5" />
-		<path d="M236 378 L236 346 Q236 332 250 334 L256 335 Q262 336 262 346 L262 418" stroke="#9CB3BD" stroke-width="2" />
-
-		<path d="M264 384 L264 352 Q264 338 278 340 L284 341 Q290 342 290 352 L290 422" stroke="#FFFFFF" stroke-width="5.5" />
-		<path d="M264 384 L264 352 Q264 338 278 340 L284 341 Q290 342 290 352 L290 422" stroke="#9CB3BD" stroke-width="2" />
-
-		<!-- Top ladder rung -->
-		<line x1="262" y1="406" x2="290" y2="410" stroke="#F4F8F9" stroke-width="4.5" />
-	</g>
-
-	<!-- Gentle turquoise ripple ring around the ladder base -->
-	<ellipse cx="274" cy="422" rx="34" ry="6" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.5" />
 </svg>
