@@ -1,7 +1,7 @@
 # Lanemate — Technical Architecture
 
 > **Persona:** Senior Web-App Developer
-> **Document Purpose:** Pragmatic, opinionated engineering blueprint for **Lanemate**, designed for maintainability, zero-cost personal hosting, offline-capable poolside UX, and clean execution by future AI coding agents.
+> **Document Purpose:** Pragmatic, opinionated engineering blueprint for **Lanemate** on **SvelteKit + Google Cloud**, designed for $0/month personal hosting, year-round reliability (no database pausing), offline-capable poolside UX, and clean execution by future AI coding agents.
 > **Companion Docs:** [Product Vision](./product-vision.md) · [Design Guideline](./design-guideline.md)
 
 ---
@@ -9,10 +9,10 @@
 ## 1. Architectural Philosophy
 
 Lanemate is a **personal, low-traffic, high-reliability PWA** serving 2 primary users (and cleanly supporting private Lanes of up to ~6 users). The architecture optimizes for:
-- **Zero operational overhead:** Serverless + managed Postgres/Auth/Storage on generous free tiers.
-- **Offline-resilient mobile UX:** Indoor *Hallenbäder* have notoriously bad cellular reception. Logging must never fail because of a dead zone.
-- **End-to-end TypeScript safety:** Shared schemas and types from Postgres to UI so AI agents and humans catch regressions at compile time.
-- **Simple, boring, battle-tested primitives:** No microservices, no message queues, no GraphQL, no custom auth crypto.
+- **$0/month always-free Google Cloud hosting:** Cloud Run + Cloud Firestore + Firebase Auth + Cloud Storage inside a single GCP project—with **no 7-day inactivity pausing** during quiet winter months.
+- **Offline-resilient mobile UX:** Indoor *Hallenbäder* have notoriously bad cellular reception. SvelteKit's native Service Worker support plus Firestore's built-in offline persistence (and an IndexedDB photo queue) ensure logging never fails in a dead zone.
+- **Lean mobile performance:** Svelte 5 compiles to minimal JavaScript, keeping poolside load times instantaneous on weak cellular connections.
+- **End-to-end TypeScript safety:** Shared Zod schemas and strict TypeScript models across client, SvelteKit server endpoints, and Firestore documents.
 
 ---
 
@@ -20,17 +20,17 @@ Lanemate is a **personal, low-traffic, high-reliability PWA** serving 2 primary 
 
 | Layer | Choice | Rationale |
 | :--- | :--- | :--- |
-| **Framework** | **Next.js 15+ (App Router) + React 19 + TypeScript** | Full-stack monolith (UI + Server Actions + Route Handlers), great PWA support, universally understood by AI agents. |
+| **Framework** | **SvelteKit 2 + Svelte 5 (Runes) + TypeScript** | Tiny client bundles, built-in `src/service-worker.ts`, clean Form Actions & `+server.ts` API routes, great DX for interactive UI. |
+| **Adapter & Compute** | **`@sveltejs/adapter-node` on Google Cloud Run** | Always-free tier (2M requests/mo, 180k vCPU-s, 360k GiB-s). Single container serves UI + server endpoints (Web Push, weather proxy, invites). |
 | **Styling** | **Tailwind CSS v4** + CSS Custom Properties | Maps 1:1 to design tokens in `design-guideline.md`; zero runtime CSS overhead. |
-| **Database** | **Supabase (PostgreSQL 16)** | Managed Postgres with Row Level Security (RLS), Realtime, Auth, and Storage in one free-tier project. |
-| **ORM / Schema** | **Drizzle ORM** + `drizzle-kit` | Schema-as-code in TypeScript, clean SQL migrations, strict static typing, zero heavy runtime engine. |
-| **Authentication** | **Supabase Auth (Magic Link / OTP)** | Passwordless, effortless on mobile; no OAuth app review headaches. |
-| **Media Storage** | **Supabase Storage** (private bucket + signed URLs) | Stores compressed poolside photos securely scoped to Lane members. |
-| **PWA & Offline** | **Serwist** (Service Worker) + **IndexedDB (`idb-keyval`)** | App-shell caching, installable Home Screen PWA, offline mutation queue for Swim logs. |
-| **Push Notifications** | **Web Push API (`web-push` + VAPID)** | Native iOS (16.4+ installed PWA) and Android push notifications with zero third-party SaaS cost. |
+| **Database** | **Cloud Firestore (Native Mode)** | Always-free tier (50k reads / 20k writes per day), real-time listeners (`onSnapshot`), built-in offline cache, never pauses on inactivity. |
+| **Authentication** | **Firebase Auth (Email Magic Link / Google)** | Free, passwordless mobile-friendly sign-in; verified server-side via `firebase-admin` session cookies. |
+| **Media Storage** | **Cloud Storage for Firebase** | Free tier (5 GB storage) with Security Rules scoped strictly to Lane members. |
+| **PWA & Offline** | **SvelteKit `$service-worker`** + **Firestore Offline Cache** + **`idb-keyval`** | Precaches app shell automatically; Firestore queues document writes offline; IndexedDB queues compressed photo blobs until online. |
+| **Push Notifications** | **Web Push API (`web-push` + VAPID)** | Dispatched directly from SvelteKit server endpoints on Cloud Run; native iOS (16.4+ installed PWA) and Android support at $0 cost. |
 | **Weather Data** | **Open-Meteo API** | Free, open-source, no API key required, fast global coverage for Germany & Cyprus. |
-| **Validation** | **Zod** | Single source of truth for form validation, Server Action inputs, and API contracts. |
-| **Hosting & CI** | **Vercel** + GitHub Actions | Zero-config Next.js deployment, preview URLs, automated typecheck/lint/test on PRs. |
+| **Validation** | **Zod** | Single source of truth for form validation, API payloads, and Firestore document parsing. |
+| **CI/CD & Registry** | **GitHub Actions** + **GCP Artifact Registry** | Automated typecheck/test/build + Cloud Run deploy; Artifact Registry cleanup policy keeps storage well under the 0.5 GB free tier. |
 
 ---
 
@@ -38,188 +38,157 @@ Lanemate is a **personal, low-traffic, high-reliability PWA** serving 2 primary 
 
 ```mermaid
 flowchart TB
-    subgraph Client["Mobile / Desktop PWA (Next.js Client)"]
-        UI["React UI + Tailwind Tokens"]
-        SW["Serwist Service Worker (Cache + Push)"]
-        IDB["IndexedDB Offline Swim Queue"]
+    subgraph Client["Mobile / Desktop PWA (SvelteKit Client)"]
+        UI["Svelte 5 UI + Tailwind Tokens"]
+        SW["SvelteKit Service Worker (Cache + Push)"]
+        Offline["Firestore Offline Cache + IndexedDB Photo Queue"]
     end
 
-    subgraph Server["Next.js App Router (Vercel)"]
-        SA["Server Actions & Route Handlers"]
-        Push["Web Push Dispatcher (VAPID)"]
-        Weather["Weather Proxy / Cache (Open-Meteo)"]
-    end
+    subgraph GCP["Google Cloud Platform (Single Project)"]
+        subgraph CloudRun["Cloud Run (SvelteKit adapter-node)"]
+            SSR["SSR Pages & Form Actions"]
+            Push["Web Push Dispatcher (VAPID)"]
+            Weather["Weather Proxy / Cache (Open-Meteo)"]
+            Admin["Invite & Session Endpoints (firebase-admin)"]
+        end
 
-    subgraph Data["Supabase Platform"]
-        Auth["Supabase Auth (Magic Link)"]
-        DB[("PostgreSQL + RLS")]
-        RT["Supabase Realtime"]
-        Storage["Supabase Storage (Swim Photos)"]
+        Auth["Firebase Auth (Magic Link / Google)"]
+        FS[("Cloud Firestore (Realtime + Security Rules)")]
+        GCS["Cloud Storage (Swim Photos)"]
     end
 
     UI <--> SW
-    UI <--> IDB
-    UI -->|"Mutations / Queries"| SA
-    UI <-->|"Live Feed & Splashes"| RT
-    UI -->|"Direct Upload (Signed URL)"| Storage
+    UI <--> Offline
+    UI <-->|"Realtime onSnapshot / Writes"| FS
+    UI -->|"Auth Token"| Auth
+    UI -->|"Direct Upload (Rules-Scoped)"| GCS
+    UI -->|"API / Actions"| SSR
 
-    SA --> Auth
-    SA --> DB
-    SA --> Weather
-    SA --> Push
+    Admin --> Auth
+    Admin --> FS
+    SSR --> Weather
+    SSR --> Push
     Push -->|"Push Event"| SW
     Weather -->|"HTTPS"| OM["Open-Meteo API"]
 ```
 
 ---
 
-## 4. Data Model & PostgreSQL Schema
+## 4. Data Model & Firestore Collections
 
-All tables live in the `public` schema, use `uuid` primary keys (`gen_random_uuid()`), store timestamps in `timestamptz` (UTC), and enforce strict **Row Level Security (RLS)** so users can only access data belonging to Lanes they are members of.
+Firestore is structured around `lanes/{laneId}` as the primary tenancy boundary so Security Rules remain simple, fast, and auditable. All timestamps use Firestore `Timestamp` (UTC).
 
-### Entity Relationship Overview
+### Collection Hierarchy
 
-```mermaid
-erDiagram
-    profiles ||--o{ lane_members : joins
-    lanes ||--o{ lane_members : has
-    lanes ||--o{ lane_invites : issues
-    lanes ||--o{ pools : owns
-    lanes ||--o{ swims : contains
-    lanes ||--o{ splashes : broadcasts
-    lanes ||--o{ challenges : runs
-    profiles ||--o{ swims : logs
-    pools ||--o{ swims : hosts
-    swims ||--o{ swim_reactions : receives
-    swims ||--o{ swim_comments : has
-    profiles ||--o{ push_subscriptions : registers
+```text
+users/{userId}
+  displayName: string
+  avatarUrl: string | null
+  homeCity: string                 # e.g., "Munich", "Limassol"
+  countryCode: string              # e.g., "DE", "CY"
+  homeLat: number | null
+  homeLng: number | null
+  timezone: string                 # IANA, e.g., "Europe/Berlin", "Asia/Nicosia"
+  weeklyTargetSwims: number        # default 1
+  quietHoursStart: number | null   # 0–23 local hour, e.g., 22
+  quietHoursEnd: number | null     # 0–23 local hour, e.g., 7
+  laneIds: string[]                # Lanes this user belongs to
+  createdAt: Timestamp
+
+  /pushSubscriptions/{subId}       # Private subcollection (owner + server admin only)
+    endpoint: string
+    p256dh: string
+    auth: string
+    userAgent: string | null
+    createdAt: Timestamp
+
+invites/{token}                    # Server-only (redeemed via Cloud Run + firebase-admin)
+  laneId: string
+  createdBy: string
+  expiresAt: Timestamp
+  redeemedBy: string | null
+
+lanes/{laneId}
+  name: string                     # e.g., "Germany ↔ Cyprus"
+  createdBy: string
+  memberIds: string[]              # Array of userIds (used directly by Security Rules)
+  members: Record<string, {        # Denormalized summary for fast Lane Header rendering
+    displayName: string
+    homeCity: string
+    countryCode: string
+    homeLat: number | null
+    homeLng: number | null
+    timezone: string
+    accentKey: 'pool' | 'sun'
+    weeklyTargetSwims: number
+    lastSwamAt: Timestamp | null
+  }>
+  activeCrossingId: string         # default "germany_to_cyprus"
+  createdAt: Timestamp
+
+  /pools/{poolId}
+    name: string                   # e.g., "Nordbad", "Limassol Olympic Pool"
+    city: string
+    poolType: 'outdoor_pool' | 'indoor_pool' | 'open_water'
+    lengthMeters: number | null    # 25, 50, or null for open water
+    lat: number | null
+    lng: number | null
+    notes: string | null
+    createdBy: string
+    createdAt: Timestamp
+
+  /swims/{swimId}                  # swimId generated client-side (UUID) for offline idempotency
+    userId: string
+    poolId: string | null
+    poolNameSnapshot: string | null
+    citySnapshot: string | null
+    swamAt: Timestamp
+    distanceMeters: number         # 1..50000
+    lanesCount: number | null
+    durationMinutes: number | null # 1..600
+    waterTempC: number | null
+    airTempC: number | null        # Auto-snapshotted from Open-Meteo
+    weatherCode: number | null     # WMO weather code
+    vibe: 'smooth' | 'tough' | 'freezing' | 'sun_drenched' | 'fast' | 'meditative' | null
+    note: string | null            # max 280 chars
+    photoPath: string | null       # Cloud Storage path: lanes/{laneId}/swims/{swimId}.webp
+    reactions: Record<string, string[]>  # e.g. { "🏊": ["uid1"], "🍟": ["uid2"] }
+    commentCount: number
+    createdAt: Timestamp
+
+    /comments/{commentId}
+      userId: string
+      body: string                 # max 500 chars
+      createdAt: Timestamp
+
+  /splashes/{splashId}
+    userId: string
+    presetKey: 'heading_out' | 'your_turn' | 'pool_check' | 'custom'
+    message: string                # max 80 chars
+    expiresAt: Timestamp           # default +12 hours
+    createdAt: Timestamp
+
+  /challenges/{challengeId}
+    createdBy: string
+    title: string
+    mode: 'coop' | 'duel'
+    metric: 'distance_meters' | 'swim_count'
+    targetValue: number | null     # required for 'coop'
+    startsAt: Timestamp
+    endsAt: Timestamp
+    createdAt: Timestamp
+
+  /wavePauses/{pauseId}
+    userId: string
+    weekStart: string              # ISO Monday YYYY-MM-DD
+    reason: string | null
+    createdAt: Timestamp
 ```
 
-### Core Tables
-
-1. **`profiles`** (1:1 with `auth.users`)
-   - `id` (`uuid`, PK, FK → `auth.users.id`)
-   - `display_name` (`text`, not null)
-   - `avatar_url` (`text`, nullable)
-   - `home_city` (`text`, not null — e.g., `"Munich"`, `"Limassol"`)
-   - `country_code` (`text`, not null — e.g., `"DE"`, `"CY"`)
-   - `home_lat` (`double precision`, nullable)
-   - `home_lng` (`double precision`, nullable)
-   - `timezone` (`text`, not null — IANA, e.g., `"Europe/Berlin"`, `"Asia/Nicosia"`)
-   - `weekly_target_swims` (`integer`, default `1`)
-   - `quiet_hours_start` (`smallint`, nullable — 0–23 local hour, e.g., `22`)
-   - `quiet_hours_end` (`smallint`, nullable — 0–23 local hour, e.g., `7`)
-   - `created_at` (`timestamptz`, default `now()`)
-
-2. **`lanes`**
-   - `id` (`uuid`, PK)
-   - `name` (`text`, not null — e.g., `"Germany ↔ Cyprus"`)
-   - `created_by` (`uuid`, FK → `profiles.id`)
-   - `active_crossing_id` (`text`, default `'germany_to_cyprus'`)
-   - `created_at` (`timestamptz`)
-
-3. **`lane_members`**
-   - `lane_id` (`uuid`, FK → `lanes.id`, on delete cascade)
-   - `user_id` (`uuid`, FK → `profiles.id`, on delete cascade)
-   - `role` (`text`, enum `'owner' | 'member'`)
-   - `accent_key` (`text`, enum `'pool' | 'sun'` — visual identity token per swimmer)
-   - `joined_at` (`timestamptz`)
-   - *Primary Key:* `(lane_id, user_id)`
-
-4. **`lane_invites`**
-   - `id` (`uuid`, PK)
-   - `lane_id` (`uuid`, FK → `lanes.id`)
-   - `token` (`text`, unique, not null — 32-byte URL-safe random string)
-   - `created_by` (`uuid`, FK → `profiles.id`)
-   - `expires_at` (`timestamptz`, not null)
-   - `redeemed_by` (`uuid`, nullable, FK → `profiles.id`)
-
-5. **`pools`**
-   - `id` (`uuid`, PK)
-   - `lane_id` (`uuid`, FK → `lanes.id`)
-   - `created_by` (`uuid`, FK → `profiles.id`)
-   - `name` (`text`, not null — e.g., `"Nordbad"`, `"Limassol Olympic Pool"`)
-   - `city` (`text`, not null)
-   - `pool_type` (`text`, enum `'outdoor_pool' | 'indoor_pool' | 'open_water'`)
-   - `length_meters` (`integer`, nullable — `25`, `50`, or `null` for open water)
-   - `lat` (`double precision`, nullable)
-   - `lng` (`double precision`, nullable)
-   - `notes` (`text`, nullable)
-   - `created_at` (`timestamptz`)
-
-6. **`swims`**
-   - `id` (`uuid`, PK)
-   - `client_id` (`uuid`, unique, nullable — idempotency key for offline queue sync)
-   - `lane_id` (`uuid`, FK → `lanes.id`, indexed)
-   - `user_id` (`uuid`, FK → `profiles.id`, indexed)
-   - `pool_id` (`uuid`, nullable, FK → `pools.id`, on delete set null)
-   - `swam_at` (`timestamptz`, not null — defaults to `now()`, editable for backfilling)
-   - `distance_meters` (`integer`, not null, check `> 0 and <= 50000`)
-   - `lanes_count` (`integer`, nullable)
-   - `duration_minutes` (`integer`, nullable, check `> 0 and <= 600`)
-   - `water_temp_c` (`numeric(3,1)`, nullable)
-   - `air_temp_c` (`numeric(3,1)`, nullable — auto-snapshotted)
-   - `weather_code` (`integer`, nullable — WMO weather code from Open-Meteo)
-   - `vibe` (`text`, nullable — enum `'smooth' | 'tough' | 'freezing' | 'sun_drenched' | 'fast' | 'meditative'`)
-   - `note` (`text`, nullable — max 280 chars)
-   - `photo_path` (`text`, nullable — Supabase Storage path)
-   - `created_at` (`timestamptz`, default `now()`)
-
-7. **`swim_reactions`**
-   - `swim_id` (`uuid`, FK → `swims.id`, on delete cascade)
-   - `user_id` (`uuid`, FK → `profiles.id`, on delete cascade)
-   - `emoji` (`text`, not null — constrained to curated set: `🏊`, `🥶`, `☀️`, `🍟`, `🌊`, `🔥`)
-   - `created_at` (`timestamptz`)
-   - *Primary Key:* `(swim_id, user_id, emoji)`
-
-8. **`swim_comments`**
-   - `id` (`uuid`, PK)
-   - `swim_id` (`uuid`, FK → `swims.id`, on delete cascade)
-   - `user_id` (`uuid`, FK → `profiles.id`)
-   - `body` (`text`, not null — max 500 chars)
-   - `created_at` (`timestamptz`)
-
-9. **`splashes`**
-   - `id` (`uuid`, PK)
-   - `lane_id` (`uuid`, FK → `lanes.id`, indexed)
-   - `user_id` (`uuid`, FK → `profiles.id`)
-   - `preset_key` (`text`, nullable — `'heading_out' | 'your_turn' | 'pool_check' | 'custom'`)
-   - `message` (`text`, not null — max 80 chars)
-   - `expires_at` (`timestamptz`, not null — default `now() + interval '12 hours'`)
-   - `created_at` (`timestamptz`, default `now()`)
-
-10. **`challenges`**
-    - `id` (`uuid`, PK)
-    - `lane_id` (`uuid`, FK → `lanes.id`, indexed)
-    - `created_by` (`uuid`, FK → `profiles.id`)
-    - `title` (`text`, not null)
-    - `mode` (`text`, enum `'coop' | 'duel'`)
-    - `metric` (`text`, enum `'distance_meters' | 'swim_count'`)
-    - `target_value` (`integer`, nullable — required for `'coop'`)
-    - `starts_at` (`timestamptz`, not null)
-    - `ends_at` (`timestamptz`, not null)
-    - `created_at` (`timestamptz`)
-
-11. **`wave_pauses`** (Supports guilt-free travel/illness pauses)
-    - `id` (`uuid`, PK)
-    - `lane_id` (`uuid`, FK → `lanes.id`)
-    - `user_id` (`uuid`, FK → `profiles.id`)
-    - `week_start` (`date`, not null — ISO Monday)
-    - `reason` (`text`, nullable)
-
-12. **`push_subscriptions`**
-    - `id` (`uuid`, PK)
-    - `user_id` (`uuid`, FK → `profiles.id`, on delete cascade)
-    - `endpoint` (`text`, unique, not null)
-    - `p256dh` (`text`, not null)
-    - `auth` (`text`, not null)
-    - `user_agent` (`text`, nullable)
-    - `created_at` (`timestamptz`)
-
-### Key Indexes
-- `swims (lane_id, swam_at DESC)` — fast paginated postcard feed.
-- `swims (lane_id, user_id, swam_at DESC)` — fast Wave & Challenge aggregation.
-- `splashes (lane_id, expires_at DESC)` — active splash bar lookup.
+### Composite Indexes (`firestore.indexes.json`)
+- `swims`: `(swamAt DESC)` (automatic single-field index covers the main feed).
+- `swims`: `(userId ASC, swamAt DESC)` (for per-swimmer Wave & stats queries).
+- `splashes`: `(expiresAt DESC)` (for active Splash bar lookup).
 
 ---
 
@@ -227,56 +196,51 @@ erDiagram
 
 Poolside reliability is a core architectural requirement:
 
-1. **App Shell Caching (Serwist):** Static assets, fonts, and core routes are precached so the app launches instantaneously even on airplane mode or weak *Hallenbad* LTE.
-2. **Idempotent Offline Swim Queue:**
-   - When the user submits a Swim, the client generates a UUID `client_id`.
-   - If `navigator.onLine` is false (or the Server Action times out), the payload (and optional compressed image Blob) is persisted in IndexedDB under `pending_swims`.
-   - The UI immediately renders the Swim card with a subtle `"Pending sync"` badge.
-   - On `window.addEventListener('online')` or app focus, a sync manager flushes `pending_swims` sequentially.
-   - The server performs an `INSERT ... ON CONFLICT (client_id) DO NOTHING` so retries never create duplicate swims.
-3. **Client-Side Image Compression:** Before upload, poolside photos are resized client-side via `<canvas>` / `createImageBitmap` to max `1600px` longest edge and WebP/JPEG (~150–300 KB) to keep uploads fast on spotty cellular connections and stay well within free storage limits.
+1. **App Shell Caching (SvelteKit `$service-worker`):**
+   - `src/service-worker.ts` precaches `build` and `files` from `$service-worker` so the app launches instantly even inside a concrete *Hallenbad* with zero signal.
+2. **Firestore Offline Persistence:**
+   - Enable `persistentLocalCache({ tabManager: persistentMultipleTabManager() })` on the Firestore client.
+   - Swim documents use a client-generated UUID as `{swimId}`, guaranteeing idempotency across reconnects.
+   - When offline, a newly logged Swim immediately renders in the feed via Firestore's local cache with `doc.metadata.hasPendingWrites` driving a subtle `"Saved poolside — will sync"` indicator.
+3. **Offline Photo Queue & Client Compression:**
+   - Before upload, poolside photos are resized client-side via `<canvas>` / `createImageBitmap` to max `1600px` longest edge and WebP/JPEG (~150–300 KB).
+   - If offline, the compressed `Blob` is saved in IndexedDB (`idb-keyval`) keyed by `swimId` and uploaded to Cloud Storage automatically on `window.addEventListener('online')`, patching `photoPath` on the Swim document once uploaded.
 4. **iOS PWA Considerations:**
-   - Include proper `manifest.webmanifest`, `apple-touch-icon`, and `viewport-fit=cover` with `env(safe-area-inset-bottom)` handling.
-   - Guide iOS users with a lightweight, dismissible "Add to Home Screen to enable Splash notifications" banner (iOS only supports Web Push in installed standalone PWAs).
+   - Ship `static/manifest.webmanifest`, `apple-touch-icon.png`, and `viewport-fit=cover` with `env(safe-area-inset-bottom)`.
+   - Show a lightweight, dismissible *"Add to Home Screen to enable Splash notifications"* prompt on iOS Safari (Web Push requires an installed Home Screen PWA on iOS 16.4+).
 
 ---
 
 ## 6. Key Subsystems & Flows
 
 ### 6.1 Weather Enrichment (Open-Meteo)
-- **Live Header Weather:** Next.js Route Handler `GET /api/weather?lat=...&lng=...` fetches current temperature and WMO weather code from Open-Meteo, cached with `next: { revalidate: 1800 }` (30 minutes) so it is instant and respectful of the upstream API.
-- **Swim Snapshot:** When logging a swim at a Pool with `lat/lng` (or falling back to the Swimmer's home coordinates), the server fetches and stores `air_temp_c` and `weather_code` directly on the `swims` row so historical postcards remain accurate forever.
+- **Live Header Weather:** SvelteKit endpoint `GET /api/weather?lat=...&lng=...` fetches current temperature and WMO weather code from Open-Meteo, cached in-memory on the Cloud Run instance + `Cache-Control: public, max-age=1800` (30 minutes).
+- **Swim Snapshot:** When logging a Swim, the client (if online) requests the current weather snapshot from `/api/weather` and writes `airTempC` and `weatherCode` directly onto the Swim document so historical postcards remain accurate forever.
 
 ### 6.2 Web Push Notifications & Quiet Hours
-- Triggered asynchronously (via `after()` in Next.js 15+ so the user's mutation response stays fast) on:
-  - New Swim logged in Lane
-  - New Splash sent in Lane
-  - New Comment on your Swim
-- **Quiet Hours Check:** Before dispatching a push to a recipient, convert `now()` to the recipient's IANA `timezone` (`Intl.DateTimeFormat`). If the local hour falls inside `[quiet_hours_start, quiet_hours_end)`, skip the push (the activity still appears in-app when they open it).
-- Clean up stale subscriptions automatically when `web-push` returns HTTP `404` or `410`.
+- Client triggers `POST /api/notify` (authenticated via Firebase ID Token) after logging a Swim, sending a Splash, or posting a Comment.
+- The Cloud Run endpoint verifies the caller is a member of `laneId`, fetches the other Lane members' `pushSubscriptions` and `quietHours` via `firebase-admin`, and checks each recipient's local hour using `Intl.DateTimeFormat` with their IANA `timezone`.
+- If outside quiet hours, dispatches the payload via `web-push` (VAPID keys stored in **GCP Secret Manager** and mounted as Cloud Run environment variables).
+- Automatically deletes stale subscription docs when `web-push` returns HTTP `404` or `410`.
 
 ### 6.3 Crossing & Wave Calculation
-- **Crossing:** Pure domain function `computeCrossingProgress(totalMeters, milestones)` in `src/domain/crossing.ts`. Milestones are defined as a versioned static config array so adding new crossings requires no DB migration.
-- **Wave:** Pure domain function `computeWeeklyWave(swims, pauses, members, now)` using ISO week boundaries (Monday–Sunday) in each Swimmer's respective timezone. Fully unit-tested with edge cases (DST transitions, Germany vs. Cyprus midnight boundary, paused weeks).
-
-### 6.4 Realtime Updates
-- Subscribe to Supabase Realtime Postgres Changes filtered by `lane_id` for `swims`, `splashes`, and `swim_reactions`.
-- When Paolo logs a swim or sends a Splash while the app is open, the feed updates live without manual refresh.
+- **Crossing:** Pure domain function `computeCrossingProgress(totalMeters, milestones)` in `src/lib/domain/crossing.ts`. Milestones live in a versioned static config array so adding new crossings requires no database migration.
+- **Wave:** Pure domain function `computeWeeklyWave(swims, pauses, members, now)` in `src/lib/domain/wave.ts` using ISO Monday–Sunday week boundaries in each Swimmer's respective timezone (`Europe/Berlin` vs. `Asia/Nicosia`).
 
 ---
 
 ## 7. Security & Privacy Model
 
-1. **Row Level Security (RLS) Everywhere:**
-   - Helper SQL function `public.is_lane_member(target_lane_id uuid)` checks `EXISTS (SELECT 1 FROM lane_members WHERE lane_id = target_lane_id AND user_id = auth.uid())`.
-   - Every table enforces `is_lane_member(lane_id)` on `SELECT`, `INSERT`, `UPDATE`, `DELETE`.
-   - Mutations on user-owned records (`swims`, `swim_comments`) additionally require `user_id = auth.uid()`.
-2. **Private Photo Storage:**
-   - Bucket `swim-photos` is **private**.
-   - Object keys follow `{lane_id}/{swim_id}.webp`.
-   - Storage policies enforce `is_lane_member((storage.foldername(name))[1]::uuid)`.
-   - Images are rendered via short-lived signed URLs (1 hour) generated server-side.
-3. **Input Validation:** Every Server Action validates input with Zod schemas before touching the database.
+1. **Firestore Security Rules (`firestore.rules`):**
+   - Helper function `isLaneMember(laneId)` checks `request.auth != null && request.auth.uid in get(/databases/$(database)/documents/lanes/$(laneId)).data.memberIds`.
+   - Every subcollection under `lanes/{laneId}/**` requires `isLaneMember(laneId)` for reads and writes.
+   - Destructive/edit operations on `swims` and `comments` additionally enforce `resource.data.userId == request.auth.uid`.
+   - `invites/{token}` denies all direct client reads/writes; invite creation and redemption happen exclusively through authenticated SvelteKit server endpoints using `firebase-admin`.
+2. **Cloud Storage Security Rules (`storage.rules`):**
+   - Path: `lanes/{laneId}/swims/{fileName}`.
+   - Enforces `isLaneMember(laneId)` via Firestore cross-service rules (`firestore.get(...)`), content-type `image/*`, and max file size `2 MB`.
+3. **Server Endpoint Auth:**
+   - Every `/api/*` endpoint verifies the `Authorization: Bearer <Firebase ID Token>` header (or HTTP-only session cookie) via `firebase-admin/auth` before performing any action.
 
 ---
 
@@ -288,62 +252,85 @@ lanemate/
 │   ├── product-vision.md
 │   ├── architecture.md
 │   └── design-guideline.md
-├── public/
+├── firebase/
+│   ├── firestore.rules
+│   ├── firestore.indexes.json
+│   └── storage.rules
+├── static/
 │   ├── icons/                 # PWA icons (192, 512, maskable, apple-touch)
 │   └── manifest.webmanifest
 ├── src/
-│   ├── app/
-│   │   ├── (auth)/            # /login, /auth/callback, /invite/[token]
-│   │   ├── (app)/             # Authenticated PWA shell (bottom nav + FAB)
-│   │   │   ├── page.tsx       # Home: Lane Header, Crossing strip, Splashes, Feed
-│   │   │   ├── challenges/    # Crossing detail, Wave, Active & Past Challenges
-│   │   │   ├── pools/         # Poolbook (Germany & Cyprus spots)
-│   │   │   └── settings/      # Profile, quiet hours, notifications, invite link
-│   │   ├── api/
-│   │   │   ├── weather/       # Cached Open-Meteo proxy
-│   │   │   └── push/          # Push subscription registration
-│   │   ├── layout.tsx
-│   │   └── sw.ts              # Serwist service worker entry
-│   ├── components/
-│   │   ├── ui/                # Design-system primitives (Button, Sheet, Chip, Card)
-│   │   ├── lane/              # DualLocationHeader, SplashBar, SwimPostcard
-│   │   ├── logger/            # QuickLogSheet, DistanceStepper, PhotoPicker
-│   │   └── progress/          # CrossingTrack, WaveBadge, ChallengeCard
-│   ├── domain/                # Pure, framework-free business logic (unit-tested)
-│   │   ├── crossing.ts
-│   │   ├── wave.ts
-│   │   ├── pace.ts
-│   │   └── weather.ts         # WMO code → label & icon mapping
-│   ├── db/
-│   │   ├── schema.ts          # Drizzle schema definitions
-│   │   ├── index.ts           # DB client
-│   │   └── migrations/        # Generated SQL + RLS migration files
-│   ├── actions/               # Next.js Server Actions (swims, splashes, pools, challenges)
+│   ├── app.html
+│   ├── app.css                # Tailwind v4 + CSS custom property design tokens
+│   ├── service-worker.ts      # Native SvelteKit offline cache + Web Push handler
+│   ├── routes/
+│   │   ├── +layout.svelte     # Auth listener + PWA shell (bottom nav + FAB)
+│   │   ├── +page.svelte       # Home: Lane Header, Crossing strip, Splashes, Feed
+│   │   ├── login/+page.svelte
+│   │   ├── invite/[token]/+page.svelte
+│   │   ├── goals/+page.svelte # Crossing ladder, Weekly Wave, Challenges
+│   │   ├── pools/+page.svelte # Poolbook (Germany & Cyprus spots)
+│   │   ├── profile/+page.svelte # Preferences, quiet hours, notifications, invite
+│   │   └── api/
+│   │       ├── weather/+server.ts
+│   │       ├── notify/+server.ts
+│   │       └── invites/+server.ts
 │   └── lib/
-│       ├── supabase/          # Server & browser Supabase clients
-│       ├── offline-queue.ts   # IndexedDB sync manager
-│       └── push.ts            # web-push helper + quiet hours filter
-├── drizzle.config.ts
-├── next.config.ts
+│       ├── domain/            # Pure, framework-free business logic (unit-tested)
+│       │   ├── crossing.ts
+│       │   ├── wave.ts
+│       │   ├── pace.ts
+│       │   ├── weather.ts     # WMO code → label & icon mapping
+│       │   └── schemas.ts     # Shared Zod schemas
+│       ├── firebase/
+│       │   ├── client.ts      # Browser Firebase SDK (Auth, Firestore offline, Storage)
+│       │   └── admin.server.ts # Server-only firebase-admin singleton
+│       ├── offline/
+│       │   └── photo-queue.ts # IndexedDB photo blob queue + compression
+│       ├── server/
+│       │   └── push.ts        # web-push helper + quiet hours filter
+│       └── components/
+│           ├── ui/            # Button, Sheet, Chip, Card primitives
+│           ├── lane/          # DualLocationHeader, SplashBar, SwimPostcard
+│           ├── logger/        # QuickLogSheet, DistanceStepper, PhotoPicker
+│           └── progress/      # CrossingTrack, WaveBadge, ChallengeCard
+├── Dockerfile                 # Multi-stage minimal Node 22 Alpine image for Cloud Run
+├── svelte.config.js           # @sveltejs/adapter-node
+├── vite.config.ts
 └── package.json
 ```
 
 ---
 
-## 9. Testing & Quality Strategy
+## 9. Google Cloud Deployment & Cost Controls ($0/month Target)
 
-- **Unit Tests (Vitest):** 100% coverage target on `src/domain/*` (Crossing milestones, Wave week-boundary math across `Europe/Berlin` and `Asia/Nicosia`, pace formatting, quiet-hours logic).
-- **Integration / RLS Tests:** SQL verification script confirming User C (non-member) cannot read or insert into Lane A's swims, pools, or photos.
-- **End-to-End Smoke Tests (Playwright):** Critical flows—Magic Link login (mocked), 15-second Swim logging, offline queue + reconnect sync, Splash creation, and Challenge creation.
-- **CI Gate:** `tsc --noEmit && eslint && vitest run && next build` must pass on every commit.
+1. **Cloud Run Service Configuration:**
+   - Region: `europe-west3` (Frankfurt) or `europe-west1` (Belgium) — low latency for both Germany and Cyprus (`europe-west1` is also an Always-Free Tier eligible region, or `us-central1` if maximizing free tier; check current GCP Always-Free Cloud Run regions during setup).
+   - `--min-instances=0`, `--max-instances=2`, `--memory=256Mi`, `--cpu=1`, `--cpu-throttling` (scale to zero when idle).
+2. **Artifact Registry Hygiene:**
+   - Configure an Artifact Registry cleanup policy to keep only the **2 most recent container images** so storage stays well below the 0.5 GB free tier.
+3. **Secrets & Budget Guardrail:**
+   - Store VAPID keys and Firebase Admin credentials in GCP Secret Manager (or Workload Identity / default Cloud Run service account so no JSON key file is even needed!).
+   - Set a **$1/month GCP Billing Budget Alert** on the project as a safety net.
+4. **CI/CD (GitHub Actions):**
+   - On PR/push: `svelte-check && eslint && vitest run && npm run build`.
+   - On merge to `main`: deploy Firestore/Storage rules via Firebase CLI, build container, push to Artifact Registry, and deploy to Cloud Run via Workload Identity Federation (no long-lived service account keys).
 
 ---
 
-## 10. Implementation Guidelines for Future AI Agents
+## 10. Testing & Quality Strategy
+
+- **Unit Tests (Vitest):** 100% coverage target on `src/lib/domain/*` (Crossing milestones, Wave week-boundary math across `Europe/Berlin` and `Asia/Nicosia`, pace formatting, quiet-hours logic).
+- **Security Rules Tests:** `@firebase/rules-unit-testing` with the Firestore & Storage Emulators confirming non-members cannot read or write another Lane's swims, pools, or photos.
+- **End-to-End Smoke Tests (Playwright):** Critical flows against Firebase Emulators—sign-in, 15-second Swim logging, offline save + reconnect sync, Splash creation, and Challenge creation.
+
+---
+
+## 11. Implementation Guidelines for Future AI Agents
 
 When implementing features in this codebase, AI agents MUST adhere to these invariants:
-1. **Keep `src/domain/` pure:** No React, Next.js, or Supabase imports inside `src/domain/`. All date/distance/streak logic belongs here and must have unit tests.
-2. **Never bypass RLS:** Application queries should respect authenticated user context; only use the Supabase service-role key inside tightly scoped server routines (e.g., invite token redemption or push dispatch) after explicit authorization checks.
-3. **Preserve offline idempotency:** Every swim creation path must accept and persist `client_id`.
-4. **Use Server Actions for mutations, Server Components for initial reads:** Keep client bundles lean; reserve Client Components for interactive sheets, optimistic UI, and Realtime listeners.
+1. **Keep `src/lib/domain/` pure:** No Svelte, SvelteKit, or Firebase imports inside `src/lib/domain/`. All date/distance/wave/pace logic belongs here and must have Vitest unit tests.
+2. **Use Svelte 5 Runes consistently:** Prefer `$state`, `$derived`, `$effect`, and `$props` over legacy Svelte 4 stores/exports.
+3. **Enforce Security Rules as the primary gate:** Never rely on client-side checks alone; every collection and storage path must have explicit rules in `firebase/firestore.rules` and `firebase/storage.rules`.
+4. **Preserve offline idempotency:** Always generate Swim IDs client-side (`crypto.randomUUID()`) so offline Firestore writes and photo uploads link cleanly without duplicates.
 5. **Respect design tokens:** Never hardcode hex colors or ad-hoc spacing in components; consume the CSS variables and Tailwind theme tokens specified in [Design Guideline](./design-guideline.md).

@@ -22,7 +22,7 @@ Lanemate feels like a crisp summer morning on a sunlit pool deck—combining the
 
 ## 2. Color System & Design Tokens
 
-All colors MUST be implemented as CSS custom properties in `src/app/globals.css` and mapped to Tailwind utilities. Never hardcode raw hex values inside components.
+All colors MUST be implemented as CSS custom properties in `src/app.css` and mapped to Tailwind utilities. Never hardcode raw hex values inside components.
 
 ### 2.1 Light Mode (Default — "Freibad Morning")
 
@@ -63,7 +63,7 @@ All colors MUST be implemented as CSS custom properties in `src/app/globals.css`
 
 ## 3. Typography
 
-A refined 3-voice pairing loaded via `next/font/google`:
+A refined 3-voice pairing loaded via `@fontsource` (self-hosted for instant offline PWA rendering) or `src/app.html`:
 - **UI & Body (`--font-sans`):** `Plus Jakarta Sans` — geometric, friendly, highly legible at small sizes in sunlight.
 - **Editorial Moments (`--font-serif`):** `Instrument Serif` (or `Fraunces` optical) — used sparingly for Crossing milestone titles, Lane header greeting, and seasonal recaps to give the app a warm postcard feel.
 - **Metrics & Data (`--font-mono`):** `JetBrains Mono` (or `Plus Jakarta Sans` with `font-variant-numeric: tabular-nums`) — used for distances (`1,500 m`), paces (`1:52 /100m`), temperatures (`21°C`), and local clocks (`18:45`) so numbers align cleanly.
@@ -183,6 +183,6 @@ Motion should feel like **buoyant water**—smooth, decelerating, never jarring 
 
 1. **Contrast:** All text must meet WCAG AA (`>= 4.5:1` for body, `>= 3:1` for large text/icons) in both Light and Dark modes, prioritizing outdoor readability.
 2. **Touch Targets:** Every interactive element (buttons, reaction pills, close icons, nav items) must have a minimum hit area of `44×44px` (`48×48px` preferred in the Quick-Log Sheet).
-3. **Icons:** Use **Lucide React** exclusively with a consistent `1.75px` stroke width. Never mix icon packs.
+3. **Icons:** Use **Lucide (`lucide-svelte`)** exclusively with a consistent `1.75px` stroke width. Never mix icon packs.
 4. **No Arbitrary Styling:** Future AI agents MUST NOT introduce new colors, font families, or heavy shadows outside this specification. When in doubt, use `--bg-surface`, `1px solid var(--border-subtle)`, and generous whitespace.
 5. **Loading & Offline States:** Every async view must include calm skeleton placeholders (matching card geometry, warm `--bg-subtle` pulse) rather than blocking spinners.
