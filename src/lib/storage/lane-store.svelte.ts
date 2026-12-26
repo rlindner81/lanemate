@@ -26,7 +26,7 @@ import { computeWeeklyWave, getLocalIsoWeekStart } from '$lib/domain/wave';
 import { deleteStoredPhoto } from '$lib/offline/photo-queue';
 import { createDemoSeed, type DemoSeedState } from './demo-seed';
 
-const STORAGE_KEY = 'lanemate:offline-demo:v1';
+const STORAGE_KEY = 'lanemate:offline-demo:v3';
 const THEME_KEY = 'lanemate:theme';
 
 interface PersistedData extends DemoSeedState {

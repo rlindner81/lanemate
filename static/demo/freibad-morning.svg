@@ -1,64 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sunlit German Freibad 50m lap lanes">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sunlit German 50m outdoor Freibad lap lanes at morning">
 	<defs>
-		<linearGradient id="poolWater" x1="0" y1="0" x2="1" y2="1">
-			<stop offset="0%" stop-color="#1EA4BE" />
-			<stop offset="55%" stop-color="#0E7C94" />
-			<stop offset="100%" stop-color="#0A6276" />
+		<linearGradient id="morningDeck" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#F6F3EC" />
+			<stop offset="78%" stop-color="#ECE7DC" />
+			<stop offset="100%" stop-color="#DDD6C7" />
 		</linearGradient>
-		<linearGradient id="deck" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#F2EFE8" />
-			<stop offset="100%" stop-color="#E3DFD5" />
+		<linearGradient id="poolGradient" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#199CB6" />
+			<stop offset="45%" stop-color="#0E7C94" />
+			<stop offset="100%" stop-color="#095E73" />
 		</linearGradient>
-		<linearGradient id="sunGlint" x1="0" y1="0" x2="1" y2="0.4">
-			<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34" />
-			<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+		<linearGradient id="sunBeam" x1="0" y1="0" x2="0.85" y2="0.7">
+			<stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.32" />
+			<stop offset="60%" stop-color="#E3F4F7" stop-opacity="0.09" />
+			<stop offset="100%" stop-color="#E3F4F7" stop-opacity="0" />
+		</linearGradient>
+		<linearGradient id="gutterShadow" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#063946" stop-opacity="0.42" />
+			<stop offset="100%" stop-color="#063946" stop-opacity="0" />
 		</linearGradient>
 	</defs>
 
-	<!-- Warm concrete pool deck top -->
-	<rect width="800" height="108" fill="url(#deck)" />
-	<line x1="0" y1="108" x2="800" y2="108" stroke="#D1CCC0" stroke-width="3" />
+	<!-- Warm architectural concrete pool deck -->
+	<rect width="800" height="122" fill="url(#morningDeck)" />
+	<!-- Subtle deck tile expansion joints in perspective -->
+	<g stroke="#DCD5C6" stroke-width="1.5" opacity="0.8">
+		<line x1="0" y1="54" x2="800" y2="54" />
+		<line x1="120" y1="0" x2="96" y2="122" />
+		<line x1="295" y1="0" x2="286" y2="122" />
+		<line x1="505" y1="0" x2="514" y2="122" />
+		<line x1="680" y1="0" x2="704" y2="122" />
+	</g>
+	<!-- Overflow stainless/stone coping edge -->
+	<rect y="114" width="800" height="10" fill="#FBF9F4" />
+	<line x1="0" y1="124" x2="800" y2="124" stroke="#C5BEB0" stroke-width="2" />
 
-	<!-- Starting block silhouettes -->
-	<rect x="145" y="54" width="64" height="44" rx="8" fill="#FFFFFF" stroke="#D8D3C7" stroke-width="2" />
-	<text x="177" y="83" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="18" fill="#4A5D66">3</text>
-	<rect x="372" y="54" width="64" height="44" rx="8" fill="#FFFFFF" stroke="#D8D3C7" stroke-width="2" />
-	<text x="404" y="83" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="18" fill="#4A5D66">4</text>
-	<rect x="598" y="54" width="64" height="44" rx="8" fill="#FFFFFF" stroke="#D8D3C7" stroke-width="2" />
-	<text x="630" y="83" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="18" fill="#4A5D66">5</text>
-
-	<!-- Turquoise 50m pool water -->
-	<rect y="108" width="800" height="392" fill="url(#poolWater)" />
-
-	<!-- Subtle tiled lane bottom lines -->
-	<g opacity="0.28" stroke="#083C47" stroke-width="10" stroke-linecap="round">
-		<line x1="177" y1="145" x2="128" y2="485" />
-		<line x1="404" y1="145" x2="404" y2="485" />
-		<line x1="630" y1="145" x2="679" y2="485" />
-		<line x1="150" y1="145" x2="204" y2="145" />
-		<line x1="376" y1="145" x2="432" y2="145" />
-		<line x1="602" y1="145" x2="658" y2="145" />
+	<!-- Soft morning shadows under starting blocks -->
+	<g fill="#B8B0A0" opacity="0.35">
+		<polygon points="154,104 218,104 242,114 168,114" />
+		<polygon points="368,104 432,104 456,114 382,114" />
+		<polygon points="582,104 646,104 670,114 596,114" />
 	</g>
 
-	<!-- Sunlit water caustics / ripples -->
-	<polygon points="0,108 520,108 320,500 0,500" fill="url(#sunGlint)" />
-	<g stroke="#E3F4F7" stroke-opacity="0.32" stroke-width="3" fill="none" stroke-linecap="round">
-		<path d="M55 210 q35 -8 70 0 t70 0" />
-		<path d="M295 275 q40 -10 80 0 t80 0" />
-		<path d="M480 190 q35 -7 70 0 t70 0" />
-		<path d="M160 390 q45 -10 90 0 t90 0" />
-		<path d="M510 365 q40 -9 80 0 t80 0" />
+	<!-- Competition starting blocks (lanes 3, 4, 5) -->
+	<g>
+		<!-- Block 3 -->
+		<rect x="174" y="88" width="24" height="18" rx="3" fill="#B5C4CA" />
+		<rect x="150" y="56" width="72" height="36" rx="7" fill="#FFFFFF" stroke="#D7D1C4" stroke-width="2" />
+		<rect x="150" y="56" width="72" height="9" rx="4" fill="#E3F4F7" />
+		<text x="186" y="82" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="17" fill="#122026">3</text>
+
+		<!-- Block 4 -->
+		<rect x="388" y="88" width="24" height="18" rx="3" fill="#B5C4CA" />
+		<rect x="364" y="56" width="72" height="36" rx="7" fill="#FFFFFF" stroke="#D7D1C4" stroke-width="2" />
+		<rect x="364" y="56" width="72" height="9" rx="4" fill="#E3F4F7" />
+		<text x="400" y="82" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="17" fill="#122026">4</text>
+
+		<!-- Block 5 -->
+		<rect x="602" y="88" width="24" height="18" rx="3" fill="#B5C4CA" />
+		<rect x="578" y="56" width="72" height="36" rx="7" fill="#FFFFFF" stroke="#D7D1C4" stroke-width="2" />
+		<rect x="578" y="56" width="72" height="9" rx="4" fill="#E3F4F7" />
+		<text x="614" y="82" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="17" fill="#122026">5</text>
 	</g>
 
-	<!-- Floating buoy lane ropes -->
-	<g stroke-width="8" stroke-linecap="round" stroke-dasharray="14 14">
-		<line x1="290" y1="112" x2="262" y2="500" stroke="#F7F6F2" />
-		<line x1="290" y1="126" x2="262" y2="500" stroke="#E86A33" />
-		<line x1="518" y1="112" x2="546" y2="500" stroke="#F7F6F2" />
-		<line x1="518" y1="126" x2="546" y2="500" stroke="#E86A33" />
+	<!-- Turquoise 50m Olympic pool water -->
+	<rect y="124" width="800" height="376" fill="url(#poolGradient)" />
+	<rect y="124" width="800" height="22" fill="url(#gutterShadow)" />
+
+	<!-- Subtle underwater perspective tile lines -->
+	<g stroke="#2BB0C9" stroke-opacity="0.16" stroke-width="1.5">
+		<line x1="0" y1="184" x2="800" y2="184" />
+		<line x1="0" y1="252" x2="800" y2="252" />
+		<line x1="0" y1="334" x2="800" y2="334" />
+		<line x1="0" y1="428" x2="800" y2="428" />
 	</g>
 
-	<!-- Morning sun glow top-left -->
-	<circle cx="76" cy="46" r="24" fill="#FDEEE7" opacity="0.9" />
-	<circle cx="76" cy="46" r="14" fill="#E86A33" opacity="0.85" />
+	<!-- Underwater competition lane T-lines in crisp 1-point perspective -->
+	<g stroke="#063B48" stroke-opacity="0.45" stroke-width="9" stroke-linecap="round">
+		<!-- Lane 3 -->
+		<line x1="158" y1="168" x2="210" y2="168" />
+		<line x1="184" y1="168" x2="108" y2="494" />
+		<!-- Lane 4 -->
+		<line x1="374" y1="168" x2="426" y2="168" />
+		<line x1="400" y1="168" x2="400" y2="494" />
+		<!-- Lane 5 -->
+		<line x1="590" y1="168" x2="642" y2="168" />
+		<line x1="616" y1="168" x2="692" y2="494" />
+	</g>
+
+	<!-- Morning diagonal sunlight shaft across the water -->
+	<polygon points="0,124 440,124 235,500 0,500" fill="url(#sunBeam)" />
+
+	<!-- Delicate sunlit water caustics & surface shimmer -->
+	<g stroke="#E6F8FB" stroke-opacity="0.28" stroke-width="2.2" fill="none" stroke-linecap="round">
+		<path d="M52 214 q32 -5 64 0 t64 0" />
+		<path d="M312 248 q38 -6 76 0 t76 0" />
+		<path d="M518 202 q30 -4 60 0 t60 0" />
+		<path d="M132 348 q42 -6 84 0 t84 0" />
+		<path d="M484 366 q40 -6 80 0 t80 0" />
+		<path d="M294 446 q48 -7 96 0 t96 0" />
+	</g>
+
+	<!-- Left floating lane rope (between lanes 3 & 4) with shadow + crisp buoy discs -->
+	<line x1="292" y1="128" x2="250" y2="500" stroke="#063946" stroke-opacity="0.3" stroke-width="11" stroke-linecap="round" />
+	<line x1="292" y1="124" x2="252" y2="500" stroke="#E3F4F7" stroke-width="3" />
+	<g stroke-width="9.5" stroke-linecap="round">
+		<!-- First 5m red/buoy-orange marker zone -->
+		<line x1="291" y1="130" x2="281" y2="220" stroke="#E86A33" stroke-dasharray="10 5" />
+		<!-- White & turquoise alternating segments -->
+		<line x1="280" y1="230" x2="269" y2="334" stroke="#F7F6F2" stroke-dasharray="12 5" />
+		<line x1="268" y1="344" x2="256" y2="454" stroke="#34B3CE" stroke-dasharray="14 5" />
+		<line x1="255" y1="464" x2="251" y2="500" stroke="#F7F6F2" stroke-dasharray="14 5" />
+	</g>
+
+	<!-- Right floating lane rope (between lanes 4 & 5) with shadow + crisp buoy discs -->
+	<line x1="508" y1="128" x2="550" y2="500" stroke="#063946" stroke-opacity="0.3" stroke-width="11" stroke-linecap="round" />
+	<line x1="508" y1="124" x2="548" y2="500" stroke="#E3F4F7" stroke-width="3" />
+	<g stroke-width="9.5" stroke-linecap="round">
+		<!-- First 5m buoy-orange marker zone -->
+		<line x1="509" y1="130" x2="519" y2="220" stroke="#E86A33" stroke-dasharray="10 5" />
+		<!-- White & turquoise alternating segments -->
+		<line x1="520" y1="230" x2="531" y2="334" stroke="#F7F6F2" stroke-dasharray="12 5" />
+		<line x1="532" y1="344" x2="544" y2="454" stroke="#34B3CE" stroke-dasharray="14 5" />
+		<line x1="545" y1="464" x2="549" y2="500" stroke="#F7F6F2" stroke-dasharray="14 5" />
+	</g>
 </svg>

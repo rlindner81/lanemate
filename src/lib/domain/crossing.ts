@@ -23,13 +23,13 @@ export const DEFAULT_CROSSING_MILESTONES: ReadonlyArray<CrossingMilestone> = [
 	{
 		id: 'cyprus_coast',
 		title: 'Cyprus Coastline Loop',
-		subtitle: 'Limassol to Paphos and back along the salt',
+		subtitle: 'Paphos to Limassol and back along the salt',
 		targetMeters: 150_000
 	},
 	{
 		id: 'across_the_alps',
 		title: 'Across the Alps',
-		subtitle: 'Munich over the Brenner Pass to the Adriatic',
+		subtitle: 'Heidelberg south over the Alps to the Adriatic',
 		targetMeters: 350_000
 	},
 	{

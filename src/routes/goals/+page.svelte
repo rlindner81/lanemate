@@ -68,7 +68,7 @@
 			Shared Goals
 		</h1>
 		<p class="mt-0.5 text-[14px] text-ink-secondary">
-			Every meter in Munich and Limassol moves the same buoy forward.
+			Every meter in Heidelberg and Paphos moves the same buoy forward.
 		</p>
 	</div>
 
@@ -80,7 +80,7 @@
 					<Compass size={13} strokeWidth={1.75} />
 					The Crossing
 				</p>
-				<h2 class="mt-1 font-serif text-[28px] leading-[34px] text-ink-primary">
+				<h2 class="mt-1 font-serif text-[25px] leading-[31px] font-semibold tracking-[-0.015em] text-ink-primary">
 					{crossing.activeMilestone.title}
 				</h2>
 				<p class="mt-0.5 text-[13px] text-ink-secondary">

@@ -109,7 +109,7 @@
 					required
 					maxlength={60}
 					bind:value={name}
-					placeholder="Pool name (e.g. Michaelibad)"
+					placeholder="Pool name (e.g. Thermalbad)"
 					class="min-h-[48px] rounded-[14px] border border-border-subtle bg-canvas px-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-pool focus:outline-none"
 				/>
 				<input
@@ -117,7 +117,7 @@
 					required
 					maxlength={40}
 					bind:value={city}
-					placeholder="City (e.g. Munich)"
+					placeholder="City (e.g. Heidelberg)"
 					class="min-h-[48px] rounded-[14px] border border-border-subtle bg-canvas px-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-pool focus:outline-none"
 				/>
 			</div>

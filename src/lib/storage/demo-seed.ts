@@ -34,14 +34,14 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 
 	const lane: Lane = {
 		id: 'lane-de-cy',
-		name: 'Germany ↔ Cyprus',
+		name: 'Heidelberg ↔ Paphos',
 		memberIds: ['richard', 'paolo'],
 		members: {
 			richard: {
 				id: 'richard',
 				displayName: 'Richard',
 				initials: 'RL',
-				homeCity: 'Munich',
+				homeCity: 'Heidelberg',
 				countryCode: 'DE',
 				timezone: 'Europe/Berlin',
 				accentKey: 'pool',
@@ -49,7 +49,7 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 				quietHoursStart: 22,
 				quietHoursEnd: 7,
 				currentWeather: {
-					airTempC: 19,
+					airTempC: 18,
 					weatherCode: 2
 				}
 			},
@@ -57,7 +57,7 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 				id: 'paolo',
 				displayName: 'Paolo',
 				initials: 'PA',
-				homeCity: 'Limassol',
+				homeCity: 'Paphos',
 				countryCode: 'CY',
 				timezone: 'Asia/Nicosia',
 				accentKey: 'sun',
@@ -75,61 +75,63 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 
 	const pools: Pool[] = [
 		{
-			id: 'pool-dantebad',
-			name: 'Dantebad',
-			city: 'Munich',
+			id: 'pool-aqwa-freibad',
+			name: 'AQWA Freibad',
+			city: 'Walldorf',
 			countryCode: 'DE',
 			poolType: 'outdoor_pool',
 			lengthMeters: 50,
-			notes: 'Heated outdoor 50m lane — steamy and peaceful before 08:30.',
+			notes:
+				'50m Olympic outdoor pool (May–Sept, early swim from 07:00) right next to the natural Badesee.',
 			createdBy: 'richard',
 			createdAt: daysAgo(now, 45)
 		},
 		{
-			id: 'pool-nordbad',
-			name: 'Nordbad',
-			city: 'Munich',
+			id: 'pool-hasenleiser',
+			name: 'Hallenbad Hasenleiser',
+			city: 'Heidelberg',
 			countryCode: 'DE',
 			poolType: 'indoor_pool',
 			lengthMeters: 25,
-			notes: 'Lane 3 is usually calm after 18:30. Concrete roof kills cell signal.',
+			notes:
+				'25m indoor pool in Rohrbach with a fast lane (Schnellschwimmbahn), 27°C water (30°C Wed/Thu Warmbadetage), plus sauna.',
 			createdBy: 'richard',
 			createdAt: daysAgo(now, 40)
 		},
 		{
-			id: 'pool-limassol-olympic',
-			name: 'Limassol Olympic Pool',
-			city: 'Limassol',
+			id: 'pool-paphos-municipal',
+			name: 'Paphos Municipal Pool',
+			city: 'Paphos',
 			countryCode: 'CY',
 			poolType: 'outdoor_pool',
 			lengthMeters: 50,
-			notes: 'Bright glare after 09:00 — bring mirrored goggles.',
+			notes: 'Sunlit 50m outdoor lanes — bring mirrored goggles after 09:00.',
 			createdBy: 'paolo',
 			createdAt: daysAgo(now, 42)
 		},
 		{
-			id: 'pool-ladys-mile',
-			name: "Lady's Mile Sea",
-			city: 'Limassol',
+			id: 'pool-paphos-baths',
+			name: 'Paphos Municipal Baths',
+			city: 'Paphos',
 			countryCode: 'CY',
 			poolType: 'open_water',
 			lengthMeters: null,
-			notes: 'Crystal-clear morning salt water. Swim along the yellow buoys.',
+			notes: 'Stone steps straight into clear Kato Paphos salt water. Best before 08:00.',
 			createdBy: 'paolo',
 			createdAt: daysAgo(now, 38)
 		}
 	];
 
-	// Historical baseline swims spread across prior weeks so:
-	// - Total combined distance is ~59,800 m (just 3.2 km shy of Crossing Lake Constance 63 km!)
-	// - Weekly Wave is at 3 consecutive weeks (Paolo already swam this week; Richard's next swim extends it to 4!)
+	// Historical baseline swims spread across prior ISO weeks so:
+	// - Total combined distance is 59.8 km (just 3.2 km shy of Crossing Lake Constance 63 km)
+	// - Weekly Wave is at 3 consecutive weeks (Paolo already swam this week; Richard's next swim extends it to 4)
 	const swims: Swim[] = [
 		{
 			id: 'swim-1',
 			userId: 'paolo',
-			poolId: 'pool-ladys-mile',
-			poolNameSnapshot: "Lady's Mile Sea",
-			citySnapshot: 'Limassol',
+			poolId: 'pool-paphos-baths',
+			poolNameSnapshot: 'Paphos Municipal Baths',
+			citySnapshot: 'Paphos',
 			swamAt: hoursAgo(now, 3),
 			distanceMeters: 2200,
 			lanesCount: null,
@@ -138,7 +140,7 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 			airTempC: 27,
 			weatherCode: 0,
 			vibe: 'sun_drenched',
-			note: 'Glass-flat Mediterranean at 07:30. Saw two sea turtles past the outer buoy.',
+			note: 'Glass-flat Mediterranean off Kato Paphos at 07:30. Clear all the way to the seabed.',
 			photoRef: '/demo/cyprus-sea.svg',
 			reactions: {
 				'☀️': ['richard'],
@@ -148,7 +150,7 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 				{
 					id: 'cmt-1',
 					userId: 'richard',
-					body: 'Unfairly idyllic. Packing my goggles for Dantebad after work.',
+					body: 'Unfairly idyllic. Packing my goggles for Hasenleiser after work.',
 					createdAt: hoursAgo(now, 2)
 				}
 			],
@@ -158,18 +160,18 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 		{
 			id: 'swim-2',
 			userId: 'richard',
-			poolId: 'pool-dantebad',
-			poolNameSnapshot: 'Dantebad',
-			citySnapshot: 'Munich',
+			poolId: 'pool-aqwa-freibad',
+			poolNameSnapshot: 'AQWA Freibad',
+			citySnapshot: 'Walldorf',
 			swamAt: isoWeekDay(lastWeekStart, 2, 7),
 			distanceMeters: 1800,
 			lanesCount: 36,
 			durationMinutes: 38,
-			waterTempC: 25,
-			airTempC: 16,
+			waterTempC: 24,
+			airTempC: 17,
 			weatherCode: 2,
 			vibe: 'smooth',
-			note: 'Crisp morning air over the heated 50m lane. Had lane 4 completely to myself.',
+			note: 'Crisp morning 50m Olympiabecken session. Calm water and open lanes.',
 			photoRef: '/demo/freibad-morning.svg',
 			reactions: {
 				'🏊': ['paolo'],
@@ -182,9 +184,9 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 		{
 			id: 'swim-3',
 			userId: 'paolo',
-			poolId: 'pool-limassol-olympic',
-			poolNameSnapshot: 'Limassol Olympic Pool',
-			citySnapshot: 'Limassol',
+			poolId: 'pool-paphos-municipal',
+			poolNameSnapshot: 'Paphos Municipal Pool',
+			citySnapshot: 'Paphos',
 			swamAt: isoWeekDay(lastWeekStart, 4, 6),
 			distanceMeters: 2500,
 			lanesCount: 50,
@@ -193,7 +195,7 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 			airTempC: 28,
 			weatherCode: 0,
 			vibe: 'fast',
-			note: '10 × 100m threshold set in the middle. Espresso on the terrace after.',
+			note: '10 × 100m threshold set in the middle. Iced freddoccino by the harbor after.',
 			photoRef: null,
 			reactions: {
 				'🔥': ['richard']
@@ -205,18 +207,18 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 		{
 			id: 'swim-4',
 			userId: 'richard',
-			poolId: 'pool-nordbad',
-			poolNameSnapshot: 'Nordbad',
-			citySnapshot: 'Munich',
+			poolId: 'pool-hasenleiser',
+			poolNameSnapshot: 'Hallenbad Hasenleiser',
+			citySnapshot: 'Heidelberg',
 			swamAt: isoWeekDay(twoWeeksAgoStart, 3, 18),
 			distanceMeters: 1500,
 			lanesCount: 60,
 			durationMinutes: 33,
-			waterTempC: 26,
-			airTempC: 12,
+			waterTempC: 27,
+			airTempC: 11,
 			weatherCode: 61,
 			vibe: 'meditative',
-			note: 'Rainy evening indoor session. Steady pull-buoy rhythm.',
+			note: 'Rainy evening in Rohrbach. Fast lane was wide open, sauna after.',
 			photoRef: null,
 			reactions: {
 				'🌊': ['paolo']
@@ -229,9 +231,9 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 		{
 			id: 'swim-5',
 			userId: 'richard',
-			poolId: 'pool-dantebad',
-			poolNameSnapshot: 'Dantebad',
-			citySnapshot: 'Munich',
+			poolId: 'pool-aqwa-freibad',
+			poolNameSnapshot: 'AQWA Freibad',
+			citySnapshot: 'Walldorf',
 			swamAt: isoWeekDay(threeWeeksAgoStart, 1, 7),
 			distanceMeters: 25_200,
 			lanesCount: 504,
@@ -240,7 +242,7 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 			airTempC: 21,
 			weatherCode: 1,
 			vibe: 'smooth',
-			note: 'Earlier season logbook import — Munich summer sets.',
+			note: 'Earlier season logbook import — summer 50m morning sets at AQWA.',
 			photoRef: null,
 			reactions: { '🏊': ['paolo'] },
 			comments: [],
@@ -250,9 +252,9 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 		{
 			id: 'swim-6',
 			userId: 'paolo',
-			poolId: 'pool-limassol-olympic',
-			poolNameSnapshot: 'Limassol Olympic Pool',
-			citySnapshot: 'Limassol',
+			poolId: 'pool-paphos-municipal',
+			poolNameSnapshot: 'Paphos Municipal Pool',
+			citySnapshot: 'Paphos',
 			swamAt: isoWeekDay(threeWeeksAgoStart, 3, 7),
 			distanceMeters: 26_600,
 			lanesCount: 532,
@@ -261,7 +263,7 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 			airTempC: 29,
 			weatherCode: 0,
 			vibe: 'sun_drenched',
-			note: 'Earlier season logbook import — first month in Cyprus.',
+			note: 'Earlier season logbook import — first month swimming in Paphos.',
 			photoRef: null,
 			reactions: { '☀️': ['richard'] },
 			comments: [],
@@ -287,7 +289,7 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 			id: 'pause-1',
 			userId: 'paolo',
 			weekStart: twoWeeksAgoStart,
-			reason: 'Moving boxes into the Limassol flat',
+			reason: 'Unpacking boxes in the Paphos flat',
 			createdAt: daysAgo(now, 14)
 		}
 	];

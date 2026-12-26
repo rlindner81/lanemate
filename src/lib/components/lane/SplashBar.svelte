@@ -110,7 +110,7 @@
 				type="text"
 				bind:value={customMessage}
 				maxlength={80}
-				placeholder="e.g. Heading to Dantebad in 20 min…"
+				placeholder="e.g. Heading to Hasenleiser in 20 min…"
 				class="min-h-[44px] flex-1 rounded-[14px] border border-border-subtle bg-surface px-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-pool focus:outline-none"
 			/>
 			<button

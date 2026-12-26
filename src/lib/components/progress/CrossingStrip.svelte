@@ -20,7 +20,7 @@
 			<p class="text-[11px] font-semibold tracking-[0.04em] text-ink-muted uppercase">
 				Shared Crossing · Wave {wave.streakWeeks}w
 			</p>
-			<h2 class="mt-0.5 font-serif text-[26px] leading-[30px] text-ink-primary">
+			<h2 class="mt-0.5 font-serif text-[22px] leading-[28px] font-semibold tracking-[-0.015em] text-ink-primary">
 				{crossing.activeMilestone.title}
 			</h2>
 		</div>

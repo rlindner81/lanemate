@@ -67,7 +67,7 @@ Use these exact terms across TypeScript types, Firestore collections, routes, an
    - Mobile-first PWA shell (`max-w-[520px]` centered on desktop), respecting `env(safe-area-inset-*)`.
    - Minimum `44×44px` touch targets (`48×48px` in the Quick-Log Bottom Sheet).
    - Keep swim logging under 15 seconds (smart defaults, stepper/chip inputs, optional details collapsed by default).
-4. **Icons & Fonts:** Use `lucide-svelte` exclusively (`1.75px` stroke width). Load `Plus Jakarta Sans`, `Instrument Serif`, and `JetBrains Mono` via `@fontsource`.
+4. **Icons & Fonts:** Use `lucide-svelte` exclusively (`1.75px` stroke width). Load `Plus Jakarta Sans`, `Fraunces`, and `JetBrains Mono` via `@fontsource`.
 5. **Tone & Scope Guardrail:** Keep copy warm, grounded, and understated. Never add public feeds, leaderboards, ads, complex stroke biomechanics, or guilt-inducing daily streaks (see Non-Goals in `docs/product-vision.md`).
 
 ---

@@ -43,12 +43,12 @@ describe('Zod domain schemas', () => {
 
 	it('validates pool creation', () => {
 		const parsed = createPoolSchema.safeParse({
-			name: 'Nordbad',
-			city: 'Munich',
+			name: 'Hallenbad Hasenleiser',
+			city: 'Heidelberg',
 			countryCode: 'DE',
 			poolType: 'indoor_pool',
 			lengthMeters: 25,
-			notes: 'Lane 3 empty after 18:30'
+			notes: 'Fast lane (Schnellschwimmbahn) usually calm after 18:30'
 		});
 		expect(parsed.success).toBe(true);
 	});

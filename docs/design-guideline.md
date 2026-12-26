@@ -65,14 +65,14 @@ All colors MUST be implemented as CSS custom properties in `src/app.css` and map
 
 A refined 3-voice pairing loaded via `@fontsource` (self-hosted for instant offline PWA rendering) or `src/app.html`:
 - **UI & Body (`--font-sans`):** `Plus Jakarta Sans` — geometric, friendly, highly legible at small sizes in sunlight.
-- **Editorial Moments (`--font-serif`):** `Instrument Serif` (or `Fraunces` optical) — used sparingly for Crossing milestone titles, Lane header greeting, and seasonal recaps to give the app a warm postcard feel.
+- **Editorial Moments (`--font-serif`):** `Fraunces` (optical soft serif, weights 500–600) — used sparingly for Crossing milestone titles, Lane header greeting, and seasonal recaps to give the app a warm Mediterranean postcard feel without feeling cramped or overly condensed.
 - **Metrics & Data (`--font-mono`):** `JetBrains Mono` (or `Plus Jakarta Sans` with `font-variant-numeric: tabular-nums`) — used for distances (`1,500 m`), paces (`1:52 /100m`), temperatures (`21°C`), and local clocks (`18:45`) so numbers align cleanly.
 
 ### Type Scale
 
 | Role | Size / Line-Height | Weight | Notes |
 | :--- | :--- | :--- | :--- |
-| **Display / Crossing Title** | `28px / 34px` | 400 (Serif) | Used on Crossing hero & milestone celebrations |
+| **Display / Crossing Title** | `24px / 30px` | 600 (Serif, `-0.015em`) | Used on Crossing hero & milestone celebrations |
 | **Page Title** | `22px / 28px` | 700 (Sans) | Tight tracking (`-0.02em`) |
 | **Metric Hero (Distance)** | `28px / 32px` | 700 (Sans, `tabular-nums`) | Swim Postcard primary distance |
 | **Card Title** | `16px / 22px` | 600 (Sans) | Pool names, Challenge titles |
