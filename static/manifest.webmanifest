@@ -1,7 +1,7 @@
 {
-	"name": "Lanemate",
-	"short_name": "Lanemate",
-	"description": "Make swimming apart feel like swimming together.",
+	"name": "Pacemate",
+	"short_name": "Pacemate",
+	"description": "Make swimming, running, and cycling apart feel like moving together.",
 	"start_url": "/",
 	"display": "standalone",
 	"background_color": "#F7F6F2",

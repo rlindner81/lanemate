@@ -1,175 +1,103 @@
-# Lanemate — Product Vision
+# Pacemate — Product Vision
 
-> **Document Purpose:** Source-of-truth product specification for **Lanemate**, written to guide human builders and future AI engineering/design agents.
-> **Status:** v1.0 — Foundational Vision
+> **Document Purpose:** Source-of-truth product specification for **Pacemate**, written to guide human builders and future AI engineering/design agents.
+> **Status:** v2.0 — Three-Sport Vision (Swimming, Running, Cycling)
 > **Companion Docs:** [Technical Architecture](./architecture.md) · [Design Guideline](./design-guideline.md)
 
 ---
 
 ## 1. The Story & Problem
 
-Two friends used to swim lanes together every summer in Germany—meeting at the local *Freibad*, pushing through 50-meter sets side by side, complaining about cold water, and catching up on the pool deck afterward.
+Good movement habits thrive on companionship—meeting a friend at the local *Freibad* for morning 50m sets, lacing up for a Sunday riverside run, or rolling out into the hills for a Saturday coffee ride.
 
-Now, **Paolo is moving to Cyprus** while his swim partner stays in **Germany**.
+Then life spreads friends across cities and countries:
+- **Swimming:** Richard in **Heidelberg** and Paolo in **Paphos, Cyprus** (+1 hour).
+- **Running:** Richard in **Heidelberg**, Ben in **Frankfurt**, and Hendrik in **Eindhoven**.
+- **Cycling:** Richard in **Heidelberg** and Ines in **Karlsruhe**.
 
-Distance breaks the natural glue of a shared habit:
-- There is no longer a shared physical meeting time or poolside deck.
-- Generic fitness apps (Strava, Garmin Connect, Apple Fitness) optimize for public performance, leaderboards, and biomechanical metrics—not for the quiet, personal camaraderie of two friends keeping a ritual alive across 2,500 kilometers.
-- Chat apps (WhatsApp, Telegram) bury swim updates under everyday messages and provide no sense of shared momentum, cumulative distance, or playful accountability.
+Distance breaks the natural glue of a shared ritual:
+- Generic fitness apps (Strava, Garmin Connect, Apple Fitness) optimize for public broadcasts, global leaderboards, KOM segments, and dense telemetry—not for the quiet camaraderie of close friends keeping a habit alive apart.
+- Chat apps (WhatsApp, Signal) bury updates under everyday messages and provide no sense of shared momentum, cumulative distance, or playful accountability.
 
-**The core question Lanemate answers:**
-*How do two friends swimming in different countries, climates, and time zones still feel like they are sharing a lane?*
+**The core question Pacemate answers:**
+*How do close friends swimming, running, or cycling in different cities, climates, and time zones still feel like they are moving side by side?*
 
 ---
 
 ## 2. Product Vision & Principles
 
-**Vision:** Make swimming apart feel like swimming together.
+**Vision:** Make moving apart feel like moving together.
 
-**Lanemate** is an intimate, mobile-first web app (PWA) for a pair of swim buddies (with optional room for a tiny circle of close friends) to log swims effortlessly from the poolside, share the atmosphere of where they swam, nudge each other into the water, and build a shared distance story over seasons and years.
+**Pacemate** is an intimate, mobile-first PWA built around private, sport-dedicated **Circles** (2–6 friends each). Each of the three core sports—**Swimming**, **Running**, and **Cycling**—is a first-class experience with its own native units, pace/speed calculations, saved spots & routes, atmosphere tags, reactions, nudges, and geographic distance crossings.
 
 ### Guiding Product Principles
-1. **Intimate, Never Broadcast:** Built for 2 people first (extensible to a private "Lane" of up to 6 friends). No public feeds, no follower counts, no strangers, no algorithmic noise.
-2. **Poolside-First (15-Second Logging):** A swimmer with wet hands in bright sunlight must be able to log a swim in under 15 seconds. Friction kills habits; speed preserves them.
-3. **Atmosphere Over Telemetry:** Meters and duration matter, *and* so does the fact that it was 19°C and raining in Germany while Paolo swam in 28°C Mediterranean sun in Cyprus. Context creates connection.
-4. **Warm Accountability, Zero Guilt:** Motivate through shared momentum ("Keep the Wave") and playful nudges, never punishing broken daily streaks. Real life, travel, and winter happen.
-5. **Co-op First, Friendly Rivalry Second:** The default frame is *us together* (combined distance, shared milestones), accented by lighthearted weekly duels and banter.
+1. **Intimate, Never Broadcast:** Dedicated private **Circles** of 2–6 friends per sport. No public feeds, no follower counts, no strangers, no algorithmic noise.
+2. **15-Second Outdoor Logging:** Whether with wet hands on a pool deck, sweaty thumbs after a run, or cycling gloves at a café stop, logging a session must take under 15 seconds—and work offline.
+3. **First-Class Across All Three Sports:** Swimming isn't bolted onto running, and cycling isn't an afterthought. Every sport has native distance controls (lanes/meters vs. km), native pace/speed (`/100m`, `/km`, `km/h`), native context (water temp vs. elevation gain), and calibrated milestone ladders.
+4. **Atmosphere Over Telemetry:** Distance and pace matter, *and* so does the fact that it was 11°C and raining in Heidelberg while Paolo swam in 27°C Paphos sun, or that Hendrik caught a crisp Dutch morning in Eindhoven while Ben ran along the Main in Frankfurt.
+5. **Warm Accountability, Zero Guilt:** Motivate through shared weekly **Rhythm** (with travel/rest week pauses) and playful 1-tap **Pings**, never punishing broken daily streaks.
+6. **Co-op First, Friendly Rivalry Second:** The default frame is *us together* (combined Crossing distance, shared weekly Rhythm), accented by lighthearted challenges.
 
 ---
 
-## 3. Target Users & Context of Use
-
-### Primary Personas
-- **The Germany Swimmer (CET/CEST):** Swims outdoors during *Freibad* season (May–September) and transitions to *Hallenbad* (indoor 25m/50m pools) in cooler months. Faces variable weather and needs extra motivation on grey days.
-- **Paolo in Cyprus (EET/EEST, +1 hour):** Enjoys a much longer outdoor season, switching between lap pools and Mediterranean open-water swims. Wants to stay anchored to his friend back in Germany and share the Cyprus poolside vibe.
-
-### Real-World Usage Moments
-| Moment | User Need | App Role |
-| :--- | :--- | :--- |
-| **Pre-swim hesitation** | Needs a gentle push to pack the swim bag. | See that the other friend just swam, or tap a **"Splash"** nudge (*"Going in 20 min, join me?"*). |
-| **Poolside (post-swim)** | Wet hands, bright glare, spotty signal in an indoor pool. | Open PWA, log lanes/meters + vibe + optional photo in <15s (works offline). |
-| **Evening wind-down** | Curious how the other friend's swim went. | Read the friend's **Swim Postcard**, see their local weather/temp, drop a reaction or short reply. |
-| **Weekly / Seasonal check-in** | Wants to feel long-term progress. | Check the shared **Crossing** distance, weekly **Wave** rhythm, or start a playful weekend challenge. |
-
----
-
-## 4. Core Domain Glossary
+## 3. Core Domain Glossary
 
 Future AI agents and contributors must use these exact domain terms consistently across code, copy, and UI:
 
-- **Swimmer:** An authenticated user with a display name, home city, timezone, and default pool/unit preferences.
-- **Lane:** A private, invite-only shared space (default: 2 Swimmers; soft cap: 6) that scopes all swims, goals, splashes, and pools.
-- **Pool:** A saved swimming location belonging to a Swimmer (or shared in the Lane), categorized as `outdoor_pool`, `indoor_pool`, or `open_water`, with a default length (`25m`, `50m`, or `open`) and optional coordinates for automatic weather lookup.
-- **Swim (Postcard):** A single logged swim session containing distance (meters), optional lane count, optional duration, pool reference, local weather/temperature snapshot, vibe tag, optional short note, and optional photo.
-- **Splash:** A lightweight, single-tap asynchronous nudge sent to the Lane (e.g., *"Heading to the pool"*, *"Your turn!"*, *"Freezing water today"*), triggering a push notification.
-- **Crossing:** A long-term cooperative distance journey that sums all Swimmers' meters in the Lane against meaningful geographic milestones (e.g., *Bodensee*, *Across the Alps*, *Germany to Cyprus*).
-- **Wave:** The Lane's shared weekly rhythm indicator (e.g., both Swimmers completing at least 1–2 swims in a week keeps the Wave rolling—forgiving of rest days, celebrating consistency).
-- **Challenge:** An optional, time-boxed mini-event (3 days, 1 week, or 1 month) in either **Co-op** mode (e.g., *"Swim 10 km together this week"*) or **Friendly Duel** mode (e.g., *"Most meters this weekend"*).
+- **Sport:** `'swimming' | 'running' | 'cycling'`. Each Circle belongs to one Sport, which configures its visual accent, metrics, spots, vibes, reactions, nudges, and crossings.
+- **Member (Pacemate):** An authenticated user with a display name, home city, country code, IANA timezone, and personal weekly target / quiet hours.
+- **Circle:** A private, invite-only space for 2–6 Members dedicated to a single Sport (e.g., *Heidelberg ↔ Paphos* for Swimming, *Heidelberg · Frankfurt · Eindhoven* for Running, *Heidelberg ↔ Karlsruhe* for Cycling).
+- **Spot:** A saved location or favorite route in a Circle's Spotbook:
+  - *Swimming ("Poolbook"):* `outdoor_pool`, `indoor_pool`, or `open_water`, with optional lane length (`25m` / `50m`).
+  - *Running ("Run Routes"):* `road`, `trail`, `track`, or `park`, with optional typical distance and elevation gain.
+  - *Cycling ("Bike Routes"):* `road_ride`, `gravel`, `commute`, or `climb`, with optional typical distance and elevation gain.
+- **Session (Postcard):** A single logged swim, run, or ride with distance (stored in meters), optional duration, sport-native metadata (lanes & water temp for swimming; elevation gain for running/cycling), local weather snapshot, vibe tag, optional short note, and optional photo.
+- **Ping:** A lightweight, single-tap asynchronous nudge active for 12 hours, styled natively per sport (*Splash* for swimming, *Stride Ping* for running, *Wheel Ping* for cycling).
+- **Crossing:** A long-term cooperative distance journey that sums all Members' distance in a Circle against sport-calibrated geographic milestones.
+- **Rhythm:** The Circle's shared weekly consistency streak (every Member meets their weekly target or activates a forgiving Travel/Rest Pause).
+- **Challenge:** An optional, time-boxed mini-event (3 days, 1 week, or 1 month) in either **Co-op** mode or **Friendly Duel** mode.
 
 ---
 
-## 5. Feature Architecture
+## 4. Feature Architecture
 
-### 5.1 MVP Scope (v1.0 — Ship First)
+### 4.1 MVP Scope (v1.0)
 
-#### 1. The Dual-Location Lane Header (Germany ↔ Cyprus Presence)
-- Always visible at the top of the Home (**Lane**) view.
-- Displays both Swimmers side-by-side: local time (highlighting the 1-hour offset), live local weather & air temperature at their home city or favorite pool, and last swim recency (*"Swam 3h ago"*).
-- Visually bridges the physical distance every time the app opens.
+#### 1. 1-Tap Circle & Sport Switcher + Multi-City Presence Header
+- A compact top switcher lets a Member jump between their **Swim**, **Run**, and **Ride** Circles in one tap, smoothly adapting the active sport's accent color and native vocabulary.
+- The **Circle Presence Header** shows every friend in the active Circle (2-column split for pairs, balanced 3-up strip for trios) with their home city, local clock (highlighting timezone offsets like `+1h`), live weather/temperature, and last-session recency on tap.
 
-#### 2. 15-Second Poolside Swim Logger
-- Accessible via a prominent center action button from any screen.
-- **Inputs (smart defaults pre-filled from last swim):**
-  - **Pool:** Quick-select chip from saved Pools (e.g., *Nordbad 50m*, *Limassol Olympic 50m*, *Lady's Mile Sea*).
-  - **Distance:** Either tap **Lanes** (auto-multiplied by pool length: e.g., `30 × 50m = 1,500m`) or enter **Meters** directly, with quick-increment chips (`+100m`, `+250m`, `+500m`).
-  - **Duration (optional):** Simple minutes input (auto-calculates pace per 100m if entered).
-  - **Vibe Tag (1 tap):** e.g., `Smooth`, `Tough`, `Freezing`, `Sun-drenched`, `Fast`, `Meditative`.
-  - **Water Temp (optional):** Quick slider/pill (e.g., `22°C`).
-  - **Postcard Note & Photo (optional):** One-line note + 1 photo of the pool, sea, or post-swim coffee/fries.
-- **Auto-enriched:** Automatically snapshots current local weather and air temp via coordinates when logged.
-- **Offline-capable:** Saves locally if the swimmer is inside a concrete *Hallenbad* with no signal and syncs automatically once back online.
+#### 2. 15-Second Sport-Native Quick-Log Sheet
+- Accessible from the central `+` button anywhere in the app.
+- Pre-fills smart defaults from the active Member's last session in the current Circle:
+  - **Swimming:** Pool selector, `Lanes | Meters` toggle, `-4 / +2 / +4 / +10` lanes or `-100 / +100 / +250 / +500` m steppers, live `/100m` pace, water temp °C, vibes (`Smooth`, `Sun-drenched`, `Tough`, `Freezing`, `Fast`, `Meditative`).
+  - **Running:** Route selector, `km` hero display with `-1 / +1 / +2 / +5 km` steppers and quick distance chips (`5k`, `10k`, `15k`), live `/km` pace, optional elevation gain (m), vibes (`Easy`, `Runner's High`, `Tempo`, `Gritty`, `Rainy`, `Scenic`).
+  - **Cycling:** Route selector, `km` hero display with `-5 / +5 / +10 / +25 km` steppers and quick distance chips (`30k`, `50k`, `80k`), live `km/h` average speed, optional elevation gain (m), vibes (`Tailwind`, `Headwind`, `Climby`, `Coffee Spin`, `Fast`, `Golden Hour`).
+- Auto-snapshots local weather and works offline with IndexedDB photo queueing.
 
-#### 3. Swim Postcards Feed
-- A clean, chronological feed of logged Swims from both friends.
-- Each card feels like a **digital postcard from the pool**: Swimmer name, Pool & city, Weather badge, Distance & pace, Vibe pill, optional photo, and note.
-- **Reactions:** One-tap tailored reactions (`🏊` Nice set, `🥶` Respect for cold water, `☀️` Jealous of that sun, `🍟` Earned the Freibad fries, `🌊` Great vibe, `🔥` Strong swim) plus lightweight single-thread comments.
+#### 3. Postcards Feed
+- Chronological feed of Sessions inside the active Circle.
+- Each postcard shows Member, city & spot, weather pill, sport-native hero metric (`1,500 m · 2:16 /100m`, `10.2 km · 5:06 /km`, `48.5 km · 26.5 km/h`), optional elevation or water temp, vibe pill, optional photo, note, sport-tailored 1-tap reactions, and lightweight replies.
 
-#### 4. "Splash" Nudges & Push Notifications
-- One-tap quick pings on the Home view to break inertia:
-  - *"Packing my goggles 🥽"* (pre-swim signal)
-  - *"Just finished — your turn! 🌊"* (post-swim baton pass)
-  - *"Pool check — you swimming this week? 👀"* (gentle nudge)
-  - Custom short splash (max 80 chars).
-- Delivered via Web Push Notifications (with quiet-hours respect so a 7:00 AM Cyprus swim doesn't wake Germany at 6:00 AM if quiet hours are enabled).
+#### 4. One-Tap Pings & Quiet Hours
+- Sport-native 1-tap nudges (`🥽 Going in` / `🌊 Your turn` for swimming; `👟 Lacing up` / `🏃 Your turn` for running; `🚴 Rolling out` / `☕ Café spin?` for cycling) plus custom short messages (max 80 chars).
+- Respects each recipient's local quiet hours across time zones.
 
-#### 5. Shared "Crossing" & Weekly "Wave"
-- **The Crossing (Co-op Distance Tracker):** Combines both Swimmers' meters toward a shared visual journey.
-  - Default milestone ladder (unlockable sequentially, all-time or seasonal):
-    1. *Warm-Up Lap* — 10 km
-    2. *Crossing Lake Constance (Bodensee)* — 63 km
-    3. *Cyprus Coastline Loop (Limassol → Paphos)* — 150 km
-    4. *Across the Alps* — 350 km
-    5. *The Adriatic Hop* — 800 km
-    6. *Germany to Cyprus* — 2,500 km (ultimate lifetime badge)
-  - Shows each Swimmer's contribution proportionally on the progress track without turning it into a stressful competition.
-- **The Wave (Weekly Rhythm):** Tracks consecutive weeks where *both* Swimmers logged at least their personal weekly target (default: 1 swim/week, configurable). Includes a "Pause / Travel Week" toggle so vacations or illness don't unfairly kill morale.
+#### 5. Shared Crossings, Weekly Rhythm & Challenges
+- **Crossings:** Proportional multi-member progress track calibrated to each sport:
+  - *Swimming:* Warm-Up Lap (10 km) → Crossing Lake Constance (63 km) → Cyprus Coastline Loop (150 km) → Across the Alps (350 km) → The Adriatic Hop (800 km) → Germany to Cyprus (2,500 km).
+  - *Running:* Park Loop Warm-Up (50 km) → Heidelberg to Frankfurt (90 km) → Rhine–Main Trail (200 km) → Frankfurt to Eindhoven (330 km) → Three-City Triangle (720 km) → Across Europe (1,500 km).
+  - *Cycling:* Sunday Spin (100 km) → Kraichgau Loop (250 km) → Heidelberg ↔ Karlsruhe × 5 (550 km) → Black Forest Grand Tour (1,000 km) → Rhine Valley Source to Sea (1,320 km) → Tour of the Alps (2,500 km).
+- **Weekly Rhythm:** Consecutive weeks where every Member in the Circle meets their weekly target or toggles a forgiving Travel/Rest Pause.
+- **Friendly Challenges:** Co-op or Duel mini-events with distance or session count goals across 2 or more Circle members.
 
-#### 6. Friendly Challenges
-- Create a lightweight challenge in 2 taps:
-  - **Co-op:** *"Swim 10 km together this month"*
-  - **Duel:** *"Most meters this week"* or *"Most sessions in May"*
-- Live progress bar showing both Swimmers, plus a celebratory summary card when a challenge concludes.
-
-#### 7. Poolbook (Saved Spots)
-- A personal & shared directory of pools and open-water spots in Germany and Cyprus.
-- Tracks total meters swum at each pool, average water temp reported, and quick notes (*"Lane 3 is usually empty after 18:30"*).
+#### 6. Spotbook (Pools & Routes)
+- Saved directory of pools, running routes, and cycling loops per Circle, showing cumulative distance logged, session count, and sport-specific stats (average water temp for pools; typical distance & elevation gain for routes).
 
 ---
 
-### 5.2 Future Enhancements (v2.0 — Post-MVP)
+### 4.2 Explicit Non-Goals (Out of Scope)
 
-- **Watch & Health Imports:** One-tap import of `.gpx` / `.fit` files or Strava / Apple Health / Garmin sync so watch wearers don't even have to type meters.
-- **Seasonal Wrap-Up ("Summer Postcard"):** End-of-summer and end-of-year visual recap comparing Germany vs. Cyprus weather, total shared km, favorite pools, and funniest notes.
-- **Live "Swim Together" Timer:** Optional synchronized countdown when both happen to be at their pools at the same time (*"Paolo is in the water right now"*).
-- **Small Crew Expansion:** Smooth invite flow for adding 1–4 more swim friends to a Lane without cluttering the 2-person default layout.
-
----
-
-### 5.3 Explicit Non-Goals (Out of Scope)
-
-To protect simplicity and prevent feature bloat, Lanemate will **not** include:
-- Public profiles, global leaderboards, or friend discovery.
-- Complex stroke-by-stroke analytics (SWOLF, stroke rate, heart-rate zones, split-by-split interval builders).
-- Monetization, ads, subscriptions, or gamified loot boxes.
-- Native iOS/Android app-store builds (a well-crafted installable PWA covers both phones cleanly with zero app-store friction).
-
----
-
-## 6. Key User Flows & Acceptance Criteria
-
-### Flow A: Invite & Onboarding (Under 2 Minutes)
-1. Creator signs up with email (Magic Link), sets name, home city (*Germany*), and creates a Lane (*"Germany ↔ Cyprus"*).
-2. App generates a single-use invite link to send to Paolo via WhatsApp/Signal.
-3. Paolo opens the link, signs in via Magic Link, sets his name & home city (*Cyprus*), adds his first Pool, and is immediately inside the shared Lane.
-4. Prompt encourages installing the PWA to the Home Screen and enabling Push Notifications.
-
-### Flow B: Logging a Swim Poolside
-- **Given** an authenticated Swimmer taps the central `+ Log Swim` button,
-- **When** they accept their default Pool, tap `30 lanes` (auto-computing `1,500m`), pick vibe `Sun-drenched`, and tap `Post to Lane`,
-- **Then** the Swim appears immediately in the feed (optimistic UI), updates the Crossing & Wave totals, snapshots local weather, and sends a push notification to their Lanemate.
-- **Offline fallback:** If offline, the swim is queued locally, clearly marked *"Saved offline — will sync"*, and synced automatically upon reconnection.
-
-### Flow C: Sending a Splash
-- **Given** a Swimmer is on the Home screen,
-- **When** they tap a Splash chip (e.g., *"Heading to the pool"*),
-- **Then** a subtle confirmation appears, the Splash shows in the Lane activity strip for 12 hours, and the other Swimmer receives a push notification (respecting quiet hours).
-
----
-
-## 7. Success Metrics (Qualitative & Quantitative)
-
-Because Lanemate is a personal companion app, success is measured by sustained real-world habit retention, not growth vanity metrics:
-- **Weekly Wave Continuity:** Both friends log at least 1 swim/week during active swimming months.
-- **Logging Speed:** Median time from opening the Log sheet to saving a Swim is **< 15 seconds**.
-- **Reciprocity Rate:** > 60% of Swim Postcards receive a reaction, comment, or a reciprocal swim within 72 hours.
-- **Zero-Friction Reliability:** Zero lost swim logs when logging from low-connectivity indoor pools.
+- Public profiles, global leaderboards, KOM segments, or stranger discovery.
+- Dense biomechanical telemetry (SWOLF, power meters, cadence zones, lactate thresholds, heart-rate zone charts).
+- Monetization, ads, or guilt-inducing daily streaks.

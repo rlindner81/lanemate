@@ -1,55 +1,92 @@
 import { describe, expect, it } from 'vitest';
-import { createChallengeSchema, createPoolSchema, createSwimSchema } from './schemas';
+import {
+	createChallengeSchema,
+	createPingSchema,
+	createSessionSchema,
+	createSpotSchema
+} from './schemas';
 
-describe('Zod domain schemas', () => {
-	it('validates a valid swim payload', () => {
-		const parsed = createSwimSchema.safeParse({
-			poolId: 'pool-nordbad',
-			distanceMeters: 1500,
-			lanesCount: 30,
-			durationMinutes: 32,
-			waterTempC: 23,
-			vibe: 'smooth',
-			note: 'Quiet lane 4 before work',
-			photoRef: null
-		});
-		expect(parsed.success).toBe(true);
+describe('Zod validation schemas across all three sports', () => {
+	it('validates swimming, running, and cycling session bounds', () => {
+		expect(
+			createSessionSchema.safeParse({
+				sport: 'swimming',
+				spotId: 'pool-1',
+				distanceMeters: 1500,
+				lanesCount: 30,
+				durationMinutes: 32,
+				waterTempC: 24,
+				elevationGainMeters: null,
+				vibe: 'smooth',
+				note: 'Nice morning set',
+				photoRef: null
+			}).success
+		).toBe(true);
+
+		expect(
+			createSessionSchema.safeParse({
+				sport: 'cycling',
+				spotId: 'ride-1',
+				distanceMeters: 62_000,
+				lanesCount: null,
+				durationMinutes: 145,
+				waterTempC: null,
+				elevationGainMeters: 640,
+				vibe: 'tailwind',
+				note: 'Great café stop in Ettlingen',
+				photoRef: null
+			}).success
+		).toBe(true);
+
+		// Too short for running (< 500m)
+		expect(
+			createSessionSchema.safeParse({
+				sport: 'running',
+				spotId: null,
+				distanceMeters: 200,
+				lanesCount: null,
+				durationMinutes: null,
+				waterTempC: null,
+				elevationGainMeters: null,
+				vibe: null,
+				note: null,
+				photoRef: null
+			}).success
+		).toBe(false);
 	});
 
-	it('rejects out-of-range swim distance', () => {
-		const parsed = createSwimSchema.safeParse({
-			poolId: null,
-			distanceMeters: 0,
-			lanesCount: null,
-			durationMinutes: null,
-			waterTempC: null,
-			vibe: null,
-			note: null,
-			photoRef: null
-		});
-		expect(parsed.success).toBe(false);
+	it('validates spots for pools and routes', () => {
+		expect(
+			createSpotSchema.safeParse({
+				sport: 'running',
+				name: 'Mainufer Promenade',
+				city: 'Frankfurt',
+				countryCode: 'DE',
+				spotType: 'road',
+				lengthMeters: null,
+				defaultDistanceMeters: 10_000,
+				elevationGainMeters: 35,
+				notes: 'Flat river path'
+			}).success
+		).toBe(true);
 	});
 
-	it('requires targetValue for co-op challenges', () => {
-		const parsed = createChallengeSchema.safeParse({
-			title: 'Team 10k',
-			mode: 'coop',
-			metric: 'distance_meters',
-			targetValue: null,
-			durationDays: 7
-		});
-		expect(parsed.success).toBe(false);
-	});
+	it('requires targetValue for co-op challenges and validates pings', () => {
+		expect(
+			createChallengeSchema.safeParse({
+				title: 'Ride 120 km together',
+				mode: 'coop',
+				metric: 'distance_meters',
+				targetValue: null,
+				durationDays: 7
+			}).success
+		).toBe(false);
 
-	it('validates pool creation', () => {
-		const parsed = createPoolSchema.safeParse({
-			name: 'Hallenbad Hasenleiser',
-			city: 'Heidelberg',
-			countryCode: 'DE',
-			poolType: 'indoor_pool',
-			lengthMeters: 25,
-			notes: 'Fast lane (Schnellschwimmbahn) usually calm after 18:30'
-		});
-		expect(parsed.success).toBe(true);
+		expect(
+			createPingSchema.safeParse({
+				presetKey: 'heading_out',
+				message: 'Lacing up now 👟'
+			}).success
+		).toBe(true);
 	});
 });

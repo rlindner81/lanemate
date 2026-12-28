@@ -1,13 +1,12 @@
 <script lang="ts">
 	import {
-		formatDistanceMeters,
-		formatPacePer100m,
+		formatDistanceForSport,
+		formatPerformanceMetric,
 		lanesToMeters,
 		metersToLanes
 	} from '$lib/domain/pace';
-	import { VIBE_OPTIONS, type VibeKey } from '$lib/domain/types';
 	import { compressAndStorePhoto } from '$lib/offline/photo-queue';
-	import { laneStore } from '$lib/storage/lane-store.svelte';
+	import { pacemateStore } from '$lib/storage/pacemate-store.svelte';
 	import {
 		Camera,
 		ChevronDown,
@@ -17,25 +16,32 @@
 		X
 	} from 'lucide-svelte';
 
-	let selectedPoolId = $state<string | null>(null);
-	let inputMode = $state<'lanes' | 'meters'>('lanes');
+	let selectedSpotId = $state<string | null>(null);
+	let swimInputMode = $state<'lanes' | 'meters'>('lanes');
 	let distanceMeters = $state<number>(1500);
-	let selectedVibe = $state<VibeKey | null>('smooth');
+	let selectedVibe = $state<string | null>(null);
 	let showDetails = $state<boolean>(false);
 	let durationMinutes = $state<string>('');
 	let waterTempC = $state<string>('');
+	let elevationGainMeters = $state<string>('');
 	let note = $state<string>('');
 	let photoFile = $state<File | null>(null);
 	let photoPreviewUrl = $state<string | null>(null);
 	let isSaving = $state<boolean>(false);
 	let errorText = $state<string | null>(null);
 
-	let selectedPool = $derived(
-		laneStore.pools.find((p) => p.id === selectedPoolId) ?? null
+	let sport = $derived(pacemateStore.activeSport);
+	let sportConfig = $derived(pacemateStore.sportConfig);
+	let isSwimming = $derived(sport === 'swimming');
+
+	let selectedSpot = $derived(
+		pacemateStore.circleSpots.find((s) => s.id === selectedSpotId) ?? null
 	);
-	let poolLength = $derived<number | null>(selectedPool?.lengthMeters ?? null);
-	let effectiveMode = $derived<'lanes' | 'meters'>(
-		poolLength ? inputMode : 'meters'
+	let poolLength = $derived<number | null>(
+		isSwimming ? (selectedSpot?.lengthMeters ?? null) : null
+	);
+	let effectiveSwimMode = $derived<'lanes' | 'meters'>(
+		poolLength ? swimInputMode : 'meters'
 	);
 	let lanesCount = $derived<number | null>(
 		poolLength ? metersToLanes(distanceMeters, poolLength) : null
@@ -43,52 +49,81 @@
 	let parsedDuration = $derived(
 		durationMinutes.trim() ? Number(durationMinutes) : null
 	);
-	let livePace = $derived(formatPacePer100m(distanceMeters, parsedDuration));
+	let livePerformance = $derived(
+		formatPerformanceMetric(sport, distanceMeters, parsedDuration)
+	);
 
-	// Pre-fill smart defaults from active swimmer's last swim whenever sheet opens
+	// Pre-fill smart defaults from active member's last session in the current circle
 	$effect(() => {
-		if (!laneStore.quickLogOpen) return;
+		if (!pacemateStore.quickLogOpen) return;
 
-		const swimmer = laneStore.activeSwimmer;
-		const lastSwim = laneStore.lastSwimFor(swimmer.id);
-		const swimmerPools = laneStore.pools.filter(
-			(p) => p.countryCode === swimmer.countryCode
+		const member = pacemateStore.activeMember;
+		const cfg = pacemateStore.sportConfig;
+		const lastSession = pacemateStore.lastSessionFor(member.id);
+		const memberSpots = pacemateStore.circleSpots.filter(
+			(s) => s.city.toLowerCase() === member.homeCity.toLowerCase()
 		);
-		const defaultPool =
-			laneStore.pools.find((p) => p.id === lastSwim?.poolId) ??
-			swimmerPools[0] ??
-			laneStore.pools[0] ??
+		const defaultSpot =
+			pacemateStore.circleSpots.find((s) => s.id === lastSession?.spotId) ??
+			memberSpots[0] ??
+			pacemateStore.circleSpots[0] ??
 			null;
 
-		selectedPoolId = defaultPool?.id ?? null;
-		distanceMeters =
-			lastSwim && lastSwim.distanceMeters <= 5000 ? lastSwim.distanceMeters : 1500;
-		inputMode = defaultPool?.lengthMeters ? 'lanes' : 'meters';
-		selectedVibe = 'smooth';
+		selectedSpotId = defaultSpot?.id ?? null;
+
+		if (lastSession && lastSession.distanceMeters <= cfg.maxDistanceMeters / 2) {
+			distanceMeters = lastSession.distanceMeters;
+		} else if (defaultSpot?.defaultDistanceMeters) {
+			distanceMeters = defaultSpot.defaultDistanceMeters;
+		} else {
+			distanceMeters = cfg.defaultDistanceMeters;
+		}
+
+		swimInputMode = defaultSpot?.lengthMeters ? 'lanes' : 'meters';
+		selectedVibe = cfg.vibes[0]?.key ?? null;
 		showDetails = false;
 		durationMinutes = '';
-		waterTempC = lastSwim?.waterTempC ? String(lastSwim.waterTempC) : '';
+		waterTempC =
+			cfg.id === 'swimming' && lastSession?.waterTempC ? String(lastSession.waterTempC) : '';
+		elevationGainMeters =
+			cfg.id !== 'swimming' && defaultSpot?.elevationGainMeters
+				? String(defaultSpot.elevationGainMeters)
+				: '';
 		note = '';
 		clearPhoto();
 		errorText = null;
 	});
 
-	function selectPool(poolId: string) {
-		selectedPoolId = poolId;
-		const pool = laneStore.pools.find((p) => p.id === poolId);
-		if (!pool?.lengthMeters) {
-			inputMode = 'meters';
+	function selectSpot(spotId: string) {
+		selectedSpotId = spotId;
+		const spot = pacemateStore.circleSpots.find((s) => s.id === spotId);
+		if (!spot) return;
+
+		if (isSwimming) {
+			if (!spot.lengthMeters) {
+				swimInputMode = 'meters';
+			}
+		} else {
+			if (spot.defaultDistanceMeters) {
+				distanceMeters = spot.defaultDistanceMeters;
+			}
+			if (spot.elevationGainMeters !== null) {
+				elevationGainMeters = String(spot.elevationGainMeters);
+			}
 		}
 	}
 
 	function adjustDistance(deltaMeters: number) {
-		distanceMeters = Math.max(50, Math.min(50_000, distanceMeters + deltaMeters));
+		distanceMeters = Math.max(
+			sportConfig.minDistanceMeters,
+			Math.min(sportConfig.maxDistanceMeters, distanceMeters + deltaMeters)
+		);
 	}
 
 	function adjustLanes(deltaLanes: number) {
 		const len = poolLength ?? 50;
 		const nextLanes = Math.max(1, (lanesCount ?? 20) + deltaLanes);
-		distanceMeters = Math.min(50_000, lanesToMeters(nextLanes, len));
+		distanceMeters = Math.min(sportConfig.maxDistanceMeters, lanesToMeters(nextLanes, len));
 	}
 
 	function handlePhotoChange(event: Event) {
@@ -116,31 +151,40 @@
 		isSaving = true;
 
 		try {
-			const swimId = crypto.randomUUID();
+			const sessionId = crypto.randomUUID();
 			let photoRef: string | null = null;
 			if (photoFile) {
-				photoRef = await compressAndStorePhoto(swimId, photoFile);
+				photoRef = await compressAndStorePhoto(sessionId, photoFile);
 			}
 
 			const parsedDur = durationMinutes.trim() ? Math.round(Number(durationMinutes)) : null;
-			const parsedWater = waterTempC.trim() ? Number(waterTempC) : null;
+			const parsedWater = isSwimming && waterTempC.trim() ? Number(waterTempC) : null;
+			const parsedElev =
+				!isSwimming && elevationGainMeters.trim()
+					? Math.round(Number(elevationGainMeters))
+					: null;
 
-			laneStore.logSwim(
+			pacemateStore.logSession(
 				{
-					poolId: selectedPoolId,
+					sport,
+					spotId: selectedSpotId,
 					distanceMeters,
-					lanesCount: poolLength ? metersToLanes(distanceMeters, poolLength) : null,
+					lanesCount: isSwimming && poolLength ? metersToLanes(distanceMeters, poolLength) : null,
 					durationMinutes: parsedDur && parsedDur > 0 ? parsedDur : null,
 					waterTempC: parsedWater !== null && !Number.isNaN(parsedWater) ? parsedWater : null,
+					elevationGainMeters:
+						parsedElev !== null && !Number.isNaN(parsedElev) && parsedElev >= 0
+							? parsedElev
+							: null,
 					vibe: selectedVibe,
 					note: note.trim() || null,
 					photoRef
 				},
-				swimId
+				sessionId
 			);
 			clearPhoto();
 		} catch (err) {
-			errorText = err instanceof Error ? err.message : 'Could not save swim';
+			errorText = err instanceof Error ? err.message : 'Could not save session';
 		} finally {
 			isSaving = false;
 		}
@@ -148,23 +192,23 @@
 
 	function closeSheet() {
 		clearPhoto();
-		laneStore.quickLogOpen = false;
+		pacemateStore.quickLogOpen = false;
 	}
 </script>
 
-{#if laneStore.quickLogOpen}
+{#if pacemateStore.quickLogOpen}
 	<div
 		class="fixed inset-0 z-50 flex items-end justify-center bg-ink-primary/40 backdrop-blur-[2px]"
 		role="dialog"
 		aria-modal="true"
-		aria-label="Log a swim"
+		aria-label={sportConfig.actionTitle}
 	>
 		<!-- Backdrop click target -->
 		<button
 			type="button"
 			onclick={closeSheet}
 			class="absolute inset-0 cursor-default"
-			aria-label="Close swim logger"
+			aria-label="Close session logger"
 		></button>
 
 		<div
@@ -175,10 +219,16 @@
 
 			<div class="flex items-center justify-between">
 				<div>
-					<h2 class="text-[20px] font-bold tracking-tight text-ink-primary">Log Swim</h2>
+					<h2 class="text-[20px] font-bold tracking-tight text-ink-primary">
+						{sportConfig.actionTitle}
+					</h2>
 					<p class="text-[12px] text-ink-secondary">
-						Logging as <span class="font-semibold text-ink-primary">{laneStore.activeSwimmer.displayName}</span>
-						{#if laneStore.isOffline}
+						Logging as
+						<span class="font-semibold text-ink-primary">
+							{pacemateStore.activeMember.displayName}
+						</span>
+						· {pacemateStore.activeCircle.name}
+						{#if pacemateStore.isOffline}
 							<span class="ml-1.5 inline-flex items-center gap-1 text-warning">
 								· <CloudOff size={12} strokeWidth={1.75} /> Offline
 							</span>
@@ -196,30 +246,36 @@
 			</div>
 
 			<form onsubmit={handleSubmit} class="mt-4 space-y-4">
-				<!-- 1. Pool Selector Strip -->
+				<!-- 1. Spot / Route Selector Strip -->
 				<div>
 					<p class="mb-2 text-[12px] font-semibold tracking-[0.04em] text-ink-muted uppercase">
-						Pool
+						{sportConfig.spotNoun}
 					</p>
 					<div class="no-scrollbar flex gap-2 overflow-x-auto pb-1">
-						{#each laneStore.pools as pool (pool.id)}
-							{@const active = pool.id === selectedPoolId}
+						{#each pacemateStore.circleSpots as spot (spot.id)}
+							{@const active = spot.id === selectedSpotId}
 							<button
 								type="button"
-								onclick={() => selectPool(pool.id)}
+								onclick={() => selectSpot(spot.id)}
 								class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-semibold transition-colors"
-								class:border-pool={active}
-								class:bg-pool-soft={active}
-								class:text-pool={active}
+								class:border-brand={active}
+								class:bg-brand-soft={active}
+								class:text-brand={active}
 								class:border-border-subtle={!active}
 								class:bg-subtle={!active}
 								class:text-ink-secondary={!active}
 							>
-								<span>{pool.name}</span>
-								{#if pool.lengthMeters}
-									<span class="font-mono text-[11px] opacity-80">{pool.lengthMeters}m</span>
-								{:else}
-									<span class="text-[11px] opacity-80">Open</span>
+								<span>{spot.name}</span>
+								{#if isSwimming}
+									{#if spot.lengthMeters}
+										<span class="font-mono text-[11px] opacity-80">{spot.lengthMeters}m</span>
+									{:else}
+										<span class="text-[11px] opacity-80">Open</span>
+									{/if}
+								{:else if spot.defaultDistanceMeters}
+									<span class="font-mono text-[11px] opacity-80">
+										{formatDistanceForSport(spot.defaultDistanceMeters, sport)}
+									</span>
 								{/if}
 							</button>
 						{/each}
@@ -232,47 +288,69 @@
 						<span class="text-[12px] font-semibold tracking-[0.04em] text-ink-muted uppercase">
 							Distance
 						</span>
-						{#if poolLength}
+						{#if isSwimming && poolLength}
 							<div class="inline-flex rounded-full bg-subtle p-0.5">
 								<button
 									type="button"
-									onclick={() => (inputMode = 'lanes')}
+									onclick={() => (swimInputMode = 'lanes')}
 									class="min-h-[34px] rounded-full px-3 text-[12px] font-semibold transition-colors"
-									class:bg-surface={effectiveMode === 'lanes'}
-									class:text-ink-primary={effectiveMode === 'lanes'}
-									class:text-ink-secondary={effectiveMode !== 'lanes'}
+									class:bg-surface={effectiveSwimMode === 'lanes'}
+									class:text-ink-primary={effectiveSwimMode === 'lanes'}
+									class:text-ink-secondary={effectiveSwimMode !== 'lanes'}
 								>
 									Lanes
 								</button>
 								<button
 									type="button"
-									onclick={() => (inputMode = 'meters')}
+									onclick={() => (swimInputMode = 'meters')}
 									class="min-h-[34px] rounded-full px-3 text-[12px] font-semibold transition-colors"
-									class:bg-surface={effectiveMode === 'meters'}
-									class:text-ink-primary={effectiveMode === 'meters'}
-									class:text-ink-secondary={effectiveMode !== 'meters'}
+									class:bg-surface={effectiveSwimMode === 'meters'}
+									class:text-ink-primary={effectiveSwimMode === 'meters'}
+									class:text-ink-secondary={effectiveSwimMode !== 'meters'}
 								>
 									Meters
 								</button>
+							</div>
+						{:else if !isSwimming}
+							<div class="flex items-center gap-1">
+								{#each sportConfig.quickDistancePresetsMeters as preset (preset.meters)}
+									<button
+										type="button"
+										onclick={() => (distanceMeters = preset.meters)}
+										class="min-h-[30px] rounded-full px-2.5 font-mono text-[11px] font-semibold transition-colors"
+										class:bg-brand-soft={distanceMeters === preset.meters}
+										class:text-brand={distanceMeters === preset.meters}
+										class:bg-subtle={distanceMeters !== preset.meters}
+										class:text-ink-secondary={distanceMeters !== preset.meters}
+									>
+										{preset.label}
+									</button>
+								{/each}
 							</div>
 						{/if}
 					</div>
 
 					<div class="mt-3 text-center">
 						<p class="font-mono text-[34px] leading-[38px] font-bold tracking-tight tabular-nums text-ink-primary">
-							{formatDistanceMeters(distanceMeters)}
+							{formatDistanceForSport(distanceMeters, sport)}
 						</p>
 						<p class="mt-1 font-mono text-[13px] tabular-nums text-ink-secondary">
-							{#if poolLength && lanesCount !== null}
-								{lanesCount} × {poolLength}m lanes
+							{#if isSwimming}
+								{#if poolLength && lanesCount !== null}
+									{lanesCount} × {poolLength}m lanes
+								{:else}
+									Open water distance
+								{/if}
+							{:else if selectedSpot}
+								{selectedSpot.city} · {selectedSpot.name}
 							{:else}
-								Open water distance
+								{pacemateStore.activeMember.homeCity}
 							{/if}
 						</p>
 					</div>
 
-					<!-- Wet-finger 48px stepper chips -->
-					{#if effectiveMode === 'lanes' && poolLength}
+					<!-- Thumb-friendly 48px stepper chips -->
+					{#if isSwimming && effectiveSwimMode === 'lanes' && poolLength}
 						<div class="mt-3.5 grid grid-cols-4 gap-2">
 							<button
 								type="button"
@@ -284,55 +362,40 @@
 							<button
 								type="button"
 								onclick={() => adjustLanes(2)}
-								class="min-h-[48px] rounded-[14px] border border-border-subtle bg-surface font-mono text-[14px] font-semibold text-pool transition-colors hover:bg-pool-soft active:scale-95"
+								class="min-h-[48px] rounded-[14px] border border-border-subtle bg-surface font-mono text-[14px] font-semibold text-brand transition-colors hover:bg-brand-soft active:scale-95"
 							>
 								+2
 							</button>
 							<button
 								type="button"
 								onclick={() => adjustLanes(4)}
-								class="min-h-[48px] rounded-[14px] border border-border-subtle bg-surface font-mono text-[14px] font-semibold text-pool transition-colors hover:bg-pool-soft active:scale-95"
+								class="min-h-[48px] rounded-[14px] border border-border-subtle bg-surface font-mono text-[14px] font-semibold text-brand transition-colors hover:bg-brand-soft active:scale-95"
 							>
 								+4
 							</button>
 							<button
 								type="button"
 								onclick={() => adjustLanes(10)}
-								class="min-h-[48px] rounded-[14px] border border-border-subtle bg-surface font-mono text-[14px] font-semibold text-pool transition-colors hover:bg-pool-soft active:scale-95"
+								class="min-h-[48px] rounded-[14px] border border-border-subtle bg-surface font-mono text-[14px] font-semibold text-brand transition-colors hover:bg-brand-soft active:scale-95"
 							>
 								+10
 							</button>
 						</div>
 					{:else}
 						<div class="mt-3.5 grid grid-cols-4 gap-2">
-							<button
-								type="button"
-								onclick={() => adjustDistance(-100)}
-								class="min-h-[48px] rounded-[14px] border border-border-subtle bg-surface font-mono text-[14px] font-semibold text-ink-primary transition-colors hover:bg-subtle active:scale-95"
-							>
-								-100
-							</button>
-							<button
-								type="button"
-								onclick={() => adjustDistance(100)}
-								class="min-h-[48px] rounded-[14px] border border-border-subtle bg-surface font-mono text-[14px] font-semibold text-pool transition-colors hover:bg-pool-soft active:scale-95"
-							>
-								+100
-							</button>
-							<button
-								type="button"
-								onclick={() => adjustDistance(250)}
-								class="min-h-[48px] rounded-[14px] border border-border-subtle bg-surface font-mono text-[14px] font-semibold text-pool transition-colors hover:bg-pool-soft active:scale-95"
-							>
-								+250
-							</button>
-							<button
-								type="button"
-								onclick={() => adjustDistance(500)}
-								class="min-h-[48px] rounded-[14px] border border-border-subtle bg-surface font-mono text-[14px] font-semibold text-pool transition-colors hover:bg-pool-soft active:scale-95"
-							>
-								+500
-							</button>
+							{#each sportConfig.stepperDeltasMeters as step (step.label)}
+								<button
+									type="button"
+									onclick={() => adjustDistance(step.delta)}
+									class="min-h-[48px] rounded-[14px] border border-border-subtle bg-surface font-mono text-[14px] font-semibold transition-colors active:scale-95"
+									class:text-ink-primary={step.delta < 0}
+									class:hover:bg-subtle={step.delta < 0}
+									class:text-brand={step.delta > 0}
+									class:hover:bg-brand-soft={step.delta > 0}
+								>
+									{step.label}
+								</button>
+							{/each}
 						</div>
 					{/if}
 				</div>
@@ -343,15 +406,15 @@
 						Vibe
 					</p>
 					<div class="no-scrollbar flex gap-2 overflow-x-auto pb-1">
-						{#each VIBE_OPTIONS as vibe (vibe.key)}
+						{#each sportConfig.vibes as vibe (vibe.key)}
 							{@const active = selectedVibe === vibe.key}
 							<button
 								type="button"
 								onclick={() => (selectedVibe = active ? null : vibe.key)}
 								class="inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-3.5 text-[13px] font-semibold transition-colors"
-								class:border-pool={active}
-								class:bg-pool-soft={active}
-								class:text-pool={active}
+								class:border-brand={active}
+								class:bg-brand-soft={active}
+								class:text-brand={active}
 								class:border-border-subtle={!active}
 								class:bg-subtle={!active}
 								class:text-ink-secondary={!active}
@@ -371,7 +434,9 @@
 					>
 						<span>
 							Add details
-							<span class="font-normal text-ink-muted">(duration, water °C, note, photo)</span>
+							<span class="font-normal text-ink-muted">
+								({isSwimming ? 'duration, water °C' : 'duration, elevation'}, note, photo)
+							</span>
 						</span>
 						{#if showDetails}
 							<ChevronUp size={18} strokeWidth={1.75} />
@@ -386,34 +451,51 @@
 								<label class="block">
 									<span class="text-[12px] font-medium text-ink-secondary">
 										Duration (min)
-										{#if livePace}
-											<span class="ml-1 font-mono text-pool">{livePace}</span>
+										{#if livePerformance}
+											<span class="ml-1 font-mono text-brand">{livePerformance}</span>
 										{/if}
 									</span>
 									<input
 										type="number"
 										min="1"
-										max="600"
+										max="1440"
 										inputmode="numeric"
 										bind:value={durationMinutes}
-										placeholder="e.g. 34"
-										class="mt-1 min-h-[48px] w-full rounded-[14px] border border-border-subtle bg-surface px-3 font-mono text-[15px] text-ink-primary placeholder:text-ink-muted focus:border-pool focus:outline-none"
+										placeholder={isSwimming ? 'e.g. 34' : sport === 'running' ? 'e.g. 48' : 'e.g. 105'}
+										class="mt-1 min-h-[48px] w-full rounded-[14px] border border-border-subtle bg-surface px-3 font-mono text-[15px] text-ink-primary placeholder:text-ink-muted focus:border-brand focus:outline-none"
 									/>
 								</label>
 
-								<label class="block">
-									<span class="text-[12px] font-medium text-ink-secondary">Water temp (°C)</span>
-									<input
-										type="number"
-										min="0"
-										max="40"
-										step="0.5"
-										inputmode="decimal"
-										bind:value={waterTempC}
-										placeholder="e.g. 24"
-										class="mt-1 min-h-[48px] w-full rounded-[14px] border border-border-subtle bg-surface px-3 font-mono text-[15px] text-ink-primary placeholder:text-ink-muted focus:border-pool focus:outline-none"
-									/>
-								</label>
+								{#if isSwimming}
+									<label class="block">
+										<span class="text-[12px] font-medium text-ink-secondary">Water temp (°C)</span>
+										<input
+											type="number"
+											min="0"
+											max="40"
+											step="0.5"
+											inputmode="decimal"
+											bind:value={waterTempC}
+											placeholder="e.g. 24"
+											class="mt-1 min-h-[48px] w-full rounded-[14px] border border-border-subtle bg-surface px-3 font-mono text-[15px] text-ink-primary placeholder:text-ink-muted focus:border-brand focus:outline-none"
+										/>
+									</label>
+								{:else}
+									<label class="block">
+										<span class="text-[12px] font-medium text-ink-secondary">
+											Elevation gain (m)
+										</span>
+										<input
+											type="number"
+											min="0"
+											max="10000"
+											inputmode="numeric"
+											bind:value={elevationGainMeters}
+											placeholder={sport === 'running' ? 'e.g. 60' : 'e.g. 480'}
+											class="mt-1 min-h-[48px] w-full rounded-[14px] border border-border-subtle bg-surface px-3 font-mono text-[15px] text-ink-primary placeholder:text-ink-muted focus:border-brand focus:outline-none"
+										/>
+									</label>
+								{/if}
 							</div>
 
 							<label class="block">
@@ -422,8 +504,8 @@
 									rows="2"
 									maxlength={280}
 									bind:value={note}
-									placeholder="How was the water today?"
-									class="mt-1 w-full rounded-[14px] border border-border-subtle bg-surface px-3 py-2.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-pool focus:outline-none"
+									placeholder={sportConfig.notePlaceholder}
+									class="mt-1 w-full rounded-[14px] border border-border-subtle bg-surface px-3 py-2.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-brand focus:outline-none"
 								></textarea>
 							</label>
 
@@ -432,7 +514,7 @@
 									<div class="relative overflow-hidden rounded-[14px] border border-border-subtle">
 										<img
 											src={photoPreviewUrl}
-											alt="Selected poolside preview"
+											alt="Selected postcard preview"
 											class="aspect-[16/10] w-full object-cover"
 										/>
 										<button
@@ -445,9 +527,9 @@
 										</button>
 									</div>
 								{:else}
-									<label class="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-[14px] border border-dashed border-border-subtle bg-surface px-4 text-[14px] font-medium text-ink-secondary transition-colors hover:border-pool hover:text-pool">
+									<label class="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-[14px] border border-dashed border-border-subtle bg-surface px-4 text-[14px] font-medium text-ink-secondary transition-colors hover:border-brand hover:text-brand">
 										<Camera size={18} strokeWidth={1.75} />
-										<span>Attach poolside photo</span>
+										<span>{sportConfig.photoLabel}</span>
 										<input
 											type="file"
 											accept="image/*"
@@ -471,16 +553,16 @@
 				<button
 					type="submit"
 					disabled={isSaving}
-					class="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[14px] bg-pool text-[16px] font-semibold text-white transition-colors hover:bg-pool-hover active:scale-[0.99] disabled:opacity-60"
+					class="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[14px] bg-brand text-[16px] font-semibold text-white transition-colors hover:bg-brand-hover active:scale-[0.99] disabled:opacity-60"
 				>
 					{#if isSaving}
 						<ImageIcon size={18} strokeWidth={1.75} />
 						<span>Saving postcard…</span>
-					{:else if laneStore.isOffline}
+					{:else if pacemateStore.isOffline}
 						<CloudOff size={18} strokeWidth={1.75} />
-						<span>Save Poolside (Offline)</span>
+						<span>{sportConfig.offlineCta}</span>
 					{:else}
-						<span>Post to Lane</span>
+						<span>Post to Circle</span>
 					{/if}
 				</button>
 			</form>

@@ -1,28 +1,44 @@
 <script lang="ts">
-	import { formatDistanceKm, formatDistanceMeters } from '$lib/domain/pace';
-	import type { Pool, PoolType } from '$lib/domain/types';
-	import { laneStore } from '$lib/storage/lane-store.svelte';
-	import { MapPin, Plus, Thermometer, Waves, X } from 'lucide-svelte';
+	import SportIcon from '$lib/components/ui/SportIcon.svelte';
+	import { formatDistanceForSport, formatDistanceKm } from '$lib/domain/pace';
+	import { getSpotTypeLabel } from '$lib/domain/sports';
+	import type { Spot, SpotType } from '$lib/domain/types';
+	import { pacemateStore } from '$lib/storage/pacemate-store.svelte';
+	import { MapPin, Mountain, Plus, Thermometer, X } from 'lucide-svelte';
 
-	let countryFilter = $state<'ALL' | 'DE' | 'CY'>('ALL');
-	let showAddPool = $state(false);
+	let cityFilter = $state<string>('ALL');
+	let showAddSpot = $state(false);
 
 	let name = $state('');
 	let city = $state('');
 	let countryCode = $state('DE');
-	let poolType = $state<PoolType>('outdoor_pool');
+	let spotType = $state<SpotType>('outdoor_pool');
 	let lengthMeters = $state<'25' | '50' | 'open'>('50');
+	let defaultDistanceKm = $state('');
+	let elevationGain = $state('');
 	let notes = $state('');
 	let errorText = $state<string | null>(null);
 
-	let filteredPools = $derived(
-		laneStore.pools.filter(
-			(p) => countryFilter === 'ALL' || p.countryCode === countryFilter
-		)
+	let sport = $derived(pacemateStore.activeSport);
+	let sportConfig = $derived(pacemateStore.sportConfig);
+	let isSwimming = $derived(sport === 'swimming');
+
+	// Reset city filter & default spotType whenever active circle/sport changes
+	$effect(() => {
+		cityFilter = 'ALL';
+		spotType = sportConfig.spotTypes[0].value;
+	});
+
+	let uniqueCities = $derived(
+		Array.from(new Set(pacemateStore.circleSpots.map((s) => s.city)))
 	);
 
-	function statsForPool(pool: Pool) {
-		const matches = laneStore.swims.filter((s) => s.poolId === pool.id);
+	let filteredSpots = $derived(
+		pacemateStore.circleSpots.filter((s) => cityFilter === 'ALL' || s.city === cityFilter)
+	);
+
+	function statsForSpot(spot: Spot) {
+		const matches = pacemateStore.circleSessions.filter((s) => s.spotId === spot.id);
 		const totalMeters = matches.reduce((sum, s) => sum + s.distanceMeters, 0);
 		const temps = matches
 			.map((s) => s.waterTempC)
@@ -39,33 +55,46 @@
 		};
 	}
 
-	function poolTypeLabel(pool: Pool): string {
-		if (pool.poolType === 'open_water') return 'Open Water';
-		const prefix = pool.poolType === 'outdoor_pool' ? 'Outdoor' : 'Indoor';
-		return pool.lengthMeters ? `${prefix} ${pool.lengthMeters}m` : prefix;
+	function countryName(code: string): string {
+		if (code === 'DE') return 'Germany';
+		if (code === 'CY') return 'Cyprus';
+		if (code === 'NL') return 'Netherlands';
+		return code;
 	}
 
-	function handleAddPool(event: SubmitEvent) {
+	function handleAddSpot(event: SubmitEvent) {
 		event.preventDefault();
 		errorText = null;
 		try {
-			laneStore.addPool({
+			const parsedDistMeters =
+				!isSwimming && defaultDistanceKm.trim()
+					? Math.round(Number(defaultDistanceKm) * 1000)
+					: null;
+			const parsedElev =
+				!isSwimming && elevationGain.trim() ? Math.round(Number(elevationGain)) : null;
+
+			pacemateStore.addSpot({
+				sport,
 				name: name.trim(),
 				city: city.trim(),
 				countryCode,
-				poolType,
+				spotType,
 				lengthMeters:
-					poolType === 'open_water' || lengthMeters === 'open'
-						? null
-						: (Number(lengthMeters) as 25 | 50),
+					isSwimming && spotType !== 'open_water' && lengthMeters !== 'open'
+						? (Number(lengthMeters) as 25 | 50)
+						: null,
+				defaultDistanceMeters: parsedDistMeters,
+				elevationGainMeters: parsedElev,
 				notes: notes.trim() || null
 			});
 			name = '';
 			city = '';
+			defaultDistanceKm = '';
+			elevationGain = '';
 			notes = '';
-			showAddPool = false;
+			showAddSpot = false;
 		} catch (err) {
-			errorText = err instanceof Error ? err.message : 'Please check pool details';
+			errorText = err instanceof Error ? err.message : 'Please check spot details';
 		}
 	}
 </script>
@@ -74,34 +103,36 @@
 	<div class="flex items-start justify-between gap-3">
 		<div>
 			<h1 class="text-[22px] leading-[28px] font-bold tracking-[-0.02em] text-ink-primary">
-				Poolbook
+				{sportConfig.spotbookTitle}
 			</h1>
 			<p class="mt-0.5 text-[14px] text-ink-secondary">
-				Saved lanes and open-water spots across Germany & Cyprus.
+				{sportConfig.spotbookSubtitle}
 			</p>
 		</div>
 
 		<button
 			type="button"
-			onclick={() => (showAddPool = !showAddPool)}
-			class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-pool-soft px-3.5 text-[13px] font-semibold text-pool transition-colors hover:bg-pool hover:text-white"
+			onclick={() => (showAddSpot = !showAddSpot)}
+			class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-brand-soft px-3.5 text-[13px] font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
 		>
-			{#if showAddPool}
+			{#if showAddSpot}
 				<X size={15} strokeWidth={1.75} />
 				<span>Close</span>
 			{:else}
 				<Plus size={15} strokeWidth={2} />
-				<span>Add Pool</span>
+				<span>Add {sportConfig.spotNoun}</span>
 			{/if}
 		</button>
 	</div>
 
-	{#if showAddPool}
+	{#if showAddSpot}
 		<form
-			onsubmit={handleAddPool}
-			class="space-y-3 rounded-[20px] border border-pool/30 bg-surface p-4"
+			onsubmit={handleAddSpot}
+			class="space-y-3 rounded-[20px] border border-brand/30 bg-surface p-4"
 		>
-			<h2 class="text-[15px] font-semibold text-ink-primary">Add a swimming spot</h2>
+			<h2 class="text-[15px] font-semibold text-ink-primary">
+				Add a {sportConfig.label.toLowerCase()} {sportConfig.spotNoun}
+			</h2>
 
 			<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
 				<input
@@ -109,8 +140,12 @@
 					required
 					maxlength={60}
 					bind:value={name}
-					placeholder="Pool name (e.g. Thermalbad)"
-					class="min-h-[48px] rounded-[14px] border border-border-subtle bg-canvas px-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-pool focus:outline-none"
+					placeholder={isSwimming
+						? 'Pool name (e.g. Thermalbad)'
+						: sport === 'running'
+							? 'Route name (e.g. Philosophenweg)'
+							: 'Route name (e.g. Kraichgau Loop)'}
+					class="min-h-[48px] rounded-[14px] border border-border-subtle bg-canvas px-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-brand focus:outline-none"
 				/>
 				<input
 					type="text"
@@ -118,7 +153,7 @@
 					maxlength={40}
 					bind:value={city}
 					placeholder="City (e.g. Heidelberg)"
-					class="min-h-[48px] rounded-[14px] border border-border-subtle bg-canvas px-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-pool focus:outline-none"
+					class="min-h-[48px] rounded-[14px] border border-border-subtle bg-canvas px-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-brand focus:outline-none"
 				/>
 			</div>
 
@@ -129,34 +164,58 @@
 				>
 					<option value="DE">Germany</option>
 					<option value="CY">Cyprus</option>
+					<option value="NL">Netherlands</option>
 				</select>
 
 				<select
-					bind:value={poolType}
+					bind:value={spotType}
 					class="min-h-[44px] rounded-[12px] border border-border-subtle bg-canvas px-2.5 text-[13px] text-ink-primary"
 				>
-					<option value="outdoor_pool">Outdoor</option>
-					<option value="indoor_pool">Indoor</option>
-					<option value="open_water">Open Water</option>
+					{#each sportConfig.spotTypes as opt (opt.value)}
+						<option value={opt.value}>{opt.label}</option>
+					{/each}
 				</select>
 
-				<select
-					bind:value={lengthMeters}
-					disabled={poolType === 'open_water'}
-					class="min-h-[44px] rounded-[12px] border border-border-subtle bg-canvas px-2.5 text-[13px] text-ink-primary disabled:opacity-50"
-				>
-					<option value="50">50m</option>
-					<option value="25">25m</option>
-					<option value="open">Open</option>
-				</select>
+				{#if isSwimming}
+					<select
+						bind:value={lengthMeters}
+						disabled={spotType === 'open_water'}
+						class="min-h-[44px] rounded-[12px] border border-border-subtle bg-canvas px-2.5 text-[13px] text-ink-primary disabled:opacity-50"
+					>
+						<option value="50">50m</option>
+						<option value="25">25m</option>
+						<option value="open">Open</option>
+					</select>
+				{:else}
+					<input
+						type="number"
+						step="0.5"
+						min="1"
+						max="300"
+						bind:value={defaultDistanceKm}
+						placeholder="km"
+						class="min-h-[44px] rounded-[12px] border border-border-subtle bg-canvas px-2.5 font-mono text-[13px] text-ink-primary placeholder:text-ink-muted"
+					/>
+				{/if}
 			</div>
+
+			{#if !isSwimming}
+				<input
+					type="number"
+					min="0"
+					max="6000"
+					bind:value={elevationGain}
+					placeholder="Typical elevation gain in meters (optional)"
+					class="min-h-[44px] w-full rounded-[14px] border border-border-subtle bg-canvas px-3.5 font-mono text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-brand focus:outline-none"
+				/>
+			{/if}
 
 			<input
 				type="text"
 				maxlength={200}
 				bind:value={notes}
-				placeholder="Quick tip (e.g. Lane 3 empty after 18:30)"
-				class="min-h-[44px] w-full rounded-[14px] border border-border-subtle bg-canvas px-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-pool focus:outline-none"
+				placeholder="Quick tip (surface, best time of day, café stop…)"
+				class="min-h-[44px] w-full rounded-[14px] border border-border-subtle bg-canvas px-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-brand focus:outline-none"
 			/>
 
 			{#if errorText}
@@ -165,72 +224,75 @@
 
 			<button
 				type="submit"
-				class="min-h-[48px] w-full rounded-[14px] bg-pool text-[14px] font-semibold text-white hover:bg-pool-hover"
+				class="min-h-[48px] w-full rounded-[14px] bg-brand text-[14px] font-semibold text-white hover:bg-brand-hover"
 			>
-				Save Pool
+				Save {sportConfig.spotNoun}
 			</button>
 		</form>
 	{/if}
 
-	<!-- Country Filter Chips -->
-	<div class="flex gap-2">
-		{#each [
-			{ id: 'ALL', label: 'All Spots' },
-			{ id: 'DE', label: 'Germany' },
-			{ id: 'CY', label: 'Cyprus' }
-		] as tab (tab.id)}
+	<!-- City Filter Chips -->
+	<div class="no-scrollbar flex gap-2 overflow-x-auto pb-0.5">
+		<button
+			type="button"
+			onclick={() => (cityFilter = 'ALL')}
+			class="min-h-[40px] shrink-0 rounded-full border px-3.5 text-[13px] font-semibold transition-colors"
+			class:border-brand={cityFilter === 'ALL'}
+			class:bg-brand-soft={cityFilter === 'ALL'}
+			class:text-brand={cityFilter === 'ALL'}
+			class:border-border-subtle={cityFilter !== 'ALL'}
+			class:bg-surface={cityFilter !== 'ALL'}
+			class:text-ink-secondary={cityFilter !== 'ALL'}
+		>
+			All Cities
+		</button>
+		{#each uniqueCities as cityName (cityName)}
 			<button
 				type="button"
-				onclick={() => (countryFilter = tab.id as 'ALL' | 'DE' | 'CY')}
-				class="min-h-[40px] rounded-full border px-3.5 text-[13px] font-semibold transition-colors"
-				class:border-pool={countryFilter === tab.id}
-				class:bg-pool-soft={countryFilter === tab.id}
-				class:text-pool={countryFilter === tab.id}
-				class:border-border-subtle={countryFilter !== tab.id}
-				class:bg-surface={countryFilter !== tab.id}
-				class:text-ink-secondary={countryFilter !== tab.id}
+				onclick={() => (cityFilter = cityName)}
+				class="min-h-[40px] shrink-0 rounded-full border px-3.5 text-[13px] font-semibold transition-colors"
+				class:border-brand={cityFilter === cityName}
+				class:bg-brand-soft={cityFilter === cityName}
+				class:text-brand={cityFilter === cityName}
+				class:border-border-subtle={cityFilter !== cityName}
+				class:bg-surface={cityFilter !== cityName}
+				class:text-ink-secondary={cityFilter !== cityName}
 			>
-				{tab.label}
+				{cityName}
 			</button>
 		{/each}
 	</div>
 
-	<!-- Pool Cards -->
+	<!-- Spot Cards -->
 	<div class="space-y-3">
-		{#each filteredPools as pool (pool.id)}
-			{@const stats = statsForPool(pool)}
+		{#each filteredSpots as spot (spot.id)}
+			{@const stats = statsForSpot(spot)}
 			<article class="rounded-[20px] border border-border-subtle bg-surface p-4">
 				<div class="flex items-start justify-between gap-3">
 					<div class="flex items-start gap-2.5">
-						<div
-							class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px]"
-							class:bg-pool-soft={pool.countryCode === 'DE'}
-							class:text-pool={pool.countryCode === 'DE'}
-							class:bg-buoy-soft={pool.countryCode === 'CY'}
-							class:text-buoy={pool.countryCode === 'CY'}
-						>
-							{#if pool.poolType === 'open_water'}
-								<Waves size={18} strokeWidth={1.75} />
+						<div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-brand-soft text-brand">
+							{#if spot.spotType === 'open_water' || !isSwimming}
+								<SportIcon {sport} size={18} strokeWidth={1.75} />
 							{:else}
 								<MapPin size={18} strokeWidth={1.75} />
 							{/if}
 						</div>
 						<div>
-							<h2 class="text-[16px] font-semibold text-ink-primary">{pool.name}</h2>
+							<h2 class="text-[16px] font-semibold text-ink-primary">{spot.name}</h2>
 							<p class="text-[13px] text-ink-secondary">
-								{pool.city}, {pool.countryCode === 'DE' ? 'Germany' : 'Cyprus'}
+								{spot.city}, {countryName(spot.countryCode)}
 							</p>
 						</div>
 					</div>
 
 					<span class="shrink-0 rounded-full bg-subtle px-2.5 py-1 text-[12px] font-medium text-ink-secondary">
-						{poolTypeLabel(pool)}
+						{getSpotTypeLabel(spot.sport, spot.spotType, spot.lengthMeters)}
 					</span>
 				</div>
 
-				{#if pool.notes}
+				{#if spot.notes}
 					<p class="mt-3 text-[14px] leading-[20px] text-ink-secondary">
-						{pool.notes}
+						{spot.notes}
 					</p>
 				{/if}
 
@@ -239,7 +301,7 @@
 						<strong class="font-mono text-[13px] tabular-nums text-ink-primary">
 							{stats.totalMeters >= 1000
 								? formatDistanceKm(stats.totalMeters, 1)
-								: formatDistanceMeters(stats.totalMeters)}
+								: formatDistanceForSport(stats.totalMeters, spot.sport)}
 						</strong>
 						logged
 					</span>
@@ -247,15 +309,24 @@
 						<strong class="font-mono text-[13px] tabular-nums text-ink-primary">
 							{stats.count}
 						</strong>
-						{stats.count === 1 ? 'swim' : 'swims'}
+						{stats.count === 1 ? sportConfig.noun : sportConfig.nounPlural}
 					</span>
-					{#if stats.avgTemp !== null}
+					{#if isSwimming && stats.avgTemp !== null}
 						<span class="inline-flex items-center gap-1">
-							<Thermometer size={13} strokeWidth={1.75} class="text-pool" />
+							<Thermometer size={13} strokeWidth={1.75} class="text-brand" />
 							<strong class="font-mono text-[13px] tabular-nums text-ink-primary">
 								{stats.avgTemp}°C
 							</strong>
 							avg water
+						</span>
+					{/if}
+					{#if !isSwimming && spot.elevationGainMeters}
+						<span class="inline-flex items-center gap-1">
+							<Mountain size={13} strokeWidth={1.75} class="text-brand" />
+							<strong class="font-mono text-[13px] tabular-nums text-ink-primary">
+								+{spot.elevationGainMeters} m
+							</strong>
+							typical
 						</span>
 					{/if}
 				</div>

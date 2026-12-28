@@ -1,10 +1,10 @@
-import type { Challenge, Swimmer, Swim } from './types';
+import type { Challenge, Member, Session } from './types';
 
 export interface ChallengeParticipantProgress {
 	userId: string;
 	displayName: string;
-	accentKey: Swimmer['accentKey'];
-	value: number; // meters or swim count
+	accentKey: Member['accentKey'];
+	value: number; // meters or session count
 }
 
 export interface ChallengeProgress {
@@ -21,8 +21,8 @@ export interface ChallengeProgress {
 
 export function computeChallengeProgress(
 	challenge: Challenge,
-	swims: ReadonlyArray<Pick<Swim, 'userId' | 'swamAt' | 'distanceMeters'>>,
-	members: ReadonlyArray<Pick<Swimmer, 'id' | 'displayName' | 'accentKey'>>,
+	sessions: ReadonlyArray<Pick<Session, 'userId' | 'occurredAt' | 'distanceMeters'>>,
+	members: ReadonlyArray<Pick<Member, 'id' | 'displayName' | 'accentKey'>>,
 	now: Date = new Date()
 ): ChallengeProgress {
 	const startMs = new Date(challenge.startsAt).getTime();
@@ -40,11 +40,11 @@ export function computeChallengeProgress(
 		totals.set(member.id, 0);
 	}
 
-	for (const swim of swims) {
-		const swimMs = new Date(swim.swamAt).getTime();
-		if (swimMs < startMs || swimMs > endMs) continue;
-		const delta = challenge.metric === 'distance_meters' ? swim.distanceMeters : 1;
-		totals.set(swim.userId, (totals.get(swim.userId) ?? 0) + delta);
+	for (const session of sessions) {
+		const sessionMs = new Date(session.occurredAt).getTime();
+		if (sessionMs < startMs || sessionMs > endMs) continue;
+		const delta = challenge.metric === 'distance_meters' ? session.distanceMeters : 1;
+		totals.set(session.userId, (totals.get(session.userId) ?? 0) + delta);
 	}
 
 	const participants: ChallengeParticipantProgress[] = members.map((m) => ({

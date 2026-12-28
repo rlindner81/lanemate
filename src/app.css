@@ -11,7 +11,7 @@
 @import '@fontsource/jetbrains-mono/600.css';
 
 /* ==========================================================================
-   Lanemate Design Tokens — "Sunlit Poolside & Mediterranean Salt"
+   Pacemate Design Tokens — "Sunlit Outdoors & Editorial Postcards"
    Source of truth: docs/design-guideline.md
    ========================================================================== */
 
@@ -25,15 +25,33 @@
 	--ink-secondary: #4a5d66;
 	--ink-muted: #7a8d96;
 
-	--brand-pool: #0e7c94;
-	--brand-pool-hover: #0a6276;
-	--brand-pool-soft: #e3f4f7;
+	/* Sport signature accents */
+	--sport-swim: #0e7c94;
+	--sport-swim-hover: #0a6276;
+	--sport-swim-soft: #e3f4f7;
 
+	--sport-run: #247858;
+	--sport-run-hover: #1b5e44;
+	--sport-run-soft: #e3f3ec;
+
+	--sport-ride: #c95b2b;
+	--sport-ride-hover: #a6481f;
+	--sport-ride-soft: #fcede6;
+
+	/* Active sport brand tokens (default: swimming) */
+	--brand-active: var(--sport-swim);
+	--brand-active-hover: var(--sport-swim-hover);
+	--brand-active-soft: var(--sport-swim-soft);
+
+	/* Warm nudge / highlight accent */
 	--accent-buoy: #e86a33;
 	--accent-buoy-soft: #fdeee7;
 
-	--swimmer-a: #0e7c94;
-	--swimmer-b: #d97724;
+	/* Member identity colors (supports 2-6 friends cleanly) */
+	--member-a: #0e7c94;
+	--member-b: #d97724;
+	--member-c: #2b825f;
+	--member-d: #7358b8;
 
 	--semantic-success: #1e8e68;
 	--semantic-success-soft: #e4f5ee;
@@ -60,15 +78,25 @@
 	--ink-secondary: #9fb3bd;
 	--ink-muted: #6f8691;
 
-	--brand-pool: #34b3ce;
-	--brand-pool-hover: #4ac2dc;
-	--brand-pool-soft: #133640;
+	--sport-swim: #34b3ce;
+	--sport-swim-hover: #4ac2dc;
+	--sport-swim-soft: #133640;
+
+	--sport-run: #3db888;
+	--sport-run-hover: #52c99b;
+	--sport-run-soft: #14362a;
+
+	--sport-ride: #f28452;
+	--sport-ride-hover: #f79b70;
+	--sport-ride-soft: #3a2318;
 
 	--accent-buoy: #f28452;
 	--accent-buoy-soft: #382319;
 
-	--swimmer-a: #34b3ce;
-	--swimmer-b: #f09543;
+	--member-a: #34b3ce;
+	--member-b: #f09543;
+	--member-c: #46c292;
+	--member-d: #9e86dc;
 
 	--semantic-success: #34b889;
 	--semantic-success-soft: #133429;
@@ -78,6 +106,24 @@
 	--semantic-danger-soft: #381a1a;
 
 	--shadow-float: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+}
+
+[data-sport='swimming'] {
+	--brand-active: var(--sport-swim);
+	--brand-active-hover: var(--sport-swim-hover);
+	--brand-active-soft: var(--sport-swim-soft);
+}
+
+[data-sport='running'] {
+	--brand-active: var(--sport-run);
+	--brand-active-hover: var(--sport-run-hover);
+	--brand-active-soft: var(--sport-run-soft);
+}
+
+[data-sport='cycling'] {
+	--brand-active: var(--sport-ride);
+	--brand-active-hover: var(--sport-ride-hover);
+	--brand-active-soft: var(--sport-ride-soft);
 }
 
 @theme inline {
@@ -94,15 +140,24 @@
 	--color-ink-secondary: var(--ink-secondary);
 	--color-ink-muted: var(--ink-muted);
 
-	--color-pool: var(--brand-pool);
-	--color-pool-hover: var(--brand-pool-hover);
-	--color-pool-soft: var(--brand-pool-soft);
+	--color-brand: var(--brand-active);
+	--color-brand-hover: var(--brand-active-hover);
+	--color-brand-soft: var(--brand-active-soft);
+
+	--color-swim: var(--sport-swim);
+	--color-swim-soft: var(--sport-swim-soft);
+	--color-run: var(--sport-run);
+	--color-run-soft: var(--sport-run-soft);
+	--color-ride: var(--sport-ride);
+	--color-ride-soft: var(--sport-ride-soft);
 
 	--color-buoy: var(--accent-buoy);
 	--color-buoy-soft: var(--accent-buoy-soft);
 
-	--color-swimmer-a: var(--swimmer-a);
-	--color-swimmer-b: var(--swimmer-b);
+	--color-member-a: var(--member-a);
+	--color-member-b: var(--member-b);
+	--color-member-c: var(--member-c);
+	--color-member-d: var(--member-d);
 
 	--color-success: var(--semantic-success);
 	--color-success-soft: var(--semantic-success-soft);
@@ -153,13 +208,13 @@ body {
 
 @keyframes crossing-ripple {
 	0% {
-		box-shadow: 0 0 0 0 rgba(14, 124, 148, 0.35);
+		box-shadow: 0 0 0 0 rgba(18, 32, 38, 0.16);
 	}
 	70% {
-		box-shadow: 0 0 0 10px rgba(14, 124, 148, 0);
+		box-shadow: 0 0 0 10px rgba(18, 32, 38, 0);
 	}
 	100% {
-		box-shadow: 0 0 0 0 rgba(14, 124, 148, 0);
+		box-shadow: 0 0 0 0 rgba(18, 32, 38, 0);
 	}
 }
 

@@ -1,63 +1,24 @@
-export type AccentKey = 'pool' | 'sun';
+export type Sport = 'swimming' | 'running' | 'cycling';
 
-export type PoolType = 'outdoor_pool' | 'indoor_pool' | 'open_water';
+export type MemberAccentKey = 'a' | 'b' | 'c' | 'd';
 
-export type VibeKey =
-	| 'smooth'
-	| 'tough'
-	| 'freezing'
-	| 'sun_drenched'
-	| 'fast'
-	| 'meditative';
-
-export type SplashPresetKey = 'heading_out' | 'your_turn' | 'pool_check' | 'custom';
+export type SwimSpotType = 'outdoor_pool' | 'indoor_pool' | 'open_water';
+export type RunSpotType = 'road' | 'trail' | 'track' | 'park';
+export type RideSpotType = 'road_ride' | 'gravel' | 'commute' | 'climb';
+export type SpotType = SwimSpotType | RunSpotType | RideSpotType;
 
 export type ChallengeMode = 'coop' | 'duel';
-export type ChallengeMetric = 'distance_meters' | 'swim_count';
+export type ChallengeMetric = 'distance_meters' | 'session_count';
 
-export type ReactionEmoji = '🏊' | '🥶' | '☀️' | '🍟' | '🌊' | '🔥';
-
-export const VIBE_OPTIONS: ReadonlyArray<{ key: VibeKey; label: string }> = [
-	{ key: 'smooth', label: 'Smooth' },
-	{ key: 'sun_drenched', label: 'Sun-drenched' },
-	{ key: 'tough', label: 'Tough' },
-	{ key: 'freezing', label: 'Freezing' },
-	{ key: 'fast', label: 'Fast' },
-	{ key: 'meditative', label: 'Meditative' }
-];
-
-export const REACTION_OPTIONS: ReadonlyArray<{ emoji: ReactionEmoji; label: string }> = [
-	{ emoji: '🏊', label: 'Nice set' },
-	{ emoji: '🥶', label: 'Respect for cold water' },
-	{ emoji: '☀️', label: 'Jealous of that sun' },
-	{ emoji: '🍟', label: 'Earned the Freibad fries' },
-	{ emoji: '🌊', label: 'Great vibe' },
-	{ emoji: '🔥', label: 'Strong swim' }
-];
-
-export const SPLASH_PRESETS: ReadonlyArray<{
-	key: Exclude<SplashPresetKey, 'custom'>;
-	shortLabel: string;
-	message: string;
-}> = [
-	{ key: 'heading_out', shortLabel: '🥽 Going in', message: 'Packing my goggles 🥽' },
-	{ key: 'your_turn', shortLabel: '🌊 Your turn', message: 'Just finished — your turn! 🌊' },
-	{
-		key: 'pool_check',
-		shortLabel: '👀 Pool check?',
-		message: 'Pool check — you swimming this week? 👀'
-	}
-];
-
-export interface Swimmer {
+export interface Member {
 	id: string;
 	displayName: string;
 	initials: string;
 	homeCity: string;
-	countryCode: 'DE' | 'CY' | string;
+	countryCode: 'DE' | 'CY' | 'NL' | string;
 	timezone: string;
-	accentKey: AccentKey;
-	weeklyTargetSwims: number;
+	accentKey: MemberAccentKey;
+	weeklyTargetSessions: number;
 	quietHoursStart: number | null;
 	quietHoursEnd: number | null;
 	currentWeather: {
@@ -66,53 +27,64 @@ export interface Swimmer {
 	};
 }
 
-export interface Pool {
+export interface Spot {
 	id: string;
+	circleId: string;
+	sport: Sport;
 	name: string;
 	city: string;
-	countryCode: 'DE' | 'CY' | string;
-	poolType: PoolType;
+	countryCode: string;
+	spotType: SpotType;
+	/** Pool length in meters (25 or 50) for swimming spots; null for open water / run / ride */
 	lengthMeters: 25 | 50 | null;
+	/** Typical route distance in meters for running & cycling routes */
+	defaultDistanceMeters: number | null;
+	/** Typical elevation gain in meters for running & cycling routes */
+	elevationGainMeters: number | null;
 	notes: string | null;
 	createdBy: string;
 	createdAt: string;
 }
 
-export interface SwimComment {
+export interface SessionComment {
 	id: string;
 	userId: string;
 	body: string;
 	createdAt: string;
 }
 
-export interface Swim {
+export interface Session {
 	id: string;
+	circleId: string;
+	sport: Sport;
 	userId: string;
-	poolId: string | null;
-	poolNameSnapshot: string | null;
+	spotId: string | null;
+	spotNameSnapshot: string | null;
 	citySnapshot: string | null;
-	swamAt: string;
+	occurredAt: string;
 	distanceMeters: number;
 	lanesCount: number | null;
 	durationMinutes: number | null;
 	waterTempC: number | null;
+	elevationGainMeters: number | null;
 	airTempC: number | null;
 	weatherCode: number | null;
-	vibe: VibeKey | null;
+	vibe: string | null;
 	note: string | null;
 	/** Either a static demo path (/demo/...) or an IndexedDB key prefixed with "idb:" */
 	photoRef: string | null;
 	reactions: Record<string, string[]>;
-	comments: SwimComment[];
+	comments: SessionComment[];
 	/** Local-only flag simulating Firestore hasPendingWrites while offline */
 	pendingSync: boolean;
 	createdAt: string;
 }
 
-export interface Splash {
+export interface Ping {
 	id: string;
+	circleId: string;
 	userId: string;
-	presetKey: SplashPresetKey;
+	presetKey: string;
 	message: string;
 	acknowledgedBy: string[];
 	expiresAt: string;
@@ -121,6 +93,7 @@ export interface Splash {
 
 export interface Challenge {
 	id: string;
+	circleId: string;
 	createdBy: string;
 	title: string;
 	mode: ChallengeMode;
@@ -131,18 +104,20 @@ export interface Challenge {
 	createdAt: string;
 }
 
-export interface WavePause {
+export interface RhythmPause {
 	id: string;
+	circleId: string;
 	userId: string;
 	weekStart: string; // ISO Monday YYYY-MM-DD
 	reason: string | null;
 	createdAt: string;
 }
 
-export interface Lane {
+export interface Circle {
 	id: string;
 	name: string;
+	sport: Sport;
 	memberIds: string[];
-	members: Record<string, Swimmer>;
+	members: Record<string, Member>;
 	activeCrossingId: string;
 }

@@ -3,66 +3,78 @@ import { computeChallengeProgress } from './challenges';
 import type { Challenge } from './types';
 
 const members = [
-	{ id: 'richard', displayName: 'Richard', accentKey: 'pool' as const },
-	{ id: 'paolo', displayName: 'Paolo', accentKey: 'sun' as const }
+	{ id: 'richard', displayName: 'Richard', accentKey: 'a' as const },
+	{ id: 'ben', displayName: 'Ben', accentKey: 'b' as const },
+	{ id: 'hendrik', displayName: 'Hendrik', accentKey: 'c' as const }
 ];
 
 describe('computeChallengeProgress', () => {
-	it('computes co-op distance challenge progress within date bounds', () => {
+	it('computes co-op distance progress across 3 members', () => {
 		const challenge: Challenge = {
 			id: 'c1',
+			circleId: 'circle-run',
 			createdBy: 'richard',
-			title: 'Swim 10 km together',
+			title: 'Run 45 km together',
 			mode: 'coop',
 			metric: 'distance_meters',
-			targetValue: 10_000,
-			startsAt: '2026-07-13T00:00:00Z',
-			endsAt: '2026-07-20T00:00:00Z',
-			createdAt: '2026-07-13T00:00:00Z'
-		};
-		const swims = [
-			{ userId: 'richard', swamAt: '2026-07-10T10:00:00Z', distanceMeters: 5000 }, // before window
-			{ userId: 'richard', swamAt: '2026-07-14T10:00:00Z', distanceMeters: 2000 },
-			{ userId: 'paolo', swamAt: '2026-07-15T10:00:00Z', distanceMeters: 3000 }
-		];
-
-		const progress = computeChallengeProgress(
-			challenge,
-			swims,
-			members,
-			new Date('2026-07-16T00:00:00Z')
-		);
-		expect(progress.isActive).toBe(true);
-		expect(progress.totalValue).toBe(5000);
-		expect(progress.percentComplete).toBe(50);
-		expect(progress.daysRemaining).toBe(4);
-	});
-
-	it('computes duel leader and margin', () => {
-		const challenge: Challenge = {
-			id: 'c2',
-			createdBy: 'paolo',
-			title: 'Weekend Duel',
-			mode: 'duel',
-			metric: 'distance_meters',
-			targetValue: null,
+			targetValue: 45_000,
 			startsAt: '2026-07-10T00:00:00Z',
-			endsAt: '2026-07-12T23:59:59Z',
+			endsAt: '2026-07-17T00:00:00Z',
 			createdAt: '2026-07-10T00:00:00Z'
 		};
-		const swims = [
-			{ userId: 'richard', swamAt: '2026-07-11T10:00:00Z', distanceMeters: 1600 },
-			{ userId: 'paolo', swamAt: '2026-07-12T10:00:00Z', distanceMeters: 2000 }
+
+		const sessions = [
+			{ userId: 'richard', occurredAt: '2026-07-11T08:00:00Z', distanceMeters: 10_000 },
+			{ userId: 'ben', occurredAt: '2026-07-12T08:00:00Z', distanceMeters: 12_500 },
+			{ userId: 'hendrik', occurredAt: '2026-07-13T08:00:00Z', distanceMeters: 9_000 },
+			// Outside window
+			{ userId: 'richard', occurredAt: '2026-07-01T08:00:00Z', distanceMeters: 20_000 }
 		];
 
 		const progress = computeChallengeProgress(
 			challenge,
-			swims,
+			sessions,
 			members,
-			new Date('2026-07-15T00:00:00Z')
+			new Date('2026-07-14T12:00:00Z')
 		);
+
+		expect(progress.isActive).toBe(true);
+		expect(progress.isCompleted).toBe(false);
+		expect(progress.totalValue).toBe(31_500);
+		expect(progress.percentComplete).toBe(70);
+		expect(progress.leader?.userId).toBe('ben');
+		expect(progress.leadMargin).toBe(2500);
+	});
+
+	it('computes completed duel winner by session count', () => {
+		const challenge: Challenge = {
+			id: 'c2',
+			circleId: 'circle-run',
+			createdBy: 'ben',
+			title: 'Most runs this week',
+			mode: 'duel',
+			metric: 'session_count',
+			targetValue: null,
+			startsAt: '2026-07-01T00:00:00Z',
+			endsAt: '2026-07-07T23:59:59Z',
+			createdAt: '2026-07-01T00:00:00Z'
+		};
+
+		const sessions = [
+			{ userId: 'richard', occurredAt: '2026-07-02T08:00:00Z', distanceMeters: 8000 },
+			{ userId: 'hendrik', occurredAt: '2026-07-03T08:00:00Z', distanceMeters: 7000 },
+			{ userId: 'hendrik', occurredAt: '2026-07-05T08:00:00Z', distanceMeters: 9000 }
+		];
+
+		const progress = computeChallengeProgress(
+			challenge,
+			sessions,
+			members,
+			new Date('2026-07-10T12:00:00Z')
+		);
+
 		expect(progress.isCompleted).toBe(true);
-		expect(progress.leader?.userId).toBe('paolo');
-		expect(progress.leadMargin).toBe(400);
+		expect(progress.leader?.userId).toBe('hendrik');
+		expect(progress.leadMargin).toBe(1);
 	});
 });

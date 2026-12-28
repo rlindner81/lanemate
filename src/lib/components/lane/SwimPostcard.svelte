@@ -1,41 +1,53 @@
 <script lang="ts">
 	import WeatherIcon from '$lib/components/ui/WeatherIcon.svelte';
 	import {
-		formatDistanceMeters,
-		formatPacePer100m,
+		formatDistanceForSport,
+		formatPerformanceMetric,
 		formatRelativeTime
 	} from '$lib/domain/pace';
-	import { REACTION_OPTIONS, VIBE_OPTIONS, type Swim } from '$lib/domain/types';
+	import { getSportConfig } from '$lib/domain/sports';
+	import type { MemberAccentKey, Session } from '$lib/domain/types';
 	import { isIdbPhotoRef, loadPhotoObjectUrl } from '$lib/offline/photo-queue';
-	import { laneStore } from '$lib/storage/lane-store.svelte';
+	import { pacemateStore } from '$lib/storage/pacemate-store.svelte';
 	import {
 		CloudOff,
 		MessageCircle,
+		Mountain,
 		Plus,
 		Send,
 		Thermometer,
 		Trash2
 	} from 'lucide-svelte';
 
-	let { swim }: { swim: Swim } = $props();
+	let { session }: { session: Session } = $props();
 
 	let showReactionPicker = $state(false);
 	let showComments = $state(false);
 	let commentDraft = $state('');
 	let resolvedPhotoUrl = $state<string | null>(null);
 
-	let swimmer = $derived(laneStore.lane.members[swim.userId]);
-	let isOwnSwim = $derived(swim.userId === laneStore.activeUserId);
-	let paceLabel = $derived(formatPacePer100m(swim.distanceMeters, swim.durationMinutes));
+	let sportConfig = $derived(getSportConfig(session.sport));
+	let member = $derived(pacemateStore.activeCircle.members[session.userId]);
+	let isOwnSession = $derived(session.userId === pacemateStore.activeMember.id);
+	let perfLabel = $derived(
+		formatPerformanceMetric(session.sport, session.distanceMeters, session.durationMinutes)
+	);
 	let vibeLabel = $derived(
-		VIBE_OPTIONS.find((v) => v.key === swim.vibe)?.label ?? null
+		sportConfig.vibes.find((v) => v.key === session.vibe)?.label ?? null
 	);
 	let activeReactions = $derived(
-		Object.entries(swim.reactions).filter(([, users]) => users.length > 0)
+		Object.entries(session.reactions).filter(([, users]) => users.length > 0)
 	);
 
+	function avatarBg(accent: MemberAccentKey | undefined): string {
+		if (accent === 'b') return 'bg-member-b';
+		if (accent === 'c') return 'bg-member-c';
+		if (accent === 'd') return 'bg-member-d';
+		return 'bg-member-a';
+	}
+
 	$effect(() => {
-		const ref = swim.photoRef;
+		const ref = session.photoRef;
 		let revokedUrl: string | null = null;
 		let cancelled = false;
 
@@ -65,7 +77,7 @@
 		event.preventDefault();
 		const trimmed = commentDraft.trim();
 		if (!trimmed) return;
-		laneStore.addComment(swim.id, trimmed);
+		pacemateStore.addComment(session.id, trimmed);
 		commentDraft = '';
 	}
 </script>
@@ -75,80 +87,84 @@
 	<div class="flex items-start justify-between gap-3">
 		<div class="flex min-w-0 items-center gap-2.5">
 			<div
-				class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-white"
-				class:bg-swimmer-a={swimmer?.accentKey === 'pool'}
-				class:bg-swimmer-b={swimmer?.accentKey === 'sun'}
+				class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-white {avatarBg(member?.accentKey)}"
 			>
-				{swimmer?.initials ?? 'SW'}
+				{member?.initials ?? 'PM'}
 			</div>
 			<div class="min-w-0">
 				<div class="flex items-center gap-1.5">
 					<span class="truncate text-[15px] font-semibold text-ink-primary">
-						{swimmer?.displayName ?? 'Swimmer'}
+						{member?.displayName ?? 'Friend'}
 					</span>
 					<span class="text-ink-muted">·</span>
 					<span class="shrink-0 text-[13px] text-ink-secondary">
-						{formatRelativeTime(swim.swamAt, laneStore.now)}
+						{formatRelativeTime(session.occurredAt, pacemateStore.now)}
 					</span>
 				</div>
 				<p class="truncate text-[13px] text-ink-secondary">
-					{swim.poolNameSnapshot ?? 'Pool'}{#if swim.citySnapshot}, {swim.citySnapshot}{/if}
+					{session.spotNameSnapshot ?? sportConfig.label}{#if session.citySnapshot}, {session.citySnapshot}{/if}
 				</p>
 			</div>
 		</div>
 
 		<!-- Weather pill -->
-		{#if swim.airTempC !== null}
+		{#if session.airTempC !== null}
 			<div class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-subtle px-2.5 py-1 text-[12px] font-medium text-ink-secondary">
-				<WeatherIcon code={swim.weatherCode} size={14} />
-				<span class="font-mono tabular-nums text-ink-primary">{swim.airTempC}°C</span>
+				<WeatherIcon code={session.weatherCode} size={14} />
+				<span class="font-mono tabular-nums text-ink-primary">{session.airTempC}°C</span>
 			</div>
 		{/if}
 	</div>
 
-	{#if swim.pendingSync}
+	{#if session.pendingSync}
 		<div class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-3 py-1 text-[12px] font-medium text-warning">
 			<CloudOff size={13} strokeWidth={1.75} />
-			<span>Saved poolside — will sync when online</span>
+			<span>{sportConfig.offlineSavedBadge}</span>
 		</div>
 	{/if}
 
 	<!-- Hero Metric Row -->
 	<div class="mt-3.5 flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
 		<span class="text-[28px] leading-[32px] font-bold tracking-tight tabular-nums text-ink-primary">
-			{formatDistanceMeters(swim.distanceMeters)}
+			{formatDistanceForSport(session.distanceMeters, session.sport)}
 		</span>
-		{#if swim.lanesCount}
+		{#if session.sport === 'swimming' && session.lanesCount}
 			<span class="font-mono text-[13px] tabular-nums text-ink-muted">
-				({swim.lanesCount} lanes)
+				({session.lanesCount} lanes)
 			</span>
 		{/if}
-		{#if swim.durationMinutes}
+		{#if session.durationMinutes}
 			<span class="text-ink-muted">·</span>
 			<span class="font-mono text-[14px] font-medium tabular-nums text-ink-secondary">
-				{swim.durationMinutes} min
+				{session.durationMinutes} min
 			</span>
 		{/if}
-		{#if paceLabel}
+		{#if perfLabel}
 			<span class="text-ink-muted">·</span>
 			<span class="font-mono text-[13px] tabular-nums text-ink-secondary">
-				{paceLabel}
+				{perfLabel}
 			</span>
 		{/if}
 	</div>
 
-	<!-- Badges Row (Water temp + Vibe) -->
-	{#if swim.waterTempC !== null || vibeLabel}
+	<!-- Badges Row (Vibe + Water Temp or Elevation) -->
+	{#if vibeLabel || session.waterTempC !== null || (session.elevationGainMeters !== null && session.elevationGainMeters > 0)}
 		<div class="mt-2.5 flex flex-wrap items-center gap-2">
 			{#if vibeLabel}
-				<span class="inline-flex items-center rounded-full bg-pool-soft px-2.5 py-1 text-[12px] font-semibold text-pool">
+				<span class="inline-flex items-center rounded-full bg-brand-soft px-2.5 py-1 text-[12px] font-semibold text-brand">
 					{vibeLabel}
 				</span>
 			{/if}
-			{#if swim.waterTempC !== null}
+			{#if session.sport === 'swimming' && session.waterTempC !== null}
 				<span class="inline-flex items-center gap-1 rounded-full bg-subtle px-2.5 py-1 text-[12px] font-medium text-ink-secondary">
-					<Thermometer size={13} strokeWidth={1.75} class="text-pool" />
-					<span class="font-mono tabular-nums">{swim.waterTempC}°C water</span>
+					<Thermometer size={13} strokeWidth={1.75} class="text-brand" />
+					<span class="font-mono tabular-nums">{session.waterTempC}°C water</span>
+				</span>
+			{/if}
+			{#if session.sport !== 'swimming' && session.elevationGainMeters !== null && session.elevationGainMeters > 0}
+				<span class="inline-flex items-center gap-1 rounded-full bg-subtle px-2.5 py-1 text-[12px] font-medium text-ink-secondary">
+					<Mountain size={13} strokeWidth={1.75} class="text-brand" />
+					<span class="font-mono tabular-nums">+{session.elevationGainMeters} m elev</span>
 				</span>
 			{/if}
 		</div>
@@ -159,7 +175,7 @@
 		<div class="mt-3.5 overflow-hidden rounded-[14px] border border-border-subtle bg-subtle">
 			<img
 				src={resolvedPhotoUrl}
-				alt="Poolside postcard from {swim.poolNameSnapshot ?? 'the pool'}"
+				alt="Postcard from {session.spotNameSnapshot ?? sportConfig.label}"
 				class="aspect-[16/10] w-full object-cover"
 				loading="lazy"
 			/>
@@ -167,9 +183,9 @@
 	{/if}
 
 	<!-- Postcard Note -->
-	{#if swim.note}
+	{#if session.note}
 		<p class="mt-3 text-[15px] leading-[22px] text-ink-primary">
-			{swim.note}
+			{session.note}
 		</p>
 	{/if}
 
@@ -177,15 +193,14 @@
 	<div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-3">
 		<div class="flex flex-wrap items-center gap-1.5">
 			{#each activeReactions as [emoji, users] (emoji)}
-				{@const reactedByMe = users.includes(laneStore.activeUserId)}
+				{@const reactedByMe = users.includes(pacemateStore.activeMember.id)}
 				<button
 					type="button"
-					onclick={() =>
-						laneStore.toggleReaction(swim.id, emoji as (typeof REACTION_OPTIONS)[number]['emoji'])}
+					onclick={() => pacemateStore.toggleReaction(session.id, emoji)}
 					class="inline-flex min-h-[38px] items-center gap-1 rounded-full border px-2.5 text-[13px] font-medium transition-colors"
-					class:border-pool={reactedByMe}
-					class:bg-pool-soft={reactedByMe}
-					class:text-pool={reactedByMe}
+					class:border-brand={reactedByMe}
+					class:bg-brand-soft={reactedByMe}
+					class:text-brand={reactedByMe}
 					class:border-border-subtle={!reactedByMe}
 					class:bg-subtle={!reactedByMe}
 					class:text-ink-primary={!reactedByMe}
@@ -198,7 +213,7 @@
 			<button
 				type="button"
 				onclick={() => (showReactionPicker = !showReactionPicker)}
-				class="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-full border border-border-subtle bg-surface text-ink-secondary transition-colors hover:border-pool hover:text-pool"
+				class="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-full border border-border-subtle bg-surface text-ink-secondary transition-colors hover:border-brand hover:text-brand"
 				aria-label="Add reaction"
 			>
 				<Plus size={15} strokeWidth={1.75} />
@@ -213,18 +228,18 @@
 			>
 				<MessageCircle size={15} strokeWidth={1.75} />
 				<span>
-					{swim.comments.length === 0
+					{session.comments.length === 0
 						? 'Reply'
-						: `${swim.comments.length} ${swim.comments.length === 1 ? 'reply' : 'replies'}`}
+						: `${session.comments.length} ${session.comments.length === 1 ? 'reply' : 'replies'}`}
 				</span>
 			</button>
 
-			{#if isOwnSwim}
+			{#if isOwnSession}
 				<button
 					type="button"
-					onclick={() => laneStore.deleteSwim(swim.id)}
+					onclick={() => pacemateStore.deleteSession(session.id)}
 					class="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-danger-soft hover:text-danger"
-					aria-label="Delete swim"
+					aria-label="Delete postcard"
 				>
 					<Trash2 size={15} strokeWidth={1.75} />
 				</button>
@@ -234,12 +249,12 @@
 
 	{#if showReactionPicker}
 		<div class="mt-2.5 flex flex-wrap gap-1.5 rounded-[14px] bg-subtle p-2">
-			{#each REACTION_OPTIONS as option (option.emoji)}
+			{#each sportConfig.reactions as option (option.emoji)}
 				<button
 					type="button"
 					title={option.label}
 					onclick={() => {
-						laneStore.toggleReaction(swim.id, option.emoji);
+						pacemateStore.toggleReaction(session.id, option.emoji);
 						showReactionPicker = false;
 					}}
 					class="inline-flex min-h-[40px] items-center gap-1 rounded-full bg-surface px-2.5 text-[13px] text-ink-primary transition-transform hover:scale-105"
@@ -251,17 +266,17 @@
 		</div>
 	{/if}
 
-	{#if showComments || swim.comments.length > 0}
+	{#if showComments || session.comments.length > 0}
 		<div class="mt-3 space-y-2 border-t border-border-subtle/70 pt-3">
-			{#each swim.comments as comment (comment.id)}
-				{@const author = laneStore.lane.members[comment.userId]}
+			{#each session.comments as comment (comment.id)}
+				{@const author = pacemateStore.activeCircle.members[comment.userId]}
 				<div class="rounded-[12px] bg-subtle/70 px-3 py-2 text-[13px]">
 					<div class="flex items-center justify-between gap-2">
 						<span class="font-semibold text-ink-primary">
 							{author?.displayName ?? 'Friend'}
 						</span>
 						<span class="text-[11px] text-ink-muted">
-							{formatRelativeTime(comment.createdAt, laneStore.now)}
+							{formatRelativeTime(comment.createdAt, pacemateStore.now)}
 						</span>
 					</div>
 					<p class="mt-0.5 text-ink-primary">{comment.body}</p>
@@ -275,12 +290,12 @@
 						bind:value={commentDraft}
 						maxlength={500}
 						placeholder="Write a note back…"
-						class="min-h-[44px] flex-1 rounded-[12px] border border-border-subtle bg-canvas px-3 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-pool focus:outline-none"
+						class="min-h-[44px] flex-1 rounded-[12px] border border-border-subtle bg-canvas px-3 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-brand focus:outline-none"
 					/>
 					<button
 						type="submit"
 						disabled={!commentDraft.trim()}
-						class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] bg-pool text-white transition-opacity disabled:opacity-40"
+						class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] bg-brand text-white transition-opacity disabled:opacity-40"
 						aria-label="Send reply"
 					>
 						<Send size={15} strokeWidth={1.75} />

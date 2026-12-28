@@ -1,43 +1,57 @@
 <script lang="ts">
-	import { DEFAULT_CROSSING_MILESTONES } from '$lib/domain/crossing';
-	import { formatDistanceKm, formatDistanceMeters } from '$lib/domain/pace';
-	import { laneStore } from '$lib/storage/lane-store.svelte';
-	import {
-		Award,
-		Check,
-		Compass,
-		PauseCircle,
-		Plus,
-		Trophy,
-		Waves,
-		X
-	} from 'lucide-svelte';
+	import SportIcon from '$lib/components/ui/SportIcon.svelte';
+	import { getCrossingMilestones } from '$lib/domain/crossing';
+	import { formatDistanceForSport, formatDistanceKm } from '$lib/domain/pace';
+	import type { MemberAccentKey } from '$lib/domain/types';
+	import { pacemateStore } from '$lib/storage/pacemate-store.svelte';
+	import { Award, Check, Compass, PauseCircle, Plus, Trophy, X } from 'lucide-svelte';
 
 	let showNewChallenge = $state(false);
 	let challengeTitle = $state('');
 	let challengeMode = $state<'coop' | 'duel'>('coop');
-	let challengeMetric = $state<'distance_meters' | 'swim_count'>('distance_meters');
+	let challengeMetric = $state<'distance_meters' | 'session_count'>('distance_meters');
 	let challengeTarget = $state('10000');
 	let challengeDays = $state('7');
 	let challengeError = $state<string | null>(null);
 
-	let crossing = $derived(laneStore.crossing);
-	let wave = $derived(laneStore.wave);
+	let sport = $derived(pacemateStore.activeSport);
+	let sportConfig = $derived(pacemateStore.sportConfig);
+	let milestones = $derived(getCrossingMilestones(sport));
+	let crossing = $derived(pacemateStore.crossing);
+	let rhythm = $derived(pacemateStore.rhythm);
 	let activeMemberWeek = $derived(
-		wave.currentWeek.members.find((m) => m.userId === laneStore.activeUserId)
+		rhythm.currentWeek.members.find((m) => m.userId === pacemateStore.activeMember.id)
 	);
 	let activeChallenges = $derived(
-		laneStore.challengeProgressList.filter((c) => !c.isCompleted)
+		pacemateStore.challengeProgressList.filter((c) => !c.isCompleted)
 	);
 	let pastChallenges = $derived(
-		laneStore.challengeProgressList.filter((c) => c.isCompleted)
+		pacemateStore.challengeProgressList.filter((c) => c.isCompleted)
 	);
+
+	// Keep default challenge target aligned when switching sports
+	$effect(() => {
+		if (!showNewChallenge) {
+			challengeTarget = String(
+				challengeMetric === 'distance_meters'
+					? sportConfig.challengeDefaultTargetMeters
+					: Math.max(4, pacemateStore.membersList.length * 2)
+			);
+		}
+	});
+
+	function memberBg(accent: MemberAccentKey): string {
+		if (accent === 'b') return 'bg-member-b';
+		if (accent === 'c') return 'bg-member-c';
+		if (accent === 'd') return 'bg-member-d';
+		return 'bg-member-a';
+	}
 
 	function submitChallenge(event: SubmitEvent) {
 		event.preventDefault();
 		challengeError = null;
 		try {
-			laneStore.createChallenge({
+			pacemateStore.createChallenge({
 				title: challengeTitle.trim(),
 				mode: challengeMode,
 				metric: challengeMetric,
@@ -53,12 +67,12 @@
 
 	function formatChallengeMetric(
 		value: number,
-		metric: 'distance_meters' | 'swim_count'
+		metric: 'distance_meters' | 'session_count'
 	): string {
-		if (metric === 'swim_count') {
-			return `${value} ${value === 1 ? 'swim' : 'swims'}`;
+		if (metric === 'session_count') {
+			return `${value} ${value === 1 ? sportConfig.noun : sportConfig.nounPlural}`;
 		}
-		return value >= 1000 ? formatDistanceKm(value, 1) : formatDistanceMeters(value);
+		return value >= 1000 ? formatDistanceKm(value, 1) : formatDistanceForSport(value, sport);
 	}
 </script>
 
@@ -68,7 +82,7 @@
 			Shared Goals
 		</h1>
 		<p class="mt-0.5 text-[14px] text-ink-secondary">
-			Every meter in Heidelberg and Paphos moves the same buoy forward.
+			Every kilometer across {pacemateStore.activeCircle.name} moves the same crossing forward.
 		</p>
 	</div>
 
@@ -76,9 +90,9 @@
 	<section class="rounded-[20px] border border-border-subtle bg-surface p-5">
 		<div class="flex items-start justify-between gap-3">
 			<div>
-				<p class="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.04em] text-pool uppercase">
+				<p class="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.04em] text-brand uppercase">
 					<Compass size={13} strokeWidth={1.75} />
-					The Crossing
+					The Crossing · {sportConfig.label}
 				</p>
 				<h2 class="mt-1 font-serif text-[25px] leading-[31px] font-semibold tracking-[-0.015em] text-ink-primary">
 					{crossing.activeMilestone.title}
@@ -87,7 +101,7 @@
 					{crossing.activeMilestone.subtitle}
 				</p>
 			</div>
-			<div class="text-right">
+			<div class="shrink-0 text-right">
 				<p class="font-mono text-[20px] font-bold tabular-nums text-ink-primary">
 					{formatDistanceKm(crossing.totalMeters, 1)}
 				</p>
@@ -97,14 +111,12 @@
 			</div>
 		</div>
 
-		<!-- Combined lane bar -->
+		<!-- Combined proportional bar -->
 		<div class="mt-4 h-3.5 w-full overflow-hidden rounded-full bg-subtle">
 			<div class="flex h-full w-full">
 				{#each crossing.contributions as contrib (contrib.userId)}
 					<div
-						class="h-full transition-all duration-500"
-						class:bg-swimmer-a={contrib.accentKey === 'pool'}
-						class:bg-swimmer-b={contrib.accentKey === 'sun'}
+						class="h-full transition-all duration-500 {memberBg(contrib.accentKey)}"
 						style="width: {contrib.percentOfTarget}%"
 					></div>
 				{/each}
@@ -112,14 +124,10 @@
 		</div>
 
 		<div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[13px]">
-			<div class="flex items-center gap-4">
+			<div class="flex flex-wrap items-center gap-x-4 gap-y-1">
 				{#each crossing.contributions as contrib (contrib.userId)}
 					<span class="inline-flex items-center gap-1.5 text-ink-secondary">
-						<span
-							class="h-2.5 w-2.5 rounded-full"
-							class:bg-swimmer-a={contrib.accentKey === 'pool'}
-							class:bg-swimmer-b={contrib.accentKey === 'sun'}
-						></span>
+						<span class="h-2.5 w-2.5 rounded-full {memberBg(contrib.accentKey)}"></span>
 						<span class="font-medium text-ink-primary">{contrib.displayName}</span>
 						<span class="font-mono text-[12px] tabular-nums">
 							{formatDistanceKm(contrib.meters, 1)}
@@ -127,19 +135,19 @@
 					</span>
 				{/each}
 			</div>
-			<span class="font-mono text-[12px] tabular-nums text-pool">
+			<span class="font-mono text-[12px] tabular-nums text-brand">
 				{formatDistanceKm(crossing.remainingMeters, 1)} to go
 			</span>
 		</div>
 
 		<!-- Milestone Ladder -->
 		<div class="mt-5 space-y-2 border-t border-border-subtle pt-4">
-			{#each DEFAULT_CROSSING_MILESTONES as milestone, idx (milestone.id)}
+			{#each milestones as milestone, idx (milestone.id)}
 				{@const completed = idx < crossing.activeIndex || crossing.allCompleted}
 				{@const isCurrent = idx === crossing.activeIndex && !crossing.allCompleted}
 				<div
 					class="flex items-center justify-between gap-3 rounded-[14px] px-3 py-2.5"
-					class:bg-pool-soft={isCurrent}
+					class:bg-brand-soft={isCurrent}
 					class:bg-subtle={!isCurrent && completed}
 				>
 					<div class="flex items-center gap-2.5">
@@ -147,7 +155,7 @@
 							class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-bold"
 							class:bg-success={completed}
 							class:text-white={completed || isCurrent}
-							class:bg-pool={isCurrent}
+							class:bg-brand={isCurrent}
 							class:bg-subtle={!completed && !isCurrent}
 							class:text-ink-muted={!completed && !isCurrent}
 						>
@@ -166,7 +174,7 @@
 								{milestone.title}
 							</p>
 							{#if isCurrent}
-								<p class="text-[12px] text-pool">Active crossing</p>
+								<p class="text-[12px] text-brand">Active crossing</p>
 							{/if}
 						</div>
 					</div>
@@ -178,42 +186,42 @@
 		</div>
 	</section>
 
-	<!-- 2. The Weekly Wave -->
+	<!-- 2. Weekly Rhythm -->
 	<section class="rounded-[20px] border border-border-subtle bg-surface p-5">
 		<div class="flex items-start justify-between gap-3">
 			<div>
 				<p class="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.04em] text-success uppercase">
-					<Waves size={13} strokeWidth={1.75} />
-					Weekly Wave
+					<SportIcon {sport} size={13} strokeWidth={1.75} />
+					{sportConfig.rhythmName}
 				</p>
 				<h2 class="mt-1 text-[20px] font-bold tracking-tight text-ink-primary">
-					{wave.streakWeeks} {wave.streakWeeks === 1 ? 'week' : 'weeks'} rolling
+					{rhythm.streakWeeks} {rhythm.streakWeeks === 1 ? 'week' : 'weeks'} rolling
 				</h2>
 				<p class="mt-0.5 text-[13px] text-ink-secondary">
-					Both swimmers hit their weekly target (or pause for travel).
+					Everyone hits their weekly target (or pauses for travel).
 				</p>
 			</div>
 			<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-success-soft font-mono text-[16px] font-bold text-success">
-				{wave.streakWeeks}w
+				{rhythm.streakWeeks}w
 			</div>
 		</div>
 
-		<!-- This week's per-swimmer rhythm -->
-		<div class="mt-4 grid grid-cols-2 gap-2.5">
-			{#each wave.currentWeek.members as member (member.userId)}
+		<!-- This week's per-member rhythm -->
+		<div
+			class="mt-4 grid gap-2.5"
+			class:grid-cols-2={rhythm.currentWeek.members.length === 2}
+			class:grid-cols-3={rhythm.currentWeek.members.length >= 3}
+		>
+			{#each rhythm.currentWeek.members as member (member.userId)}
 				<div class="rounded-[14px] border border-border-subtle bg-canvas p-3">
-					<div class="flex items-center justify-between">
-						<span class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink-primary">
-							<span
-								class="h-2 w-2 rounded-full"
-								class:bg-swimmer-a={member.accentKey === 'pool'}
-								class:bg-swimmer-b={member.accentKey === 'sun'}
-							></span>
-							{member.displayName}
+					<div class="flex items-center justify-between gap-1">
+						<span class="inline-flex min-w-0 items-center gap-1.5 text-[13px] font-semibold text-ink-primary">
+							<span class="h-2 w-2 shrink-0 rounded-full {memberBg(member.accentKey)}"></span>
+							<span class="truncate">{member.displayName}</span>
 						</span>
 						{#if member.satisfied}
-							<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-success-soft text-success">
-								<Check size={14} strokeWidth={2.25} />
+							<span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success-soft text-success">
+								<Check size={12} strokeWidth={2.25} />
 							</span>
 						{/if}
 					</div>
@@ -222,9 +230,9 @@
 							Paused ({member.pauseReason ?? 'Travel'})
 						{:else}
 							<span class="font-mono tabular-nums text-ink-primary">
-								{member.swimsCount}/{member.targetSwims}
+								{member.sessionsCount}/{member.targetSessions}
 							</span>
-							{member.targetSwims === 1 ? 'swim' : 'swims'} this week
+							{member.targetSessions === 1 ? sportConfig.noun : sportConfig.nounPlural}
 						{/if}
 					</p>
 				</div>
@@ -235,9 +243,9 @@
 		<div class="mt-4 flex items-center justify-between gap-2 rounded-[14px] bg-subtle/70 px-3 py-2.5">
 			<span class="text-[12px] font-medium text-ink-secondary">Last 6 weeks</span>
 			<div class="flex items-center gap-1.5">
-				{#each [...wave.recentWeeks].reverse() as wk (wk.weekStart)}
+				{#each [...rhythm.recentWeeks].reverse() as wk (wk.weekStart)}
 					<div
-						title="Week of {wk.weekStart}: {wk.allSatisfied ? 'Wave kept' : 'In progress / missed'}"
+						title="Week of {wk.weekStart}: {wk.allSatisfied ? 'Rhythm kept' : 'In progress / missed'}"
 						class="h-3.5 w-6 rounded-full"
 						class:bg-success={wk.allSatisfied}
 						class:bg-border-subtle={!wk.allSatisfied}
@@ -250,15 +258,15 @@
 		<div class="mt-3.5 flex items-center justify-between gap-3 border-t border-border-subtle pt-3.5">
 			<div class="text-[12px] text-ink-secondary">
 				{#if activeMemberWeek?.isPaused}
-					Your Wave is paused this week for travel.
+					Your rhythm is paused this week for travel.
 				{:else}
 					Traveling or under the weather this week?
 				{/if}
 			</div>
 			<button
 				type="button"
-				onclick={() => laneStore.toggleCurrentWeekPause('Travel / rest week')}
-				class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[14px] border border-border-subtle bg-canvas px-3.5 text-[13px] font-semibold text-ink-primary transition-colors hover:border-pool hover:text-pool"
+				onclick={() => pacemateStore.toggleCurrentWeekPause('Travel / rest week')}
+				class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[14px] border border-border-subtle bg-canvas px-3.5 text-[13px] font-semibold text-ink-primary transition-colors hover:border-brand hover:text-brand"
 			>
 				<PauseCircle size={15} strokeWidth={1.75} />
 				<span>{activeMemberWeek?.isPaused ? 'Resume Week' : 'Pause Week'}</span>
@@ -295,9 +303,9 @@
 						type="button"
 						onclick={() => (challengeMode = 'coop')}
 						class="min-h-[44px] rounded-[12px] border text-[13px] font-semibold"
-						class:border-pool={challengeMode === 'coop'}
-						class:bg-pool-soft={challengeMode === 'coop'}
-						class:text-pool={challengeMode === 'coop'}
+						class:border-brand={challengeMode === 'coop'}
+						class:bg-brand-soft={challengeMode === 'coop'}
+						class:text-brand={challengeMode === 'coop'}
 						class:border-border-subtle={challengeMode !== 'coop'}
 						class:text-ink-secondary={challengeMode !== 'coop'}
 					>
@@ -323,9 +331,9 @@
 					maxlength={60}
 					bind:value={challengeTitle}
 					placeholder={challengeMode === 'coop'
-						? 'e.g. Swim 10 km together this week'
-						: 'e.g. Most meters this weekend'}
-					class="min-h-[48px] w-full rounded-[14px] border border-border-subtle bg-canvas px-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-pool focus:outline-none"
+						? sportConfig.challengeTitlePlaceholderCoop
+						: sportConfig.challengeTitlePlaceholderDuel}
+					class="min-h-[48px] w-full rounded-[14px] border border-border-subtle bg-canvas px-3.5 text-[14px] text-ink-primary placeholder:text-ink-muted focus:border-brand focus:outline-none"
 				/>
 
 				<div class="grid grid-cols-2 gap-2.5">
@@ -336,7 +344,9 @@
 							class="mt-1 min-h-[44px] w-full rounded-[12px] border border-border-subtle bg-canvas px-3 text-[13px] text-ink-primary"
 						>
 							<option value="distance_meters">Distance (m)</option>
-							<option value="swim_count">Swim count</option>
+							<option value="session_count">
+								{sportConfig.shortLabel} count
+							</option>
 						</select>
 					</label>
 
@@ -356,7 +366,9 @@
 				{#if challengeMode === 'coop'}
 					<label class="block">
 						<span class="text-[12px] font-medium text-ink-secondary">
-							Combined goal ({challengeMetric === 'distance_meters' ? 'meters' : 'swims'})
+							Combined goal ({challengeMetric === 'distance_meters'
+								? 'meters'
+								: sportConfig.nounPlural})
 						</span>
 						<input
 							type="number"
@@ -373,7 +385,7 @@
 
 				<button
 					type="submit"
-					class="min-h-[48px] w-full rounded-[14px] bg-pool text-[14px] font-semibold text-white hover:bg-pool-hover"
+					class="min-h-[48px] w-full rounded-[14px] bg-brand text-[14px] font-semibold text-white hover:bg-brand-hover"
 				>
 					Start Challenge
 				</button>
@@ -386,8 +398,8 @@
 					<div>
 						<span
 							class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase"
-							class:bg-pool-soft={item.challenge.mode === 'coop'}
-							class:text-pool={item.challenge.mode === 'coop'}
+							class:bg-brand-soft={item.challenge.mode === 'coop'}
+							class:text-brand={item.challenge.mode === 'coop'}
 							class:bg-buoy-soft={item.challenge.mode === 'duel'}
 							class:text-buoy={item.challenge.mode === 'duel'}
 						>
@@ -405,7 +417,7 @@
 				{#if item.challenge.mode === 'coop' && item.challenge.targetValue}
 					<div class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-subtle">
 						<div
-							class="h-full rounded-full bg-pool transition-all duration-500"
+							class="h-full rounded-full bg-brand transition-all duration-500"
 							style="width: {item.percentComplete}%"
 						></div>
 					</div>
@@ -417,11 +429,17 @@
 						<span class="font-mono tabular-nums">{item.percentComplete}%</span>
 					</div>
 				{:else}
-					<div class="mt-3 grid grid-cols-2 gap-2">
+					<div
+						class="mt-3 grid gap-2"
+						class:grid-cols-2={item.participants.length === 2}
+						class:grid-cols-3={item.participants.length >= 3}
+					>
 						{#each item.participants as p (p.userId)}
 							<div class="rounded-[12px] bg-subtle/70 px-3 py-2">
-								<p class="text-[12px] font-medium text-ink-secondary">{p.displayName}</p>
-								<p class="mt-0.5 font-mono text-[16px] font-bold tabular-nums text-ink-primary">
+								<p class="truncate text-[12px] font-medium text-ink-secondary">
+									{p.displayName}
+								</p>
+								<p class="mt-0.5 font-mono text-[15px] font-bold tabular-nums text-ink-primary">
 									{formatChallengeMetric(p.value, item.challenge.metric)}
 								</p>
 							</div>

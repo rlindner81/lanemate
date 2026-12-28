@@ -1,11 +1,11 @@
-import type { Swimmer, Swim, WavePause } from './types';
+import type { Member, RhythmPause, Session } from './types';
 
 export interface MemberWeekStatus {
 	userId: string;
 	displayName: string;
-	accentKey: Swimmer['accentKey'];
-	swimsCount: number;
-	targetSwims: number;
+	accentKey: Member['accentKey'];
+	sessionsCount: number;
+	targetSessions: number;
 	isPaused: boolean;
 	pauseReason: string | null;
 	satisfied: boolean;
@@ -17,7 +17,7 @@ export interface WeekSummary {
 	members: MemberWeekStatus[];
 }
 
-export interface WaveResult {
+export interface RhythmResult {
 	streakWeeks: number;
 	currentWeekStart: string;
 	currentWeek: WeekSummary;
@@ -66,58 +66,55 @@ function formatUtcDate(utc: Date): string {
 }
 
 /**
- * Computes the forgiving weekly Wave streak across all Lane members.
- * Each swim is bucketed into the ISO week (Mon–Sun) of that Swimmer's local timezone.
- * A week counts if every member either meets their `weeklyTargetSwims` OR has a `WavePause`
+ * Computes the forgiving weekly Rhythm streak across all Circle members (2–6 people).
+ * Each session is bucketed into the ISO week (Mon–Sun) of that Member's local timezone.
+ * A week counts if every member either meets their `weeklyTargetSessions` OR has a `RhythmPause`
  * for that week. The current in-progress week adds +1 if already satisfied, and never
  * breaks an active streak from previous completed weeks.
  */
-export function computeWeeklyWave(
-	swims: ReadonlyArray<Pick<Swim, 'userId' | 'swamAt'>>,
-	pauses: ReadonlyArray<Pick<WavePause, 'userId' | 'weekStart' | 'reason'>>,
+export function computeWeeklyRhythm(
+	sessions: ReadonlyArray<Pick<Session, 'userId' | 'occurredAt'>>,
+	pauses: ReadonlyArray<Pick<RhythmPause, 'userId' | 'weekStart' | 'reason'>>,
 	members: ReadonlyArray<
-		Pick<Swimmer, 'id' | 'displayName' | 'accentKey' | 'timezone' | 'weeklyTargetSwims'>
+		Pick<Member, 'id' | 'displayName' | 'accentKey' | 'timezone' | 'weeklyTargetSessions'>
 	>,
 	now: Date = new Date(),
 	historyWeeks = 6
-): WaveResult {
+): RhythmResult {
 	const memberMap = new Map(members.map((m) => [m.id, m]));
 
-	// Count swims per (userId, localWeekStart)
 	const counts = new Map<string, number>();
-	for (const swim of swims) {
-		const member = memberMap.get(swim.userId);
+	for (const session of sessions) {
+		const member = memberMap.get(session.userId);
 		if (!member) continue;
-		const weekStart = getLocalIsoWeekStart(swim.swamAt, member.timezone);
-		const key = `${swim.userId}::${weekStart}`;
+		const weekStart = getLocalIsoWeekStart(session.occurredAt, member.timezone);
+		const key = `${session.userId}::${weekStart}`;
 		counts.set(key, (counts.get(key) ?? 0) + 1);
 	}
 
-	// Index pauses per (userId, weekStart)
 	const pauseMap = new Map<string, string | null>();
 	for (const pause of pauses) {
 		pauseMap.set(`${pause.userId}::${pause.weekStart}`, pause.reason);
 	}
 
-	// Reference current week using the first member's timezone (or UTC fallback)
 	const referenceTz = members[0]?.timezone ?? 'UTC';
 	const currentWeekStart = getLocalIsoWeekStart(now, referenceTz);
 
 	function evaluateWeek(weekStart: string): WeekSummary {
 		const memberStatuses: MemberWeekStatus[] = members.map((member) => {
 			const key = `${member.id}::${weekStart}`;
-			const swimsCount = counts.get(key) ?? 0;
+			const sessionsCount = counts.get(key) ?? 0;
 			const isPaused = pauseMap.has(key);
 			const pauseReason = pauseMap.get(key) ?? null;
-			const targetSwims = Math.max(1, member.weeklyTargetSwims);
-			const satisfied = isPaused || swimsCount >= targetSwims;
+			const targetSessions = Math.max(1, member.weeklyTargetSessions);
+			const satisfied = isPaused || sessionsCount >= targetSessions;
 
 			return {
 				userId: member.id,
 				displayName: member.displayName,
 				accentKey: member.accentKey,
-				swimsCount,
-				targetSwims,
+				sessionsCount,
+				targetSessions,
 				isPaused,
 				pauseReason,
 				satisfied
@@ -136,7 +133,6 @@ export function computeWeeklyWave(
 
 	const currentWeek = evaluateWeek(currentWeekStart);
 
-	// Walk backward from last completed week to compute consecutive streak
 	let streakWeeks = currentWeek.allSatisfied ? 1 : 0;
 	for (let offset = -1; offset >= -52; offset--) {
 		const wk = shiftIsoWeekStart(currentWeekStart, offset);

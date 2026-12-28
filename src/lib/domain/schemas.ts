@@ -1,39 +1,68 @@
 import { z } from 'zod';
+import { SPORT_CONFIG } from './sports';
 
-export const vibeSchema = z.enum([
-	'smooth',
-	'tough',
-	'freezing',
-	'sun_drenched',
-	'fast',
-	'meditative'
+export const sportSchema = z.enum(['swimming', 'running', 'cycling']);
+
+export const spotTypeSchema = z.enum([
+	'outdoor_pool',
+	'indoor_pool',
+	'open_water',
+	'road',
+	'trail',
+	'track',
+	'park',
+	'road_ride',
+	'gravel',
+	'commute',
+	'climb'
 ]);
 
-export const poolTypeSchema = z.enum(['outdoor_pool', 'indoor_pool', 'open_water']);
+export const createSessionSchema = z
+	.object({
+		sport: sportSchema,
+		spotId: z.string().nullable(),
+		distanceMeters: z.number().int().positive('Distance must be positive'),
+		lanesCount: z.number().int().min(1).max(2000).nullable(),
+		durationMinutes: z.number().int().min(1).max(1440).nullable(),
+		waterTempC: z.number().min(0).max(40).nullable(),
+		elevationGainMeters: z.number().int().min(0).max(10_000).nullable(),
+		vibe: z.string().trim().min(1).max(40).nullable(),
+		note: z.string().trim().max(280, 'Keep notes under 280 characters').nullable(),
+		photoRef: z.string().nullable()
+	})
+	.superRefine((data, ctx) => {
+		const cfg = SPORT_CONFIG[data.sport];
+		if (data.distanceMeters < cfg.minDistanceMeters) {
+			ctx.addIssue({
+				code: z.ZodIssueCode.custom,
+				message: `Minimum distance for ${cfg.label.toLowerCase()} is ${cfg.minDistanceMeters}m`,
+				path: ['distanceMeters']
+			});
+		}
+		if (data.distanceMeters > cfg.maxDistanceMeters) {
+			ctx.addIssue({
+				code: z.ZodIssueCode.custom,
+				message: `Maximum distance for ${cfg.label.toLowerCase()} is ${cfg.maxDistanceMeters.toLocaleString('en-US')}m`,
+				path: ['distanceMeters']
+			});
+		}
+	});
 
-export const createSwimSchema = z.object({
-	poolId: z.string().nullable(),
-	distanceMeters: z.number().int().min(25, 'Minimum 25m').max(50000, 'Maximum 50,000m'),
-	lanesCount: z.number().int().min(1).max(2000).nullable(),
-	durationMinutes: z.number().int().min(1).max(600).nullable(),
-	waterTempC: z.number().min(0).max(40).nullable(),
-	vibe: vibeSchema.nullable(),
-	note: z.string().trim().max(280, 'Keep notes under 280 characters').nullable(),
-	photoRef: z.string().nullable()
-});
-
-export const createPoolSchema = z.object({
-	name: z.string().trim().min(2, 'Pool name is required').max(60),
+export const createSpotSchema = z.object({
+	sport: sportSchema,
+	name: z.string().trim().min(2, 'Spot name is required').max(60),
 	city: z.string().trim().min(2, 'City is required').max(40),
 	countryCode: z.string().trim().min(2).max(4),
-	poolType: poolTypeSchema,
+	spotType: spotTypeSchema,
 	lengthMeters: z.union([z.literal(25), z.literal(50), z.null()]),
+	defaultDistanceMeters: z.number().int().min(400).max(300_000).nullable(),
+	elevationGainMeters: z.number().int().min(0).max(6000).nullable(),
 	notes: z.string().trim().max(200).nullable()
 });
 
-export const createSplashSchema = z.object({
-	presetKey: z.enum(['heading_out', 'your_turn', 'pool_check', 'custom']),
-	message: z.string().trim().min(1, 'Write a short splash').max(80, 'Max 80 characters')
+export const createPingSchema = z.object({
+	presetKey: z.string().trim().min(1).max(30),
+	message: z.string().trim().min(1, 'Write a short ping').max(80, 'Max 80 characters')
 });
 
 export const createCommentSchema = z.object({
@@ -44,7 +73,7 @@ export const createChallengeSchema = z
 	.object({
 		title: z.string().trim().min(3, 'Give the challenge a short name').max(60),
 		mode: z.enum(['coop', 'duel']),
-		metric: z.enum(['distance_meters', 'swim_count']),
+		metric: z.enum(['distance_meters', 'session_count']),
 		targetValue: z.number().int().positive().nullable(),
 		durationDays: z.number().int().min(1).max(60)
 	})
@@ -53,8 +82,8 @@ export const createChallengeSchema = z
 		path: ['targetValue']
 	});
 
-export type CreateSwimInput = z.infer<typeof createSwimSchema>;
-export type CreatePoolInput = z.infer<typeof createPoolSchema>;
-export type CreateSplashInput = z.infer<typeof createSplashSchema>;
+export type CreateSessionInput = z.infer<typeof createSessionSchema>;
+export type CreateSpotInput = z.infer<typeof createSpotSchema>;
+export type CreatePingInput = z.infer<typeof createPingSchema>;
 export type CreateCommentInput = z.infer<typeof createCommentSchema>;
 export type CreateChallengeInput = z.infer<typeof createChallengeSchema>;

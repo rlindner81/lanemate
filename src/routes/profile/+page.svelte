@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { formatLocalClock } from '$lib/domain/pace';
+	import type { MemberAccentKey } from '$lib/domain/types';
 	import { isWithinQuietHours } from '$lib/domain/weather';
-	import { laneStore } from '$lib/storage/lane-store.svelte';
+	import { pacemateStore } from '$lib/storage/pacemate-store.svelte';
 	import {
 		BellOff,
 		Check,
@@ -16,25 +17,33 @@
 
 	let copiedInvite = $state(false);
 
-	let swimmer = $derived(laneStore.activeSwimmer);
+	let member = $derived(pacemateStore.activeMember);
+	let sportConfig = $derived(pacemateStore.sportConfig);
 	let isQuietNow = $derived(
 		isWithinQuietHours(
-			laneStore.now,
-			swimmer.timezone,
-			swimmer.quietHoursStart,
-			swimmer.quietHoursEnd
+			pacemateStore.now,
+			member.timezone,
+			member.quietHoursStart,
+			member.quietHoursEnd
 		)
 	);
 
+	function memberBg(accent: MemberAccentKey): string {
+		if (accent === 'b') return 'bg-member-b';
+		if (accent === 'c') return 'bg-member-c';
+		if (accent === 'd') return 'bg-member-d';
+		return 'bg-member-a';
+	}
+
 	async function copyInvite() {
-		const url = 'https://lanemate.app/invite/de-cy-summer-lane';
+		const url = `https://pacemate.app/invite/${pacemateStore.activeCircle.id}`;
 		try {
 			await navigator.clipboard.writeText(url);
 		} catch {
 			// Clipboard fallback in non-HTTPS contexts
 		}
 		copiedInvite = true;
-		laneStore.pushToast('Private Lane invite link copied.', 'success');
+		pacemateStore.pushToast('Private circle invite link copied.', 'success');
 		setTimeout(() => {
 			copiedInvite = false;
 		}, 2000);
@@ -47,64 +56,62 @@
 			Profile & Demo
 		</h1>
 		<p class="mt-0.5 text-[14px] text-ink-secondary">
-			Switch perspectives, test poolside offline sync, and tune quiet hours.
+			Switch friend perspectives, test offline sync, and tune quiet hours.
 		</p>
 	</div>
 
 	<!-- Demo Validation Controls -->
-	<section class="rounded-[20px] border border-pool/30 bg-surface p-4 space-y-4">
+	<section class="rounded-[20px] border border-brand/30 bg-surface p-4 space-y-4">
 		<div class="flex items-center justify-between">
 			<div>
-				<p class="text-[11px] font-semibold tracking-[0.04em] text-pool uppercase">
-					Offline Demo Controls
+				<p class="text-[11px] font-semibold tracking-[0.04em] text-brand uppercase">
+					Demo Perspective · {sportConfig.label}
 				</p>
 				<h2 class="mt-0.5 text-[16px] font-semibold text-ink-primary">
-					Validate both sides of the Lane
+					View {pacemateStore.activeCircle.name} as…
 				</h2>
 			</div>
-			<Users size={18} strokeWidth={1.75} class="text-pool" />
+			<Users size={18} strokeWidth={1.75} class="text-brand" />
 		</div>
 
-		<!-- Perspective switcher -->
-		<div class="grid grid-cols-2 gap-2">
-			{#each laneStore.membersList as member (member.id)}
-				{@const active = laneStore.activeUserId === member.id}
+		<!-- Perspective switcher (2 or 3+ friends) -->
+		<div
+			class="grid gap-2"
+			class:grid-cols-2={pacemateStore.membersList.length === 2}
+			class:grid-cols-3={pacemateStore.membersList.length >= 3}
+		>
+			{#each pacemateStore.membersList as m (m.id)}
+				{@const active = pacemateStore.activeMember.id === m.id}
 				<button
 					type="button"
-					onclick={() => laneStore.switchActiveSwimmer(member.id)}
-					class="flex min-h-[54px] flex-col items-start justify-center rounded-[14px] border px-3.5 py-2 text-left transition-colors"
-					class:border-pool={active && member.accentKey === 'pool'}
-					class:bg-pool-soft={active && member.accentKey === 'pool'}
-					class:border-buoy={active && member.accentKey === 'sun'}
-					class:bg-buoy-soft={active && member.accentKey === 'sun'}
+					onclick={() => pacemateStore.switchActiveMember(m.id)}
+					class="flex min-h-[54px] flex-col items-start justify-center rounded-[14px] border px-3 py-2 text-left transition-colors"
+					class:border-brand={active}
+					class:bg-brand-soft={active}
 					class:border-border-subtle={!active}
 					class:bg-canvas={!active}
 				>
-					<span class="flex items-center gap-1.5 text-[14px] font-semibold text-ink-primary">
-						<span
-							class="h-2 w-2 rounded-full"
-							class:bg-swimmer-a={member.accentKey === 'pool'}
-							class:bg-swimmer-b={member.accentKey === 'sun'}
-						></span>
-						{member.displayName}
+					<span class="flex items-center gap-1.5 text-[13px] font-semibold text-ink-primary">
+						<span class="h-2 w-2 shrink-0 rounded-full {memberBg(m.accentKey)}"></span>
+						<span class="truncate">{m.displayName}</span>
 					</span>
-					<span class="text-[12px] text-ink-secondary">
-						{member.homeCity} · {formatLocalClock(laneStore.now, member.timezone)}
+					<span class="truncate text-[11px] text-ink-secondary">
+						{m.homeCity} · {formatLocalClock(pacemateStore.now, m.timezone)}
 					</span>
 				</button>
 			{/each}
 		</div>
 
-		<!-- Offline poolside simulator -->
+		<!-- Offline simulator -->
 		<div class="flex items-center justify-between gap-3 rounded-[14px] bg-canvas px-3.5 py-3">
 			<div>
 				<p class="flex items-center gap-1.5 text-[14px] font-semibold text-ink-primary">
 					<CloudOff size={15} strokeWidth={1.75} class="text-warning" />
-					Simulate Hallenbad Offline
+					Simulate Offline Mode
 				</p>
 				<p class="mt-0.5 text-[12px] text-ink-secondary">
-					{#if laneStore.pendingSyncCount > 0}
-						{laneStore.pendingSyncCount} swim(s) waiting in local queue
+					{#if pacemateStore.pendingSyncCount > 0}
+						{pacemateStore.pendingSyncCount} postcard(s) waiting in local queue
 					{:else}
 						Test logging with zero reception & auto-sync
 					{/if}
@@ -113,31 +120,31 @@
 
 			<button
 				type="button"
-				onclick={() => laneStore.setSimulatedOffline(!laneStore.simulatedOffline)}
+				onclick={() => pacemateStore.setSimulatedOffline(!pacemateStore.simulatedOffline)}
 				class="min-h-[44px] shrink-0 rounded-full px-4 text-[13px] font-semibold transition-colors"
-				class:bg-warning={laneStore.simulatedOffline}
-				class:text-white={laneStore.simulatedOffline}
-				class:bg-subtle={!laneStore.simulatedOffline}
-				class:text-ink-primary={!laneStore.simulatedOffline}
+				class:bg-warning={pacemateStore.simulatedOffline}
+				class:text-white={pacemateStore.simulatedOffline}
+				class:bg-subtle={!pacemateStore.simulatedOffline}
+				class:text-ink-primary={!pacemateStore.simulatedOffline}
 			>
-				{laneStore.simulatedOffline ? 'Offline On' : 'Online'}
+				{pacemateStore.simulatedOffline ? 'Offline On' : 'Online'}
 			</button>
 		</div>
 
-		{#if laneStore.pendingSyncCount > 0 && !laneStore.isOffline}
+		{#if pacemateStore.pendingSyncCount > 0 && !pacemateStore.isOffline}
 			<button
 				type="button"
-				onclick={() => laneStore.flushPendingSync()}
+				onclick={() => pacemateStore.flushPendingSync()}
 				class="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[14px] bg-success-soft text-[13px] font-semibold text-success"
 			>
 				<RefreshCw size={15} strokeWidth={1.75} />
-				<span>Sync {laneStore.pendingSyncCount} pending swim(s)</span>
+				<span>Sync {pacemateStore.pendingSyncCount} pending postcard(s)</span>
 			</button>
 		{/if}
 
 		<button
 			type="button"
-			onclick={() => laneStore.resetDemoData()}
+			onclick={() => pacemateStore.resetDemoData()}
 			class="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[14px] border border-border-subtle bg-canvas text-[13px] font-semibold text-ink-secondary transition-colors hover:border-danger hover:text-danger"
 		>
 			<RotateCcw size={15} strokeWidth={1.75} />
@@ -149,67 +156,67 @@
 	<section class="rounded-[20px] border border-border-subtle bg-surface p-4">
 		<h2 class="text-[15px] font-semibold text-ink-primary">Theme</h2>
 		<p class="mt-0.5 text-[12px] text-ink-secondary">
-			Light mode is tuned for outdoor poolside glare.
+			Light mode is tuned for bright outdoor glare.
 		</p>
 		<div class="mt-3 grid grid-cols-2 gap-2">
 			<button
 				type="button"
-				onclick={() => laneStore.setTheme('light')}
+				onclick={() => pacemateStore.setTheme('light')}
 				class="flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border text-[13px] font-semibold transition-colors"
-				class:border-pool={laneStore.theme === 'light'}
-				class:bg-pool-soft={laneStore.theme === 'light'}
-				class:text-pool={laneStore.theme === 'light'}
-				class:border-border-subtle={laneStore.theme !== 'light'}
-				class:text-ink-secondary={laneStore.theme !== 'light'}
+				class:border-brand={pacemateStore.theme === 'light'}
+				class:bg-brand-soft={pacemateStore.theme === 'light'}
+				class:text-brand={pacemateStore.theme === 'light'}
+				class:border-border-subtle={pacemateStore.theme !== 'light'}
+				class:text-ink-secondary={pacemateStore.theme !== 'light'}
 			>
 				<Sun size={16} strokeWidth={1.75} />
-				<span>Freibad Morning</span>
+				<span>Sunlit Morning</span>
 			</button>
 			<button
 				type="button"
-				onclick={() => laneStore.setTheme('dark')}
+				onclick={() => pacemateStore.setTheme('dark')}
 				class="flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border text-[13px] font-semibold transition-colors"
-				class:border-pool={laneStore.theme === 'dark'}
-				class:bg-pool-soft={laneStore.theme === 'dark'}
-				class:text-pool={laneStore.theme === 'dark'}
-				class:border-border-subtle={laneStore.theme !== 'dark'}
-				class:text-ink-secondary={laneStore.theme !== 'dark'}
+				class:border-brand={pacemateStore.theme === 'dark'}
+				class:bg-brand-soft={pacemateStore.theme === 'dark'}
+				class:text-brand={pacemateStore.theme === 'dark'}
+				class:border-border-subtle={pacemateStore.theme !== 'dark'}
+				class:text-ink-secondary={pacemateStore.theme !== 'dark'}
 			>
 				<Moon size={16} strokeWidth={1.75} />
-				<span>Evening Hallenbad</span>
+				<span>Evening Glow</span>
 			</button>
 		</div>
 	</section>
 
-	<!-- Swimmer Preferences & Quiet Hours -->
+	<!-- Member Preferences & Quiet Hours -->
 	<section class="rounded-[20px] border border-border-subtle bg-surface p-4 space-y-4">
 		<div>
 			<h2 class="text-[15px] font-semibold text-ink-primary">
-				{swimmer.displayName}’s Rhythm & Quiet Hours
+				{member.displayName}’s Rhythm & Quiet Hours
 			</h2>
 			<p class="mt-0.5 text-[12px] text-ink-secondary">
-				Timezone: <span class="font-mono">{swimmer.timezone}</span>
+				Timezone: <span class="font-mono">{member.timezone}</span>
 			</p>
 		</div>
 
 		<div>
 			<span class="block text-[12px] font-medium text-ink-secondary">
-				Weekly Wave target
+				{sportConfig.rhythmName} target
 			</span>
 			<div class="mt-2 grid grid-cols-3 gap-2">
 				{#each [1, 2, 3] as target (target)}
 					<button
 						type="button"
 						onclick={() =>
-							laneStore.updateSwimmerPreferences(swimmer.id, {
-								weeklyTargetSwims: target
+							pacemateStore.updateMemberPreferences(member.id, {
+								weeklyTargetSessions: target
 							})}
 						class="min-h-[44px] rounded-[12px] border font-mono text-[13px] font-semibold transition-colors"
-						class:border-pool={swimmer.weeklyTargetSwims === target}
-						class:bg-pool-soft={swimmer.weeklyTargetSwims === target}
-						class:text-pool={swimmer.weeklyTargetSwims === target}
-						class:border-border-subtle={swimmer.weeklyTargetSwims !== target}
-						class:text-ink-secondary={swimmer.weeklyTargetSwims !== target}
+						class:border-brand={member.weeklyTargetSessions === target}
+						class:bg-brand-soft={member.weeklyTargetSessions === target}
+						class:text-brand={member.weeklyTargetSessions === target}
+						class:border-border-subtle={member.weeklyTargetSessions !== target}
+						class:text-ink-secondary={member.weeklyTargetSessions !== target}
 					>
 						{target} / week
 					</button>
@@ -220,8 +227,8 @@
 		<div class="rounded-[14px] bg-canvas p-3.5">
 			<div class="flex items-center justify-between gap-2">
 				<span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-primary">
-					<BellOff size={15} strokeWidth={1.75} class="text-pool" />
-					Splash Quiet Hours
+					<BellOff size={15} strokeWidth={1.75} class="text-brand" />
+					Ping Quiet Hours
 				</span>
 				<span
 					class="rounded-full px-2 py-0.5 text-[11px] font-semibold"
@@ -234,29 +241,29 @@
 				</span>
 			</div>
 			<p class="mt-1 text-[12px] text-ink-secondary">
-				No Splash notifications between
+				No {sportConfig.pingName} notifications between
 				<span class="font-mono text-ink-primary">
-					{String(swimmer.quietHoursStart ?? 22).padStart(2, '0')}:00
+					{String(member.quietHoursStart ?? 22).padStart(2, '0')}:00
 				</span>
 				and
 				<span class="font-mono text-ink-primary">
-					{String(swimmer.quietHoursEnd ?? 7).padStart(2, '0')}:00
+					{String(member.quietHoursEnd ?? 7).padStart(2, '0')}:00
 				</span>
 				local time.
 			</p>
 		</div>
 	</section>
 
-	<!-- Private Lane Invite Preview -->
+	<!-- Private Circle Invite Preview -->
 	<section class="rounded-[20px] border border-border-subtle bg-surface p-4">
-		<h2 class="text-[15px] font-semibold text-ink-primary">Private Lane Invite</h2>
+		<h2 class="text-[15px] font-semibold text-ink-primary">Private Circle Invite</h2>
 		<p class="mt-0.5 text-[13px] text-ink-secondary">
-			Share a single-use link to bring a close swim buddy into {laneStore.lane.name}.
+			Share a single-use link to bring a close friend into {pacemateStore.activeCircle.name}.
 		</p>
 		<button
 			type="button"
 			onclick={copyInvite}
-			class="mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[14px] border border-border-subtle bg-canvas text-[14px] font-semibold text-ink-primary transition-colors hover:border-pool hover:text-pool"
+			class="mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[14px] border border-border-subtle bg-canvas text-[14px] font-semibold text-ink-primary transition-colors hover:border-brand hover:text-brand"
 		>
 			{#if copiedInvite}
 				<Check size={16} strokeWidth={2} class="text-success" />

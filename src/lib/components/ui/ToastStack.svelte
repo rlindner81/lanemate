@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { laneStore } from '$lib/storage/lane-store.svelte';
+	import { pacemateStore } from '$lib/storage/pacemate-store.svelte';
 	import { CheckCircle2, CloudOff, Sparkles } from 'lucide-svelte';
 </script>
 
-{#if laneStore.toasts.length > 0}
+{#if pacemateStore.toasts.length > 0}
 	<div
 		class="pointer-events-none fixed inset-x-0 bottom-[calc(84px+env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-[520px] flex-col items-center gap-2 px-4"
 		aria-live="polite"
 	>
-		{#each laneStore.toasts as toast (toast.id)}
+		{#each pacemateStore.toasts as toast (toast.id)}
 			<div
 				class="flex items-center gap-2 rounded-full border px-4 py-2.5 text-[13px] font-medium shadow-[var(--shadow-float)] backdrop-blur-md transition-all"
 				class:bg-surface={toast.tone === 'default'}
@@ -26,7 +26,7 @@
 				{:else if toast.tone === 'warning'}
 					<CloudOff size={16} strokeWidth={1.75} class="shrink-0" />
 				{:else}
-					<Sparkles size={16} strokeWidth={1.75} class="shrink-0 text-pool" />
+					<Sparkles size={16} strokeWidth={1.75} class="shrink-0 text-brand" />
 				{/if}
 				<span>{toast.text}</span>
 			</div>

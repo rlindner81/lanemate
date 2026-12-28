@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Golden hour cycling road winding through the sunlit Hardtwald forest and Kraichgau hills">
+	<defs>
+		<linearGradient id="skyRide" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#D7E6EC" />
+			<stop offset="52%" stop-color="#F6DFC2" />
+			<stop offset="100%" stop-color="#F0B787" />
+		</linearGradient>
+		<linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#7B9382" />
+			<stop offset="100%" stop-color="#587362" />
+		</linearGradient>
+		<linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#3F6E52" />
+			<stop offset="100%" stop-color="#284F39" />
+		</linearGradient>
+		<linearGradient id="roadAsphalt" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#5B666B" />
+			<stop offset="100%" stop-color="#374247" />
+		</linearGradient>
+	</defs>
+
+	<!-- Golden hour sky -->
+	<rect width="800" height="310" fill="url(#skyRide)" />
+	<circle cx="210" cy="175" r="44" fill="#FFF4DE" opacity="0.92" />
+	<circle cx="210" cy="175" r="82" fill="#FFF4DE" opacity="0.22" />
+
+	<!-- Rolling Kraichgau / Black Forest foothills -->
+	<path d="M0 250 Q170 185 370 228 T800 205 L800 340 L0 340 Z" fill="url(#hillFar)" />
+	<path d="M0 296 Q240 238 490 282 T800 264 L800 390 L0 390 Z" fill="url(#hillNear)" />
+
+	<!-- Warm sunlit meadows & vineyard rows -->
+	<path d="M0 348 Q380 326 800 356 L800 500 L0 500 Z" fill="#C9A56B" />
+	<path d="M0 374 Q360 352 800 384 L800 500 L0 500 Z" fill="#B68F56" opacity="0.55" />
+
+	<!-- Winding cycling ribbon of road -->
+	<path d="M350 332 Q420 368 290 426 T140 500 L530 500 Q595 438 475 384 T384 332 Z" fill="url(#roadAsphalt)" />
+	<!-- Crisp center road dashes -->
+	<path
+		d="M366 334 Q465 376 385 432 T320 500"
+		fill="none"
+		stroke="#F7F6F2"
+		stroke-width="4"
+		stroke-linecap="round"
+		stroke-dasharray="16 14"
+		opacity="0.82"
+	/>
+
+	<!-- Hardtwald pines framing the left and right edges -->
+	<g fill="#1F4231">
+		<polygon points="78,220 36,368 120,368" />
+		<polygon points="128,248 92,374 164,374" />
+		<polygon points="712,216 664,378 760,378" />
+		<polygon points="764,244 724,382 800,382" />
+	</g>
+</svg>

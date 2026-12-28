@@ -9,12 +9,12 @@ export function isIdbPhotoRef(ref: string | null): ref is string {
 }
 
 /**
- * Compresses an uploaded poolside image client-side via <canvas> to max 1600px
- * longest edge (~150-300 KB) and persists the Blob in IndexedDB keyed by swimId.
+ * Compresses an uploaded session image client-side via <canvas> to max 1600px
+ * longest edge (~150-300 KB) and persists the Blob in IndexedDB keyed by sessionId.
  */
-export async function compressAndStorePhoto(swimId: string, file: File): Promise<string> {
+export async function compressAndStorePhoto(sessionId: string, file: File): Promise<string> {
 	const compressed = await compressImageFile(file);
-	const key = `lanemate:photo:${swimId}`;
+	const key = `pacemate:photo:${sessionId}`;
 	await set(key, compressed);
 	return `${PHOTO_PREFIX}${key}`;
 }

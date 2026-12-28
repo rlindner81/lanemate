@@ -3,24 +3,20 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import QuickLogSheet from '$lib/components/logger/QuickLogSheet.svelte';
+	import SportIcon from '$lib/components/ui/SportIcon.svelte';
 	import ToastStack from '$lib/components/ui/ToastStack.svelte';
-	import { laneStore } from '$lib/storage/lane-store.svelte';
-	import {
-		CloudOff,
-		Compass,
-		MapPin,
-		Plus,
-		User,
-		Waves,
-		WifiOff
-	} from 'lucide-svelte';
+	import { getSportConfig } from '$lib/domain/sports';
+	import { pacemateStore } from '$lib/storage/pacemate-store.svelte';
+	import { CloudOff, Compass, MapPin, Plus, User, WifiOff } from 'lucide-svelte';
 	import type { Snippet } from 'svelte';
 
 	let { children }: { children: Snippet } = $props();
 
-	laneStore.init();
+	pacemateStore.init();
 
 	let pathname = $derived(page.url.pathname);
+	let activeSport = $derived(pacemateStore.activeSport);
+	let sportConfig = $derived(pacemateStore.sportConfig);
 
 	function isActive(href: string): boolean {
 		if (href === '/') return pathname === '/';
@@ -28,81 +24,84 @@
 	}
 </script>
 
-<div class="min-h-dvh bg-canvas text-ink-primary">
-	<!-- Top compact bar with Lanemate title + quick demo perspective switcher -->
+<div class="min-h-dvh bg-canvas text-ink-primary" data-sport={activeSport}>
+	<!-- Top bar with Pacemate brand + 1-tap Circle/Sport switcher -->
 	<header class="sticky top-0 z-30 border-b border-border-subtle/80 bg-canvas/90 backdrop-blur-md pt-[env(safe-area-inset-top)]">
-		<div class="mx-auto flex max-w-[520px] items-center justify-between gap-2 px-4 py-2.5">
-			<a href={resolve('/')} class="flex items-center gap-2">
-				<span class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-pool text-white">
-					<Waves size={17} strokeWidth={2} />
-				</span>
-				<div>
-					<span class="block text-[16px] leading-tight font-bold tracking-tight text-ink-primary">
-						Lanemate
+		<div class="mx-auto max-w-[520px] px-4 py-2.5 space-y-2">
+			<div class="flex items-center justify-between gap-2">
+				<a href={resolve('/')} class="flex items-center gap-2 min-w-0">
+					<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-brand text-white transition-colors">
+						<SportIcon sport={activeSport} size={17} strokeWidth={2} />
 					</span>
-					<span class="block text-[11px] leading-tight text-ink-muted">
-						{laneStore.lane.name}
-					</span>
-				</div>
-			</a>
+					<div class="min-w-0">
+						<span class="block text-[16px] leading-tight font-bold tracking-tight text-ink-primary">
+							Pacemate
+						</span>
+						<span class="block truncate text-[11px] leading-tight text-ink-muted">
+							{pacemateStore.activeCircle.name}
+						</span>
+					</div>
+				</a>
 
-			<!-- Compact Demo Swimmer Switcher + Offline Pill -->
-			<div class="flex items-center gap-1.5">
-				{#if laneStore.isOffline}
-					<button
-						type="button"
-						onclick={() => laneStore.setSimulatedOffline(false)}
-						title="Offline mode active — click to reconnect"
-						class="inline-flex min-h-[36px] items-center gap-1 rounded-full bg-warning-soft px-2.5 text-[11px] font-semibold text-warning"
-					>
-						<WifiOff size={13} strokeWidth={1.75} />
-						<span>Offline</span>
-						{#if laneStore.pendingSyncCount > 0}
-							<span class="font-mono">({laneStore.pendingSyncCount})</span>
-						{/if}
-					</button>
-				{/if}
-
-				<div
-					class="inline-flex rounded-full border border-border-subtle bg-surface p-0.5"
-					role="group"
-					aria-label="Switch active demo swimmer"
-				>
-					{#each laneStore.membersList as member (member.id)}
-						{@const active = laneStore.activeUserId === member.id}
+				<div class="flex shrink-0 items-center gap-1.5">
+					{#if pacemateStore.isOffline}
 						<button
 							type="button"
-							onclick={() => laneStore.switchActiveSwimmer(member.id)}
-							class="inline-flex min-h-[32px] items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold transition-colors"
-							class:bg-pool-soft={active && member.accentKey === 'pool'}
-							class:text-pool={active && member.accentKey === 'pool'}
-							class:bg-buoy-soft={active && member.accentKey === 'sun'}
-							class:text-buoy={active && member.accentKey === 'sun'}
-							class:text-ink-muted={!active}
+							onclick={() => pacemateStore.setSimulatedOffline(false)}
+							title="Offline mode active — click to reconnect"
+							class="inline-flex min-h-[34px] items-center gap-1 rounded-full bg-warning-soft px-2.5 text-[11px] font-semibold text-warning"
 						>
-							<span
-								class="h-1.5 w-1.5 rounded-full"
-								class:bg-swimmer-a={member.accentKey === 'pool'}
-								class:bg-swimmer-b={member.accentKey === 'sun'}
-							></span>
-							<span>{member.displayName}</span>
+							<WifiOff size={13} strokeWidth={1.75} />
+							<span>Offline</span>
+							{#if pacemateStore.pendingSyncCount > 0}
+								<span class="font-mono">({pacemateStore.pendingSyncCount})</span>
+							{/if}
 						</button>
-					{/each}
+					{/if}
+
+					<!-- 1-tap Sport / Circle Switcher -->
+					<div
+						class="inline-flex rounded-full border border-border-subtle bg-surface p-0.5"
+						role="tablist"
+						aria-label="Switch sport circle"
+					>
+						{#each pacemateStore.circles as circle (circle.id)}
+							{@const active = circle.id === pacemateStore.activeCircle.id}
+							{@const cfg = getSportConfig(circle.sport)}
+							<button
+								type="button"
+								role="tab"
+								aria-selected={active}
+								onclick={() => pacemateStore.switchCircle(circle.id)}
+								class="inline-flex min-h-[32px] items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold transition-colors"
+								class:bg-swim-soft={active && circle.sport === 'swimming'}
+								class:text-swim={active && circle.sport === 'swimming'}
+								class:bg-run-soft={active && circle.sport === 'running'}
+								class:text-run={active && circle.sport === 'running'}
+								class:bg-ride-soft={active && circle.sport === 'cycling'}
+								class:text-ride={active && circle.sport === 'cycling'}
+								class:text-ink-muted={!active}
+							>
+								<SportIcon sport={circle.sport} size={13} strokeWidth={2} />
+								<span>{cfg.shortLabel}</span>
+							</button>
+						{/each}
+					</div>
 				</div>
 			</div>
 		</div>
 	</header>
 
-	{#if laneStore.isOffline}
+	{#if pacemateStore.isOffline}
 		<div class="mx-auto max-w-[520px] px-4 pt-3">
 			<div class="flex items-center justify-between gap-2 rounded-[14px] border border-warning/30 bg-warning-soft px-3.5 py-2 text-[12px] text-warning">
 				<span class="inline-flex items-center gap-1.5 font-medium">
 					<CloudOff size={14} strokeWidth={1.75} />
-					Poolside offline mode — new swims save locally
+					{sportConfig.offlineBanner}
 				</span>
 				<button
 					type="button"
-					onclick={() => laneStore.setSimulatedOffline(false)}
+					onclick={() => pacemateStore.setSimulatedOffline(false)}
 					class="font-semibold underline"
 				>
 					Go online
@@ -111,7 +110,7 @@
 		</div>
 	{/if}
 
-	<!-- Main mobile-first reading lane -->
+	<!-- Main mobile-first reading column -->
 	<main class="mx-auto max-w-[520px] px-4 pt-4 pb-[calc(96px+env(safe-area-inset-bottom))]">
 		{@render children()}
 	</main>
@@ -125,17 +124,17 @@
 			<a
 				href={resolve('/')}
 				class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-[12px] transition-colors"
-				class:text-pool={isActive('/')}
+				class:text-brand={isActive('/')}
 				class:text-ink-muted={!isActive('/')}
 			>
-				<Waves size={20} strokeWidth={1.75} />
-				<span class="text-[11px] font-semibold tracking-[0.02em]">Lane</span>
+				<SportIcon sport={activeSport} size={20} strokeWidth={1.75} />
+				<span class="text-[11px] font-semibold tracking-[0.02em]">Circle</span>
 			</a>
 
 			<a
 				href={resolve('/goals')}
 				class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-[12px] transition-colors"
-				class:text-pool={isActive('/goals')}
+				class:text-brand={isActive('/goals')}
 				class:text-ink-muted={!isActive('/goals')}
 			>
 				<Compass size={20} strokeWidth={1.75} />
@@ -146,9 +145,9 @@
 			<div class="flex justify-center">
 				<button
 					type="button"
-					onclick={() => (laneStore.quickLogOpen = true)}
-					class="flex h-[52px] w-[52px] -translate-y-2.5 items-center justify-center rounded-full bg-pool text-white shadow-[var(--shadow-float)] transition-transform hover:bg-pool-hover active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pool"
-					aria-label="Log a swim"
+					onclick={() => (pacemateStore.quickLogOpen = true)}
+					class="flex h-[52px] w-[52px] -translate-y-2.5 items-center justify-center rounded-full bg-brand text-white shadow-[var(--shadow-float)] transition-all hover:bg-brand-hover active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+					aria-label={sportConfig.actionTitle}
 				>
 					<Plus size={24} strokeWidth={2.25} />
 				</button>
@@ -157,17 +156,19 @@
 			<a
 				href={resolve('/pools')}
 				class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-[12px] transition-colors"
-				class:text-pool={isActive('/pools')}
+				class:text-brand={isActive('/pools')}
 				class:text-ink-muted={!isActive('/pools')}
 			>
 				<MapPin size={20} strokeWidth={1.75} />
-				<span class="text-[11px] font-semibold tracking-[0.02em]">Pools</span>
+				<span class="text-[11px] font-semibold tracking-[0.02em]">
+					{sportConfig.spotsTabLabel}
+				</span>
 			</a>
 
 			<a
 				href={resolve('/profile')}
 				class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-[12px] transition-colors"
-				class:text-pool={isActive('/profile')}
+				class:text-brand={isActive('/profile')}
 				class:text-ink-muted={!isActive('/profile')}
 			>
 				<User size={20} strokeWidth={1.75} />

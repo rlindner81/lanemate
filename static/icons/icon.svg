@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-	<rect width="512" height="512" rx="112" fill="#0E7C94" />
+	<rect width="512" height="512" rx="112" fill="#122026" />
+	<!-- Three parallel sunlit movement lines: Swim (turquoise), Run (pine), Ride (terracotta) -->
 	<path
-		d="M92 212c38 0 38-28 76-28s38 28 76 28 38-28 76-28 38 28 76 28"
+		d="M92 184c42 0 42-26 84-26s42 26 84 26 42-26 84-26 42 26 76 26"
 		fill="none"
-		stroke="#F7F6F2"
+		stroke="#34B3CE"
 		stroke-width="28"
 		stroke-linecap="round"
 	/>
 	<path
-		d="M92 288c38 0 38-28 76-28s38 28 76 28 38-28 76-28 38 28 76 28"
+		d="M92 266h120c36 0 52-24 88-24h120"
 		fill="none"
-		stroke="#E3F4F7"
+		stroke="#3DB888"
 		stroke-width="28"
 		stroke-linecap="round"
-		opacity="0.85"
 	/>
-	<circle cx="356" cy="144" r="32" fill="#E86A33" />
 	<path
-		d="M92 364c38 0 38-28 76-28s38 28 76 28 38-28 76-28 38 28 76 28"
+		d="M92 348h328"
 		fill="none"
-		stroke="#E3F4F7"
-		stroke-width="24"
+		stroke="#F28452"
+		stroke-width="28"
 		stroke-linecap="round"
-		opacity="0.55"
+		stroke-dasharray="1 0"
 	/>
+	<circle cx="386" cy="144" r="24" fill="#F7F6F2" />
 </svg>

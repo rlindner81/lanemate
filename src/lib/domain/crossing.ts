@@ -1,55 +1,19 @@
-import type { Swimmer, Swim } from './types';
+import { SPORT_CONFIG, type CrossingMilestone } from './sports';
+import type { Member, Session, Sport } from './types';
 
-export interface CrossingMilestone {
-	id: string;
-	title: string;
-	subtitle: string;
-	targetMeters: number;
+export type { CrossingMilestone };
+
+export const DEFAULT_CROSSING_MILESTONES: ReadonlyArray<CrossingMilestone> =
+	SPORT_CONFIG.swimming.crossingMilestones;
+
+export function getCrossingMilestones(sport: Sport): ReadonlyArray<CrossingMilestone> {
+	return SPORT_CONFIG[sport].crossingMilestones;
 }
 
-export const DEFAULT_CROSSING_MILESTONES: ReadonlyArray<CrossingMilestone> = [
-	{
-		id: 'warm_up_lap',
-		title: 'Warm-Up Lap',
-		subtitle: 'Getting the lane moving together',
-		targetMeters: 10_000
-	},
-	{
-		id: 'bodensee',
-		title: 'Crossing Lake Constance',
-		subtitle: 'Bregenz to Bodman across the Bodensee',
-		targetMeters: 63_000
-	},
-	{
-		id: 'cyprus_coast',
-		title: 'Cyprus Coastline Loop',
-		subtitle: 'Paphos to Limassol and back along the salt',
-		targetMeters: 150_000
-	},
-	{
-		id: 'across_the_alps',
-		title: 'Across the Alps',
-		subtitle: 'Heidelberg south over the Alps to the Adriatic',
-		targetMeters: 350_000
-	},
-	{
-		id: 'adriatic_hop',
-		title: 'The Adriatic Hop',
-		subtitle: 'Down the coast toward the Aegean',
-		targetMeters: 800_000
-	},
-	{
-		id: 'germany_to_cyprus',
-		title: 'Germany to Cyprus',
-		subtitle: 'The full 2,500 km distance between your lanes',
-		targetMeters: 2_500_000
-	}
-];
-
-export interface SwimmerContribution {
+export interface MemberContribution {
 	userId: string;
 	displayName: string;
-	accentKey: Swimmer['accentKey'];
+	accentKey: Member['accentKey'];
 	meters: number;
 	percentOfTarget: number;
 	shareOfTotal: number;
@@ -64,12 +28,12 @@ export interface CrossingProgress {
 	allCompleted: boolean;
 	percentComplete: number;
 	remainingMeters: number;
-	contributions: SwimmerContribution[];
+	contributions: MemberContribution[];
 }
 
 export function computeCrossingProgress(
-	swims: ReadonlyArray<Pick<Swim, 'userId' | 'distanceMeters'>>,
-	members: ReadonlyArray<Pick<Swimmer, 'id' | 'displayName' | 'accentKey'>>,
+	sessions: ReadonlyArray<Pick<Session, 'userId' | 'distanceMeters'>>,
+	members: ReadonlyArray<Pick<Member, 'id' | 'displayName' | 'accentKey'>>,
 	milestones: ReadonlyArray<CrossingMilestone> = DEFAULT_CROSSING_MILESTONES
 ): CrossingProgress {
 	if (milestones.length === 0) {
@@ -82,10 +46,10 @@ export function computeCrossingProgress(
 	}
 
 	let totalMeters = 0;
-	for (const swim of swims) {
-		const m = Math.max(0, swim.distanceMeters);
+	for (const session of sessions) {
+		const m = Math.max(0, session.distanceMeters);
 		totalMeters += m;
-		metersByUser.set(swim.userId, (metersByUser.get(swim.userId) ?? 0) + m);
+		metersByUser.set(session.userId, (metersByUser.get(session.userId) ?? 0) + m);
 	}
 
 	let activeIndex = milestones.findIndex((m) => totalMeters < m.targetMeters);
@@ -110,7 +74,7 @@ export function computeCrossingProgress(
 			? activeMilestone.targetMeters / totalMeters
 			: 1;
 
-	const contributions: SwimmerContribution[] = members.map((member) => {
+	const contributions: MemberContribution[] = members.map((member) => {
 		const meters = metersByUser.get(member.id) ?? 0;
 		const percentOfTarget =
 			activeMilestone.targetMeters > 0
