@@ -1,5 +1,7 @@
 # Pacemate
 
+*Different cities, same rhythm. Swim, run, and ride together.*
+
 **Pacemate** is an intimate, mobile-first web app (PWA) that helps close friends separated by distance keep their shared **swimming**, **running**, and **cycling** habits alive—through 15-second logging, local weather postcards, shared distance crossings, forgiving weekly rhythm, and playful one-tap nudges.
 
 Each sport lives in its own dedicated private **Circle** with the friends you share it with—whether that's swimming lanes across Heidelberg & Paphos, running between Heidelberg, Frankfurt & Eindhoven, or cycling between Heidelberg & Karlsruhe.

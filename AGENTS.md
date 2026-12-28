@@ -75,7 +75,7 @@ Use these exact terms across TypeScript types, Firestore collections, routes, an
 
 ## 6. Git, Quality & Workflow Rules
 
-- **Identity & Signing:** This is a personal repository (`git@github.com:rlindner81/lanemate.git`). Local `.git/config` is configured with `Richard Lindner <rlindner81@gmail.com>`.
+- **Identity & Signing:** This is a personal repository (`https://github.com/rlindner81/pacemate`). Local `.git/config` is configured with `Richard Lindner <rlindner81@gmail.com>`.
   - **Never** modify global or system git config.
   - **Never** disable commit signing (`commit.gpgsign`); commits must remain SSH-signed using the user's configured key.
 - **Quality Gate:** Run `npm run check` (`svelte-check`), `npm run lint`, `npm run test` (`vitest run`), and `npm run build` before committing or pushing.

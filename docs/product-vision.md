@@ -26,7 +26,7 @@ Distance breaks the natural glue of a shared ritual:
 
 ## 2. Product Vision & Principles
 
-**Vision:** Make moving apart feel like moving together.
+**Vision:** Different cities, same rhythm. Swim, run, and ride together.
 
 **Pacemate** is an intimate, mobile-first PWA built around private, sport-dedicated **Circles** (2–6 friends each). Each of the three core sports—**Swimming**, **Running**, and **Cycling**—is a first-class experience with its own native units, pace/speed calculations, saved spots & routes, atmosphere tags, reactions, nudges, and geographic distance crossings.
 

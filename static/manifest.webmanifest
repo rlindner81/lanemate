@@ -1,7 +1,7 @@
 {
 	"name": "Pacemate",
 	"short_name": "Pacemate",
-	"description": "Make swimming, running, and cycling apart feel like moving together.",
+	"description": "Different cities, same rhythm. Swim, run, and ride together.",
 	"start_url": "/",
 	"display": "standalone",
 	"background_color": "#F7F6F2",
