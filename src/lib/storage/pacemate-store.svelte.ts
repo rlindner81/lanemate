@@ -24,7 +24,7 @@ import type {
 } from '$lib/domain/types';
 import { computeWeeklyRhythm, getLocalIsoWeekStart } from '$lib/domain/wave';
 import { deleteStoredPhoto } from '$lib/offline/photo-queue';
-import { createDemoSeed, type DemoSeedState } from './demo-seed';
+import { createDemoSeed, resolveDemoPhotoRef, type DemoSeedState } from './demo-seed';
 
 const STORAGE_KEY = 'pacemate:offline-demo:v1';
 const THEME_KEY = 'pacemate:theme';
@@ -62,7 +62,10 @@ function loadInitialState(): PersistedData {
 		return {
 			circles: parsed.circles,
 			spots: parsed.spots,
-			sessions: parsed.sessions,
+			sessions: parsed.sessions.map((s) => ({
+				...s,
+				photoRef: resolveDemoPhotoRef(s.photoRef)
+			})),
 			pings: parsed.pings ?? [],
 			challenges: parsed.challenges ?? [],
 			rhythmPauses: parsed.rhythmPauses ?? [],

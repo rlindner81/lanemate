@@ -13,7 +13,20 @@ sw.addEventListener('install', (event) => {
 	event.waitUntil(
 		caches
 			.open(CACHE_NAME)
-			.then((cache) => cache.addAll(ASSETS))
+			.then(async (cache) => {
+				// Content-hashed build assets can use normal HTTP cache
+				await cache.addAll(build);
+				// Unhashed static files (e.g. icons, manifest) bypass HTTP cache once on SW install
+				// so a new deploy never freezes stale HTTP-cached files into the new SW cache
+				await Promise.all(
+					files.map(async (file) => {
+						const response = await fetch(new Request(file, { cache: 'reload' }));
+						if (response.ok) {
+							await cache.put(file, response);
+						}
+					})
+				);
+			})
 			.then(() => sw.skipWaiting())
 	);
 });

@@ -1,3 +1,7 @@
+import cyprusSeaImg from '$lib/assets/demo/cyprus-sea.svg';
+import frankfurtRunImg from '$lib/assets/demo/frankfurt-run.svg';
+import freibadMorningImg from '$lib/assets/demo/freibad-morning.svg';
+import karlsruheRideImg from '$lib/assets/demo/karlsruhe-ride.svg';
 import { getLocalIsoWeekStart, shiftIsoWeekStart } from '$lib/domain/wave';
 import type {
 	Challenge,
@@ -7,6 +11,27 @@ import type {
 	Session,
 	Spot
 } from '$lib/domain/types';
+
+const DEMO_PHOTOS: Record<string, string> = {
+	'cyprus-sea': cyprusSeaImg,
+	'freibad-morning': freibadMorningImg,
+	'frankfurt-run': frankfurtRunImg,
+	'karlsruhe-ride': karlsruheRideImg
+};
+
+/**
+ * Normalizes legacy `/demo/<name>.svg` or stale hashed `/_app/immutable/assets/<name>.<hash>.svg`
+ * references stored in localStorage to the current content-hashed Vite asset URL.
+ */
+export function resolveDemoPhotoRef(photoRef: string | null): string | null {
+	if (!photoRef || photoRef.startsWith('idb:')) return photoRef;
+	for (const [key, url] of Object.entries(DEMO_PHOTOS)) {
+		if (photoRef.includes(key) && photoRef.endsWith('.svg')) {
+			return url;
+		}
+	}
+	return photoRef;
+}
 
 export interface DemoSeedState {
 	circles: Circle[];
@@ -365,7 +390,7 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 			weatherCode: 0,
 			vibe: 'sun_drenched',
 			note: 'Glass-flat Mediterranean off Kato Paphos at 07:30. Clear all the way to the seabed.',
-			photoRef: '/demo/cyprus-sea.svg',
+			photoRef: cyprusSeaImg,
 			reactions: {
 				'☀️': ['richard'],
 				'🌊': ['richard']
@@ -399,7 +424,7 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 			weatherCode: 2,
 			vibe: 'smooth',
 			note: 'Crisp morning 50m Olympiabecken session. Calm water and open lanes.',
-			photoRef: '/demo/freibad-morning.svg',
+			photoRef: freibadMorningImg,
 			reactions: {
 				'🏊': ['paolo'],
 				'🍟': ['paolo']
@@ -526,7 +551,7 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 			weatherCode: 1,
 			vibe: 'runners_high',
 			note: 'Golden sunrise along the Main before the bridges got busy. Fresh pretzels at the bakery after.',
-			photoRef: '/demo/frankfurt-run.svg',
+			photoRef: frankfurtRunImg,
 			reactions: {
 				'🏃': ['richard', 'hendrik'],
 				'🥐': ['richard']
@@ -804,7 +829,7 @@ export function createDemoSeed(now: Date = new Date()): DemoSeedState {
 			weatherCode: 0,
 			vibe: 'golden_hour',
 			note: 'Crisp gravel through Hardtwald and a sunny espresso stop on the Ettlingen market square.',
-			photoRef: '/demo/karlsruhe-ride.svg',
+			photoRef: karlsruheRideImg,
 			reactions: {
 				'🚴': ['richard'],
 				'☕': ['richard']
