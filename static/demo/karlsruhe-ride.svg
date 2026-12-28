@@ -1,55 +1,212 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Golden hour cycling road winding through the sunlit Hardtwald forest and Kraichgau hills">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Golden hour cycling road winding through the sunlit Kraichgau hills and Hardtwald forest">
 	<defs>
-		<linearGradient id="skyRide" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#D7E6EC" />
-			<stop offset="52%" stop-color="#F6DFC2" />
-			<stop offset="100%" stop-color="#F0B787" />
+		<!-- Serene golden-hour sky -->
+		<linearGradient id="rideSky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#7FA8BD" />
+			<stop offset="44%" stop-color="#C4DAE0" />
+			<stop offset="78%" stop-color="#F6E1C4" />
+			<stop offset="100%" stop-color="#F4BC8A" />
 		</linearGradient>
-		<linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#7B9382" />
-			<stop offset="100%" stop-color="#587362" />
+
+		<!-- Radial golden-hour sun halo centered on sun (214, 148) -->
+		<radialGradient id="rideSunHalo" cx="214" cy="148" r="185" gradientUnits="userSpaceOnUse">
+			<stop offset="0%" stop-color="#FFF9EC" stop-opacity="0.94" />
+			<stop offset="34%" stop-color="#FCD6A6" stop-opacity="0.48" />
+			<stop offset="70%" stop-color="#F4B27D" stop-opacity="0.16" />
+			<stop offset="100%" stop-color="#F4B27D" stop-opacity="0" />
+		</radialGradient>
+
+		<radialGradient id="rideSunDisc" cx="50%" cy="46%" r="54%">
+			<stop offset="0%" stop-color="#FFF7E7" />
+			<stop offset="56%" stop-color="#F8BC80" />
+			<stop offset="100%" stop-color="#E27B43" />
+		</radialGradient>
+
+		<!-- Atmospheric valley mist between far and near hills -->
+		<linearGradient id="valleyMist" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#FCE6C8" stop-opacity="0" />
+			<stop offset="100%" stop-color="#FCE6C8" stop-opacity="0.44" />
 		</linearGradient>
-		<linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#3F6E52" />
-			<stop offset="100%" stop-color="#284F39" />
+
+		<!-- Layered Kraichgau hills & golden meadows -->
+		<linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#A8B9BE" />
+			<stop offset="100%" stop-color="#8CA2A7" />
 		</linearGradient>
-		<linearGradient id="roadAsphalt" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#5B666B" />
-			<stop offset="100%" stop-color="#374247" />
+		<linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#6F8F80" />
+			<stop offset="100%" stop-color="#4C6B5B" />
 		</linearGradient>
+		<linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#3E6E52" />
+			<stop offset="100%" stop-color="#274E38" />
+		</linearGradient>
+		<linearGradient id="meadowGold" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0%" stop-color="#DCB77A" />
+			<stop offset="54%" stop-color="#C69D5E" />
+			<stop offset="100%" stop-color="#9A7948" />
+		</linearGradient>
+		<linearGradient id="meadowShade" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#8B7C4B" />
+			<stop offset="100%" stop-color="#5B5D3A" />
+		</linearGradient>
+
+		<!-- Sunlit cycling road -->
+		<linearGradient id="asphaltGrad" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#677277" />
+			<stop offset="38%" stop-color="#49545A" />
+			<stop offset="100%" stop-color="#2C363C" />
+		</linearGradient>
+		<radialGradient id="roadSunSheen" cx="384" cy="336" r="145" gradientUnits="userSpaceOnUse">
+			<stop offset="0%" stop-color="#FDE4C0" stop-opacity="0.34" />
+			<stop offset="58%" stop-color="#F5C694" stop-opacity="0.1" />
+			<stop offset="100%" stop-color="#F5C694" stop-opacity="0" />
+		</radialGradient>
 	</defs>
 
-	<!-- Golden hour sky -->
-	<rect width="800" height="310" fill="url(#skyRide)" />
-	<circle cx="210" cy="175" r="44" fill="#FFF4DE" opacity="0.92" />
-	<circle cx="210" cy="175" r="82" fill="#FFF4DE" opacity="0.22" />
+	<!-- 1. Serene Golden-Hour Sky (clean atmospheric depth like cyprus-sea) -->
+	<rect width="800" height="258" fill="url(#rideSky)" />
+	<rect width="800" height="258" fill="url(#rideSunHalo)" />
 
-	<!-- Rolling Kraichgau / Black Forest foothills -->
-	<path d="M0 250 Q170 185 370 228 T800 205 L800 340 L0 340 Z" fill="url(#hillFar)" />
-	<path d="M0 296 Q240 238 490 282 T800 264 L800 390 L0 390 Z" fill="url(#hillNear)" />
+	<!-- Low warm sun -->
+	<circle cx="214" cy="148" r="26" fill="url(#rideSunDisc)" />
 
-	<!-- Warm sunlit meadows & vineyard rows -->
-	<path d="M0 348 Q380 326 800 356 L800 500 L0 500 Z" fill="#C9A56B" />
-	<path d="M0 374 Q360 352 800 384 L800 500 L0 500 Z" fill="#B68F56" opacity="0.55" />
+	<!-- Distant soaring birds -->
+	<g fill="none" stroke="#5A7682" stroke-width="1.4" stroke-linecap="round" opacity="0.48">
+		<path d="M518 112 q5 -4 10 0 q5 -4 10 0" />
+		<path d="M548 100 q4 -3.5 8 0 q4 -3.5 8 0" />
+	</g>
 
-	<!-- Winding cycling ribbon of road -->
-	<path d="M350 332 Q420 368 290 426 T140 500 L530 500 Q595 438 475 384 T384 332 Z" fill="url(#roadAsphalt)" />
-	<!-- Crisp center road dashes -->
+	<!-- 2. Multi-Layered Kraichgau & Black Forest Foothills -->
+	<!-- Far misty horizon ridge -->
+	<path d="M0 240 Q125 198 265 218 Q415 238 565 196 Q685 166 800 190 L800 280 L0 280 Z" fill="url(#ridgeFar)" opacity="0.8" />
+
+	<!-- Mid-far sunlit hills -->
+	<path d="M0 264 Q165 204 345 238 Q505 268 652 214 Q735 188 800 206 L800 320 L0 320 Z" fill="url(#ridgeMid)" />
+	<path d="M0 264 Q165 204 345 238 Q505 268 652 214 Q735 188 800 206" fill="none" stroke="#F8D8AE" stroke-opacity="0.44" stroke-width="2" />
+
+	<!-- Distant Kraichgau hillside village church steeple -->
+	<g fill="#425E51" opacity="0.82">
+		<rect x="626" y="204" width="6" height="16" />
+		<polygon points="626,204 629,191 632,204" />
+		<rect x="615" y="212" width="10" height="8" />
+		<rect x="633" y="211" width="12" height="9" />
+	</g>
+
+	<!-- Warm valley mist separating mid and near slopes -->
+	<rect y="220" width="800" height="72" fill="url(#valleyMist)" />
+
+	<!-- Mid-near wooded ridge -->
+	<path d="M0 302 Q205 248 424 288 Q610 318 800 264 L800 364 L0 364 Z" fill="url(#ridgeNear)" />
+	<path d="M0 302 Q205 248 424 288" fill="none" stroke="#EBC491" stroke-opacity="0.38" stroke-width="2" />
+
+	<!-- Soft distant wooded treeline silhouette hugging the left & right valley edges -->
 	<path
-		d="M366 334 Q465 376 385 432 T320 500"
-		fill="none"
-		stroke="#F7F6F2"
-		stroke-width="4"
-		stroke-linecap="round"
-		stroke-dasharray="16 14"
-		opacity="0.82"
+		d="M0 332 L0 286 Q18 268 38 282 Q58 262 82 280 Q106 266 130 286 Q154 274 176 294 Q198 286 218 308 L218 336 Z"
+		fill="#244C38"
+	/>
+	<path
+		d="M618 336 Q638 304 662 296 Q684 274 710 282 Q734 258 762 272 Q782 254 800 264 L800 336 Z"
+		fill="#204533"
 	/>
 
-	<!-- Hardtwald pines framing the left and right edges -->
-	<g fill="#1F4231">
-		<polygon points="78,220 36,368 120,368" />
-		<polygon points="128,248 92,374 164,374" />
-		<polygon points="712,216 664,378 760,378" />
-		<polygon points="764,244 724,382 800,382" />
+	<!-- 3. Sunlit Golden Meadows & Curving Kraichgau Vineyard Slopes -->
+	<path d="M0 334 Q285 308 555 328 Q695 338 800 322 L800 500 L0 500 Z" fill="url(#meadowGold)" />
+	<path d="M0 392 Q245 368 495 398 Q665 418 800 390 L800 500 L0 500 Z" fill="url(#meadowShade)" opacity="0.36" />
+
+	<!-- Delicate curving Kraichgau vineyard & field contour lines -->
+	<g fill="none" stroke="#8C6D3B" stroke-opacity="0.26" stroke-width="1.6">
+		<path d="M0 356 Q170 336 346 340" />
+		<path d="M0 374 Q165 356 332 362" />
+		<path d="M454 350 Q630 340 800 352" />
+		<path d="M484 374 Q648 364 800 376" />
+		<path d="M518 402 Q668 394 800 404" />
+	</g>
+
+	<!-- 4. Sweeping S-Curve Cycling Road tapering cleanly over the hill crest -->
+	<path
+		d="M380 318
+		   C404 334, 434 356, 398 388
+		   C358 422, 230 452, 166 500
+		   L536 500
+		   C576 446, 514 404, 464 374
+		   C422 349, 400 331, 386 318 Z"
+		fill="url(#asphaltGrad)"
+	/>
+	<path
+		d="M380 318
+		   C404 334, 434 356, 398 388
+		   C358 422, 230 452, 166 500
+		   L536 500
+		   C576 446, 514 404, 464 374
+		   C422 349, 400 331, 386 318 Z"
+		fill="url(#roadSunSheen)"
+	/>
+
+	<!-- Crisp white shoulder edge lines tapering to the crest -->
+	<path
+		d="M381 319 C404 335, 434 358, 398 390 C360 424, 240 454, 184 500"
+		fill="none"
+		stroke="#F7F6F2"
+		stroke-opacity="0.56"
+		stroke-width="2.1"
+	/>
+	<path
+		d="M385 319 C400 332, 420 351, 460 376 C508 406, 566 448, 522 500"
+		fill="none"
+		stroke="#F7F6F2"
+		stroke-opacity="0.56"
+		stroke-width="2.1"
+	/>
+
+	<!-- Perspective-scaled center dashes -->
+	<g fill="none" stroke="#F7F6F2" stroke-linecap="round" opacity="0.86">
+		<path d="M383 321 C396 332, 409 343, 415 354" stroke-width="1.6" stroke-dasharray="4 5" />
+		<path d="M419 360 C434 374, 436 390, 420 408" stroke-width="2.8" stroke-dasharray="10 10" />
+		<path d="M412 416 C392 438, 368 464, 344 500" stroke-width="4.2" stroke-dasharray="18 16" />
+	</g>
+
+	<!-- German roadside Leitpfosten (white delineator posts curving along the outer bend) -->
+	<g>
+		<rect x="444" y="352" width="3" height="9" rx="1" fill="#F7F6F2" />
+		<rect x="444" y="354" width="3" height="2" fill="#122026" />
+
+		<rect x="490" y="378" width="4" height="14" rx="1" fill="#F7F6F2" />
+		<rect x="490" y="381" width="4" height="2.5" fill="#122026" />
+
+		<rect x="538" y="418" width="5" height="18" rx="1.2" fill="#F7F6F2" />
+		<rect x="538" y="422" width="5" height="3" fill="#122026" />
+		<rect x="539" y="425" width="3" height="2" fill="#E86A33" />
+	</g>
+
+	<!-- 5. Stylized Editorial Poplars & Soft Conifer Groves (replacing rigid geometric triangles) -->
+	<!-- Soft ground shadows cast from the left sun -->
+	<ellipse cx="78" cy="368" rx="54" ry="9" fill="#5E4D2B" opacity="0.26" />
+	<ellipse cx="732" cy="366" rx="64" ry="10" fill="#5E4D2B" opacity="0.28" />
+
+	<!-- Left roadside poplar & cypress grove (organic elongated editorial silhouettes) -->
+	<g>
+		<rect x="36" y="330" width="5" height="38" fill="#473C32" />
+		<path d="M38 206 C56 232, 62 276, 56 320 C52 338, 24 338, 20 320 C14 276, 20 232, 38 206 Z" fill="#1F4A36" />
+		<path d="M38 206 C54 234, 60 278, 54 320 C48 334, 38 334, 38 320 Z" fill="#356D52" opacity="0.62" />
+
+		<rect x="82" y="340" width="4.5" height="30" fill="#473C32" />
+		<path d="M84 242 C98 264, 102 298, 97 332 C94 346, 74 346, 71 332 C66 298, 70 264, 84 242 Z" fill="#265841" />
+		<path d="M84 242 C96 264, 100 298, 95 332 C90 344, 84 344, 84 332 Z" fill="#468262" opacity="0.58" />
+
+		<rect x="120" y="348" width="4" height="24" fill="#473C32" />
+		<path d="M122 278 C134 294, 137 320, 132 344 C129 354, 115 354, 112 344 C107 320, 110 294, 122 278 Z" fill="#2D664B" />
+		<path d="M122 278 C132 294, 135 320, 130 344 C126 352, 122 352, 122 344 Z" fill="#6AA072" opacity="0.48" />
+	</g>
+
+	<!-- Right sunlit hillside cypress & oak cluster framing the right edge -->
+	<g>
+		<rect x="754" y="332" width="6" height="40" fill="#3C322A" />
+		<path d="M757 194 C778 224, 786 274, 778 322 C774 340, 740 340, 736 322 C728 274, 736 224, 757 194 Z" fill="#183D2D" />
+		<path d="M757 194 C738 224, 730 274, 738 322 C744 336, 754 336, 754 322 Z" fill="#32664C" opacity="0.52" />
+
+		<rect x="706" y="344" width="5" height="28" fill="#3C322A" />
+		<path d="M708 248 C722 270, 726 304, 721 336 C718 348, 698 348, 695 336 C690 304, 694 270, 708 248 Z" fill="#1F4D39" />
+		<path d="M708 248 C696 270, 692 304, 697 336 C702 346, 708 346, 708 336 Z" fill="#467E5E" opacity="0.54" />
 	</g>
 </svg>
