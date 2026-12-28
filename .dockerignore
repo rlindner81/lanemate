@@ -1,0 +1,15 @@
+.git
+.github
+.gitignore
+.DS_Store
+.env
+.env.*
+.svelte-kit
+build
+dist
+docs
+node_modules
+*.log
+AGENTS.md
+LICENSE
+README.md

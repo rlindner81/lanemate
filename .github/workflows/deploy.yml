@@ -1,0 +1,88 @@
+name: Deploy to Cloud Run
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  SERVICE_NAME: pacemate
+  APP_ORIGIN: https://pacemate.qualitysanity.com
+
+jobs:
+  verify:
+    name: Check, Lint & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm run test
+
+  deploy:
+    name: Deploy to Cloud Run
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://pacemate.qualitysanity.com
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+
+      - name: Deploy to Cloud Run from source
+        id: deploy
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: ${{ env.SERVICE_NAME }}
+          region: ${{ vars.GCP_REGION }}
+          source: .
+          env_vars: |
+            ORIGIN=${{ env.APP_ORIGIN }}
+          flags: >-
+            --allow-unauthenticated
+            --min-instances=0
+            --max-instances=2
+            --memory=512Mi
+            --cpu=1
+            --port=8080
+
+      - name: Deploy Firebase Hosting rewrite
+        run: npx -y firebase-tools deploy --only hosting --project ${{ vars.GCP_PROJECT_ID }}
+
+      - name: Deployment summary
+        run: |
+          echo "Deployed **Pacemate** (\`${{ github.sha }}\`)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Custom URL: ${{ env.APP_ORIGIN }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Cloud Run URL: ${{ steps.deploy.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"
