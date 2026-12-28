@@ -72,7 +72,7 @@ gcloud iam service-accounts create github-deployer \
 for ROLE in \
   roles/run.admin \
   roles/cloudbuild.builds.editor \
-  roles/storage.objectAdmin \
+  roles/storage.admin \
   roles/artifactregistry.writer \
   roles/firebasehosting.admin \
   roles/iam.serviceAccountUser \
