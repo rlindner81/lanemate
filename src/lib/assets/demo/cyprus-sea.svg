@@ -1,194 +1,471 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sunlit open Mediterranean sea and rocky coastline in Paphos, Cyprus">
-	<defs>
-		<!-- Sunlit Cyprus morning sky -->
-		<linearGradient id="medSky" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#9ACFE2" />
-			<stop offset="50%" stop-color="#D7EBF0" />
-			<stop offset="84%" stop-color="#F7EFE2" />
-			<stop offset="100%" stop-color="#FCE6D0" />
-		</linearGradient>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Sunlit morning view from the timber lido deck of Paphos Municipal Baths in Kato Paphos, Cyprus, looking straight out over the turquoise Mediterranean Sea past a stainless-steel swim ladder and sun-bleached coastal limestone rocks">
+  <defs>
+    <!-- Morning Mediterranean Sky -->
+    <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7AB9D8" />
+      <stop offset="38%" stop-color="#B8DCEB" />
+      <stop offset="76%" stop-color="#EDF2EE" />
+      <stop offset="100%" stop-color="#FCE4C8" />
+    </linearGradient>
 
-		<!-- Atmospheric sun halo centered directly on the sun (576, 108) -->
-		<radialGradient id="sunGlow" cx="576" cy="108" r="140" gradientUnits="userSpaceOnUse">
-			<stop offset="0%" stop-color="#FFF9EE" stop-opacity="0.92" />
-			<stop offset="32%" stop-color="#FCDDBB" stop-opacity="0.48" />
-			<stop offset="68%" stop-color="#F7C79E" stop-opacity="0.14" />
-			<stop offset="100%" stop-color="#F7C79E" stop-opacity="0" />
-		</radialGradient>
+    <!-- Warm Morning Sun Halo -->
+    <radialGradient id="sun-halo" cx="1140" cy="225" r="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.95" />
+      <stop offset="18%" stop-color="#FFF4D8" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#FCE4C8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#FCE4C8" stop-opacity="0" />
+    </radialGradient>
 
-		<!-- Luminous sun disc gradient -->
-		<radialGradient id="sunDisc" cx="50%" cy="45%" r="55%">
-			<stop offset="0%" stop-color="#FFF5E4" />
-			<stop offset="55%" stop-color="#F8C28B" />
-			<stop offset="100%" stop-color="#EC8E52" />
-		</radialGradient>
+    <!-- Sun Disc -->
+    <radialGradient id="sun-disc" cx="1140" cy="225" r="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="68%" stop-color="#FFF9E6" />
+      <stop offset="100%" stop-color="#FFEAC2" stop-opacity="0.92" />
+    </radialGradient>
 
-		<!-- Vast open Mediterranean sea depth -->
-		<linearGradient id="openSea" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#0B5C78" />
-			<stop offset="26%" stop-color="#0E7591" />
-			<stop offset="64%" stop-color="#148DA7" />
-			<stop offset="100%" stop-color="#1FA3B8" />
-		</linearGradient>
+    <!-- Horizon Warm Atmospheric Wash -->
+    <radialGradient id="horizon-glow" cx="1140" cy="410" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE9C8" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#FCE4C8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#FCE4C8" stop-opacity="0" />
+    </radialGradient>
 
-		<!-- Turquoise shallow cove water hugging the shore -->
-		<radialGradient id="coveShallows" cx="24%" cy="88%" r="48%">
-			<stop offset="0%" stop-color="#7EE0E8" stop-opacity="0.88" />
-			<stop offset="45%" stop-color="#3BB9CC" stop-opacity="0.52" />
-			<stop offset="100%" stop-color="#0E7C94" stop-opacity="0" />
-		</radialGradient>
+    <!-- Distant Cypriot Headland -->
+    <linearGradient id="headland-grad" x1="0" y1="365" x2="460" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9EB8C6" stop-opacity="0.72" />
+      <stop offset="60%" stop-color="#B9CDD6" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#DCE5E4" stop-opacity="0.12" />
+    </linearGradient>
 
-		<!-- Soft diffused sunlight sheen on the open sea (no hard cone edges) -->
-		<radialGradient id="seaSunSheen" cx="576" cy="238" rx="160" ry="180" r="175" gradientUnits="userSpaceOnUse">
-			<stop offset="0%" stop-color="#FFF4DF" stop-opacity="0.34" />
-			<stop offset="45%" stop-color="#FCE3C0" stop-opacity="0.14" />
-			<stop offset="100%" stop-color="#FCE3C0" stop-opacity="0" />
-		</radialGradient>
+    <!-- Mediterranean Sea Gradient -->
+    <linearGradient id="sea-grad" x1="0" y1="410" x2="0" y2="795" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09516E" />
+      <stop offset="18%" stop-color="#0C6683" />
+      <stop offset="42%" stop-color="#0E7C94" />
+      <stop offset="68%" stop-color="#1FA3B8" />
+      <stop offset="88%" stop-color="#3CC0CD" />
+      <stop offset="100%" stop-color="#5CD4DC" />
+    </linearGradient>
 
-		<!-- Distant headland haze -->
-		<linearGradient id="farHeadland" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#B9CDD4" />
-			<stop offset="100%" stop-color="#9BB7C1" />
-		</linearGradient>
+    <!-- Shallow Cove Luminous Turquoise Glow -->
+    <radialGradient id="shallow-glow" cx="585" cy="765" r="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#76E3E8" stop-opacity="0.52" />
+      <stop offset="55%" stop-color="#48C9D4" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#1FA3B8" stop-opacity="0" />
+    </radialGradient>
 
-		<!-- Mid-ground Paphos limestone cliffs -->
-		<linearGradient id="midHeadland" x1="0" y1="0" x2="1" y2="1">
-			<stop offset="0%" stop-color="#CBBFA9" />
-			<stop offset="100%" stop-color="#9A9488" />
-		</linearGradient>
+    <!-- Sun Reflection Soft Diffused Sheen (No Hard Edges) -->
+    <radialGradient id="sun-path-glow" cx="1140" cy="445" r="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5DC" stop-opacity="0.38" />
+      <stop offset="42%" stop-color="#FDE8BE" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FDE8BE" stop-opacity="0" />
+    </radialGradient>
 
-		<!-- Sun-bleached foreground sandy cove & limestone -->
-		<linearGradient id="warmSand" x1="0" y1="0" x2="1" y2="0.8">
-			<stop offset="0%" stop-color="#F6EBD8" />
-			<stop offset="65%" stop-color="#E7D4B5" />
-			<stop offset="100%" stop-color="#D9C19E" />
-		</linearGradient>
+    <!-- Limestone Rock Gradients -->
+    <linearGradient id="rock-sunlit" x1="40" y1="575" x2="290" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4EBDA" />
+      <stop offset="55%" stop-color="#EFE4D0" />
+      <stop offset="100%" stop-color="#D6C3A5" />
+    </linearGradient>
 
-		<linearGradient id="rockLight" x1="0" y1="0" x2="1" y2="1">
-			<stop offset="0%" stop-color="#E5D5BC" />
-			<stop offset="100%" stop-color="#C3AF91" />
-		</linearGradient>
+    <linearGradient id="rock-mid" x1="0" y1="620" x2="340" y2="785" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DECBA9" />
+      <stop offset="60%" stop-color="#C8B392" />
+      <stop offset="100%" stop-color="#AC987A" />
+    </linearGradient>
 
-		<linearGradient id="rockShade" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#A8967B" />
-			<stop offset="100%" stop-color="#877862" />
-		</linearGradient>
-	</defs>
+    <linearGradient id="rock-shadow" x1="0" y1="650" x2="260" y2="795" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A6957B" />
+      <stop offset="100%" stop-color="#877760" />
+    </linearGradient>
 
-	<!-- 1. Expansive Mediterranean Sky -->
-	<rect width="800" height="214" fill="url(#medSky)" />
-	<rect width="800" height="214" fill="url(#sunGlow)" />
+    <linearGradient id="rock-wet" x1="120" y1="720" x2="380" y2="790" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7B6D59" />
+      <stop offset="100%" stop-color="#615646" />
+    </linearGradient>
 
-	<!-- Warm luminous Cyprus sun -->
-	<circle cx="576" cy="108" r="25" fill="url(#sunDisc)" />
+    <!-- Timber Deck Planks -->
+    <linearGradient id="deck-coping" x1="0" y1="785" x2="1600" y2="785" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C99665" />
+      <stop offset="48%" stop-color="#D8A979" />
+      <stop offset="76%" stop-color="#E4B98B" />
+      <stop offset="100%" stop-color="#D4A372" />
+    </linearGradient>
 
-	<!-- Soft distant gulls high in the morning air -->
-	<g fill="none" stroke="#5A7A87" stroke-width="1.5" stroke-linecap="round" opacity="0.5">
-		<path d="M292 84 q6 -5 12 0 q6 -5 12 0" />
-		<path d="M332 70 q4.5 -4 9 0 q4.5 -4 9 0" />
-		<path d="M312 100 q4 -3.5 8 0 q4 -3.5 8 0" />
-	</g>
+    <linearGradient id="plank-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C58F5D" />
+      <stop offset="45%" stop-color="#D3A170" />
+      <stop offset="75%" stop-color="#DBA977" />
+      <stop offset="100%" stop-color="#CC9866" />
+    </linearGradient>
 
-	<!-- Distant hazy Cypriot headland along the left horizon -->
-	<path
-		d="M0 212 L0 162 Q48 148 106 164 Q168 180 236 184 Q290 187 348 212 Z"
-		fill="url(#farHeadland)"
-		opacity="0.72"
-	/>
-	<!-- Closer sunlit rocky cape jutting into the sea -->
-	<path
-		d="M0 214 L0 174 Q44 166 94 182 Q136 195 196 202 Q226 206 248 214 Z"
-		fill="url(#midHeadland)"
-		opacity="0.82"
-	/>
+    <linearGradient id="plank-mid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B98352" />
+      <stop offset="45%" stop-color="#C89361" />
+      <stop offset="75%" stop-color="#D29E6B" />
+      <stop offset="100%" stop-color="#C28D5B" />
+    </linearGradient>
 
-	<!-- 2. Vast Open Mediterranean Sea -->
-	<rect y="212" width="800" height="288" fill="url(#openSea)" />
-	<!-- Crisp sunlit horizon line -->
-	<line x1="0" y1="212.5" x2="800" y2="212.5" stroke="#FFF6E8" stroke-opacity="0.58" stroke-width="1.5" />
+    <linearGradient id="plank-warm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B27B4B" />
+      <stop offset="45%" stop-color="#C18B59" />
+      <stop offset="75%" stop-color="#CA9562" />
+      <stop offset="100%" stop-color="#BA8453" />
+    </linearGradient>
 
-	<!-- Shallow translucent turquoise water near the natural cove -->
-	<rect y="212" width="800" height="288" fill="url(#coveShallows)" />
+    <!-- Deck Morning Sun Wash -->
+    <radialGradient id="deck-sun-wash" cx="1140" cy="790" r="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFEAD0" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#F7D5AE" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#F7D5AE" stop-opacity="0" />
+    </radialGradient>
 
-	<!-- Soft diffused sunlight sheen on the open sea -->
-	<rect y="212" width="800" height="288" fill="url(#seaSunSheen)" />
+    <!-- Stainless Steel Vertical Tube Gradients (userSpaceOnUse for stroked paths) -->
+    <linearGradient id="chrome-left" x1="530" y1="0" x2="540" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4B606F" />
+      <stop offset="22%" stop-color="#9CB1BE" />
+      <stop offset="48%" stop-color="#F6FAFC" />
+      <stop offset="72%" stop-color="#C5D5DF" />
+      <stop offset="88%" stop-color="#586E7D" />
+      <stop offset="100%" stop-color="#8FA4B2" />
+    </linearGradient>
 
-	<!-- Natural broken sunlit wave-crest highlights shimmering on open water -->
-	<g fill="#FFF7E9">
-		<!-- Near horizon (tight & bright) -->
-		<rect x="556" y="218" width="40" height="2" rx="1" opacity="0.82" />
-		<rect x="546" y="224" width="60" height="2.2" rx="1.1" opacity="0.74" />
-		<rect x="562" y="231" width="32" height="2" rx="1" opacity="0.66" />
-		<rect x="536" y="238" width="78" height="2.5" rx="1.25" opacity="0.68" />
-		<!-- Mid-sea broken glints -->
-		<rect x="524" y="249" width="46" height="2.6" rx="1.3" opacity="0.56" />
-		<rect x="582" y="250" width="42" height="2.5" rx="1.25" opacity="0.54" />
-		<rect x="540" y="264" width="68" height="2.8" rx="1.4" opacity="0.5" />
-		<rect x="508" y="279" width="52" height="3" rx="1.5" opacity="0.42" />
-		<rect x="576" y="281" width="64" height="3" rx="1.5" opacity="0.44" />
-		<rect x="532" y="299" width="84" height="3.2" rx="1.6" opacity="0.38" />
-		<!-- Foreground wider sparkles -->
-		<rect x="494" y="322" width="62" height="3.4" rx="1.7" opacity="0.32" />
-		<rect x="584" y="326" width="74" height="3.4" rx="1.7" opacity="0.34" />
-		<rect x="528" y="354" width="96" height="3.6" rx="1.8" opacity="0.28" />
-		<rect x="486" y="388" width="70" height="3.8" rx="1.9" opacity="0.22" />
-		<rect x="596" y="394" width="82" height="3.8" rx="1.9" opacity="0.22" />
-	</g>
+    <linearGradient id="chrome-right" x1="630" y1="0" x2="640" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4B606F" />
+      <stop offset="22%" stop-color="#9CB1BE" />
+      <stop offset="48%" stop-color="#F6FAFC" />
+      <stop offset="72%" stop-color="#C5D5DF" />
+      <stop offset="88%" stop-color="#586E7D" />
+      <stop offset="100%" stop-color="#8FA4B2" />
+    </linearGradient>
 
-	<!-- Open-sea swells & gentle rhythmic wave crests -->
-	<g fill="none" stroke-linecap="round">
-		<!-- Deep distant swells -->
-		<path d="M268 238 q44 -4 88 0 t88 0" stroke="#A6DCE6" stroke-opacity="0.28" stroke-width="1.6" />
-		<path d="M636 246 q42 -4 84 0 t84 0" stroke="#D9F2F6" stroke-opacity="0.32" stroke-width="1.6" />
-		<path d="M126 266 q56 -5 112 0 t112 0" stroke="#9ED8E3" stroke-opacity="0.26" stroke-width="1.8" />
-		<!-- Mid-sea swells -->
-		<path d="M294 298 q64 -7 128 0 t128 0" stroke="#B9E5ED" stroke-opacity="0.25" stroke-width="2" />
-		<path d="M598 318 q54 -6 108 0 t108 0" stroke="#DCF3F7" stroke-opacity="0.3" stroke-width="2" />
-		<path d="M174 342 q68 -8 136 0 t136 0" stroke="#BCE8EF" stroke-opacity="0.28" stroke-width="2.2" />
-		<!-- Sweeping open-water foreground swell -->
-		<path d="M356 382 q72 -9 144 0 t144 0" stroke="#C8ECF2" stroke-opacity="0.28" stroke-width="2.4" />
-		<path d="M446 440 q78 -10 156 0 t156 0" stroke="#D7F3F7" stroke-opacity="0.24" stroke-width="2.6" />
-	</g>
+    <!-- Stainless Steel Back Tube (slightly cooler/recessed) -->
+    <linearGradient id="chrome-tube-back" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3E5666" />
+      <stop offset="28%" stop-color="#87A1B0" />
+      <stop offset="52%" stop-color="#E3EFF4" />
+      <stop offset="76%" stop-color="#9CB3C0" />
+      <stop offset="100%" stop-color="#4C6474" />
+    </linearGradient>
 
-	<!-- 3. Natural Curved Sandy Shore & Sunlit Cypriot Limestone Rocks (bottom-left foreground) -->
-	<!-- Translucent wet-sand wave wash -->
-	<path
-		d="M0 378 Q128 380 232 418 Q326 452 448 500 L0 500 Z"
-		fill="#A8E8EE"
-		opacity="0.42"
-	/>
-	<!-- Delicate white sea-foam line hugging the curved cove -->
-	<path
-		d="M0 388 Q122 390 222 428 Q304 459 396 500"
-		fill="none"
-		stroke="#FFFFFF"
-		stroke-opacity="0.72"
-		stroke-width="4"
-		stroke-linecap="round"
-	/>
-	<path
-		d="M0 398 Q112 400 206 436 Q278 464 354 500"
-		fill="none"
-		stroke="#FFFFFF"
-		stroke-opacity="0.4"
-		stroke-width="2"
-		stroke-linecap="round"
-	/>
+    <!-- Stainless Steel Horizontal Rung -->
+    <linearGradient id="chrome-rung" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7FBFC" />
+      <stop offset="32%" stop-color="#C8D8E2" />
+      <stop offset="64%" stop-color="#6A8190" />
+      <stop offset="100%" stop-color="#3D5260" />
+    </linearGradient>
 
-	<!-- Warm golden Mediterranean sand curve -->
-	<path
-		d="M0 404 Q118 408 212 444 Q282 470 342 500 L0 500 Z"
-		fill="url(#warmSand)"
-	/>
+    <!-- Stainless Flange Base -->
+    <linearGradient id="chrome-flange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8F1F5" />
+      <stop offset="45%" stop-color="#A6BAC6" />
+      <stop offset="100%" stop-color="#536877" />
+    </linearGradient>
 
-	<!-- Sculpted natural limestone coastal rocks on the left edge (Paphos shore) -->
-	<g>
-		<!-- Back rock mass -->
-		<path d="M0 368 Q34 360 66 374 Q94 386 112 414 L0 422 Z" fill="url(#rockLight)" />
-		<!-- Shaded rock facet -->
-		<path d="M0 388 Q30 384 56 398 Q78 410 92 434 L0 442 Z" fill="url(#rockShade)" opacity="0.65" />
-		<!-- Foreground sunlit limestone boulder -->
-		<path d="M0 416 Q42 408 78 426 Q116 446 138 486 L0 500 Z" fill="url(#rockLight)" />
-		<path d="M0 444 Q38 440 72 456 Q104 472 118 500 L0 500 Z" fill="url(#rockShade)" opacity="0.55" />
-	</g>
+    <!-- Soft Shadow Blur -->
+    <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4.5" />
+    </filter>
+
+    <filter id="cloud-blur" x="-10%" y="-20%" width="120%" height="140%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+
+    <!-- Clip Paths -->
+    <clipPath id="sea-clip">
+      <rect x="0" y="410" width="1600" height="385" />
+    </clipPath>
+
+    <clipPath id="deck-clip">
+      <rect x="0" y="785" width="1600" height="215" />
+    </clipPath>
+  </defs>
+
+  <!-- 1. MORNING MEDITERRANEAN SKY (y = 0..410) -->
+  <g id="sky">
+    <rect x="0" y="0" width="1600" height="412" fill="url(#sky-grad)" />
+    <ellipse cx="1140" cy="410" rx="560" ry="110" fill="url(#horizon-glow)" />
+
+    <!-- Whisper-soft translucent cloud bands -->
+    <g filter="url(#cloud-blur)" opacity="0.46">
+      <path d="M 110 148 Q 245 128 380 142 Q 490 152 605 144 Q 515 162 375 160 Q 230 162 110 148 Z" fill="#FFFFFF" />
+      <path d="M 690 98 Q 815 84 955 96 Q 1045 104 1110 98 Q 1020 114 915 112 Q 795 112 690 98 Z" fill="#FFFDF8" opacity="0.72" />
+      <path d="M 1220 168 Q 1345 154 1480 164 Q 1545 170 1595 165 Q 1510 180 1385 179 Q 1285 179 1220 168 Z" fill="#FFF6E8" opacity="0.82" />
+    </g>
+
+    <!-- Morning Sun Halo & Disc -->
+    <circle cx="1140" cy="225" r="350" fill="url(#sun-halo)" />
+    <circle cx="1140" cy="225" r="38" fill="url(#sun-disc)" />
+
+    <!-- Hazy Distant Cypriot Coastal Headland (far-left horizon) -->
+    <path d="M 0 410 L 0 374 Q 65 366 138 373 Q 208 380 278 387 Q 355 395 456 410 Z" fill="url(#headland-grad)" />
+    <path d="M 0 410 L 0 386 Q 92 381 178 390 Q 268 398 372 410 Z" fill="#A5BFC9" opacity="0.34" />
+  </g>
+
+  <!-- 2. MEDITERRANEAN SEA (y = 410..795) -->
+  <g id="sea" clip-path="url(#sea-clip)">
+    <rect x="0" y="410" width="1600" height="385" fill="url(#sea-grad)" />
+    <ellipse cx="585" cy="765" rx="520" ry="150" fill="url(#shallow-glow)" />
+
+    <!-- Soft ambient sunlit water sheen under x = 1140 (fully feathered) -->
+    <rect x="760" y="410" width="760" height="375" fill="url(#sun-path-glow)" />
+
+    <!-- Gentle, organic open-water swell curves -->
+    <g fill="none" stroke-linecap="round">
+      <!-- Distant swells -->
+      <path d="M 80 434 Q 165 430 248 434" stroke="#166E8B" stroke-width="1.5" opacity="0.45" />
+      <path d="M 420 442 Q 520 438 628 443" stroke="#084862" stroke-width="1.5" opacity="0.38" />
+      <path d="M 760 452 Q 860 448 945 452" stroke="#1F829E" stroke-width="1.6" opacity="0.38" />
+      <path d="M 1310 446 Q 1420 442 1535 447" stroke="#084862" stroke-width="1.5" opacity="0.35" />
+
+      <!-- Mid-distance swells -->
+      <path d="M 160 492 Q 290 485 418 493" stroke="#0A5C78" stroke-width="2" opacity="0.36" />
+      <path d="M 555 508 Q 690 500 818 509" stroke="#2D9EB4" stroke-width="2" opacity="0.35" />
+      <path d="M 1290 518 Q 1425 511 1550 520" stroke="#0B617C" stroke-width="2" opacity="0.32" />
+      <path d="M 320 554 Q 465 545 612 555" stroke="#0B6780" stroke-width="2.4" opacity="0.32" />
+      <path d="M 730 568 Q 860 560 995 570" stroke="#3BB6C8" stroke-width="2.2" opacity="0.34" />
+      <path d="M 1330 584 Q 1455 576 1575 585" stroke="#299EB4" stroke-width="2.2" opacity="0.32" />
+
+      <!-- Near-foreground swells -->
+      <path d="M 410 626 Q 555 615 705 628" stroke="#117E96" stroke-width="2.8" opacity="0.28" />
+      <path d="M 790 644 Q 935 633 1075 646" stroke="#53CCD7" stroke-width="2.6" opacity="0.34" />
+      <path d="M 1245 656 Q 1395 646 1545 659" stroke="#1688A0" stroke-width="2.6" opacity="0.28" />
+      <path d="M 445 696 Q 600 684 745 698" stroke="#6BDCE2" stroke-width="3" opacity="0.36" />
+      <path d="M 855 712 Q 1005 700 1160 714" stroke="#1E95AC" stroke-width="3" opacity="0.26" />
+      <path d="M 1280 726 Q 1435 715 1575 728" stroke="#7AE4E8" stroke-width="3" opacity="0.34" />
+      <path d="M 675 752 Q 830 742 980 755" stroke="#8CECEE" stroke-width="3.2" opacity="0.38" />
+      <path d="M 1190 762 Q 1350 752 1510 764" stroke="#7CE2E8" stroke-width="3" opacity="0.32" />
+    </g>
+
+    <!-- Organic, broken sunlit shimmer glints aligned under x = 1140 -->
+    <g id="sun-shimmer" stroke-linecap="round">
+      <!-- Horizon tight bright glints -->
+      <line x1="1110" y1="414" x2="1170" y2="414" stroke="#FFFDF5" stroke-width="2.6" opacity="0.95" />
+      <line x1="1096" y1="420" x2="1142" y2="420" stroke="#FFF7DE" stroke-width="2.2" opacity="0.88" />
+      <line x1="1152" y1="421" x2="1186" y2="421" stroke="#FFFDF5" stroke-width="2" opacity="0.9" />
+      <line x1="1118" y1="428" x2="1164" y2="428" stroke="#FFF9E6" stroke-width="2.4" opacity="0.85" />
+      <line x1="1088" y1="436" x2="1126" y2="436" stroke="#FFEFC9" stroke-width="2" opacity="0.72" />
+      <line x1="1136" y1="437" x2="1192" y2="437" stroke="#FFFDF5" stroke-width="2.3" opacity="0.86" />
+      <line x1="1104" y1="447" x2="1158" y2="447" stroke="#FFF8E2" stroke-width="2.5" opacity="0.82" />
+      <line x1="1168" y1="448" x2="1202" y2="448" stroke="#FFEFC9" stroke-width="2" opacity="0.68" />
+      <line x1="1078" y1="459" x2="1128" y2="459" stroke="#FFF7DF" stroke-width="2.4" opacity="0.74" />
+      <line x1="1140" y1="461" x2="1186" y2="461" stroke="#FFFDF5" stroke-width="2.6" opacity="0.82" />
+
+      <!-- Mid-sea spreading glints -->
+      <line x1="1092" y1="476" x2="1156" y2="476" stroke="#FFF8E2" stroke-width="2.8" opacity="0.76" />
+      <line x1="1174" y1="478" x2="1216" y2="478" stroke="#FFF3D4" stroke-width="2.2" opacity="0.62" />
+      <line x1="1058" y1="494" x2="1114" y2="494" stroke="#FFF4D6" stroke-width="2.6" opacity="0.64" />
+      <line x1="1128" y1="496" x2="1194" y2="496" stroke="#FFFDF4" stroke-width="3" opacity="0.78" />
+      <line x1="1084" y1="516" x2="1146" y2="516" stroke="#FFF8E4" stroke-width="3" opacity="0.7" />
+      <line x1="1168" y1="519" x2="1232" y2="519" stroke="#FFF4D8" stroke-width="2.6" opacity="0.62" />
+      <line x1="1038" y1="538" x2="1102" y2="538" stroke="#F8F3DE" stroke-width="2.8" opacity="0.56" />
+      <line x1="1122" y1="541" x2="1188" y2="541" stroke="#FFFBEF" stroke-width="3.2" opacity="0.72" />
+      <line x1="1208" y1="544" x2="1248" y2="544" stroke="#F5F3E0" stroke-width="2.4" opacity="0.5" />
+      <line x1="1072" y1="566" x2="1144" y2="566" stroke="#FFF9E8" stroke-width="3.4" opacity="0.64" />
+      <line x1="1166" y1="569" x2="1238" y2="569" stroke="#F5F7E8" stroke-width="3" opacity="0.56" />
+
+      <!-- Nearer wider, softer glints -->
+      <line x1="1014" y1="596" x2="1086" y2="596" stroke="#EEF9F6" stroke-width="3.2" opacity="0.48" />
+      <line x1="1116" y1="600" x2="1194" y2="600" stroke="#FFFBEF" stroke-width="3.8" opacity="0.62" />
+      <line x1="1220" y1="604" x2="1278" y2="604" stroke="#EEF9F6" stroke-width="3" opacity="0.46" />
+      <line x1="1052" y1="634" x2="1132" y2="634" stroke="#F4FBF8" stroke-width="3.8" opacity="0.54" />
+      <line x1="1164" y1="638" x2="1248" y2="638" stroke="#FFFBEF" stroke-width="3.8" opacity="0.56" />
+      <line x1="984" y1="672" x2="1056" y2="672" stroke="#E4F9FA" stroke-width="3.6" opacity="0.4" />
+      <line x1="1096" y1="676" x2="1186" y2="676" stroke="#F8FCF8" stroke-width="4.2" opacity="0.52" />
+      <line x1="1218" y1="681" x2="1296" y2="681" stroke="#E6FAFA" stroke-width="3.6" opacity="0.42" />
+      <line x1="1028" y1="718" x2="1112" y2="718" stroke="#E6FAFA" stroke-width="4" opacity="0.42" />
+      <line x1="1156" y1="723" x2="1252" y2="723" stroke="#F7FDFB" stroke-width="4.4" opacity="0.48" />
+      <line x1="956" y1="756" x2="1044" y2="756" stroke="#DDF9FA" stroke-width="4" opacity="0.34" />
+      <line x1="1102" y1="762" x2="1208" y2="762" stroke="#F2FCFA" stroke-width="4.4" opacity="0.42" />
+      <line x1="1250" y1="766" x2="1334" y2="766" stroke="#DDF9FA" stroke-width="3.8" opacity="0.34" />
+    </g>
+
+    <!-- Crisp Horizon Line Sheen -->
+    <line x1="0" y1="410.5" x2="1600" y2="410.5" stroke="#D8ECF0" stroke-width="1" opacity="0.55" />
+  </g>
+
+  <!-- 3. SCULPTURAL COASTAL LIMESTONE LEDGES (Flat Cypriot Coastal Strata, Left Edge) -->
+  <g id="limestone-outcrop">
+    <!-- Shallow translucent turquoise halo around submerged rock shelf -->
+    <path d="M 0 688 L 196 694 L 284 720 L 362 746 L 408 786 L 0 786 Z" fill="#6AE0E6" opacity="0.32" />
+
+    <!-- Crisp white sea-foam ribbon hugging the jagged limestone waterline -->
+    <path d="M 164 714 L 214 724 L 246 734 L 296 742 L 336 762 L 376 785 L 358 786 L 320 767 L 280 749 L 234 740 L 198 730 L 154 720 Z" fill="#FFFFFF" opacity="0.76" />
+    <path d="M 244 736 Q 288 744 330 762 Q 354 772 370 785" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.88" />
+
+    <!-- Lower flat limestone shelf jutting into the clear water -->
+    <polygon points="0,702 184,708 258,730 330,758 364,786 0,786" fill="url(#rock-mid)" />
+    <!-- Wet darkened limestone waterline skirt -->
+    <polygon points="168,722 254,738 326,762 364,786 286,786 232,758 152,734" fill="url(#rock-wet)" opacity="0.74" />
+
+    <!-- Mid stepped limestone bench (flat sunlit top + crisp vertical cliff facet) -->
+    <polygon points="0,648 118,650 186,674 268,712 246,728 154,702 0,698" fill="url(#rock-sunlit)" />
+    <polygon points="154,702 246,728 286,756 264,786 112,786 124,724" fill="url(#rock-shadow)" />
+
+    <!-- Upper flat sun-bleached limestone terrace (clean architectural strata) -->
+    <polygon points="0,618 96,620 156,642 132,656 0,652" fill="#F5EDDF" />
+    <polygon points="0,652 132,656 156,642 188,674 128,686 0,680" fill="#CBB898" />
+    <polygon points="0,680 128,686 154,702 124,724 0,720" fill="#A9977C" />
+    <polygon points="0,720 124,724 112,786 0,786" fill="#93826A" />
+
+    <!-- Crisp sunlit ridge highlights along horizontal strata edges -->
+    <polyline points="0,618.5 96,620.5 155,642" fill="none" stroke="#FFF9EE" stroke-width="2" opacity="0.88" />
+    <polyline points="0,648.5 118,650.5 186,674 266,711" fill="none" stroke="#FBF4E6" stroke-width="1.8" opacity="0.78" />
+  </g>
+
+  <!-- 4. SWIM LADDER WATER-ENTRY RIPPLES & BACK DROP SECTION (Behind Deck Coping) -->
+  <g id="ladder-water-section">
+    <!-- Gentle elliptical water ripples around ladder entry points (x = 543, x = 627, y = 766) -->
+    <g fill="none" stroke-linecap="round">
+      <ellipse cx="585" cy="768" rx="88" ry="12" stroke="#D8FAFC" stroke-width="1.8" opacity="0.52" />
+      <ellipse cx="585" cy="768" rx="124" ry="16" stroke="#A8F0F4" stroke-width="1.4" opacity="0.34" />
+      <ellipse cx="543" cy="766" rx="22" ry="5.5" stroke="#FFFFFF" stroke-width="1.8" opacity="0.78" />
+      <ellipse cx="543" cy="766" rx="36" ry="8.5" stroke="#D4F8FA" stroke-width="1.3" opacity="0.5" />
+      <ellipse cx="627" cy="766" rx="22" ry="5.5" stroke="#FFFFFF" stroke-width="1.8" opacity="0.78" />
+      <ellipse cx="627" cy="766" rx="36" ry="8.5" stroke="#D4F8FA" stroke-width="1.3" opacity="0.5" />
+    </g>
+
+    <!-- Soft submerged turquoise refraction of ladder legs & submerged rung -->
+    <g opacity="0.42">
+      <rect x="539" y="766" width="8" height="20" rx="3" fill="#177A8E" />
+      <rect x="623" y="766" width="8" height="20" rx="3" fill="#177A8E" />
+      <rect x="544" y="772" width="82" height="7" rx="3" fill="#2A9FB2" />
+      <line x1="546" y1="773.5" x2="624" y2="773.5" stroke="#B6F4F7" stroke-width="1.4" opacity="0.75" />
+    </g>
+
+    <!-- Back vertical drop rails descending cleanly into the water (open walk-through above deck) -->
+    <rect x="539" y="670" width="8" height="99" rx="4" fill="url(#chrome-tube-back)" />
+    <rect x="623" y="670" width="8" height="99" rx="4" fill="url(#chrome-tube-back)" />
+
+    <!-- Subtle waterline meniscus highlights on drop rails -->
+    <path d="M 536 766 Q 543 769 550 766" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.92" />
+    <path d="M 620 766 Q 627 769 634 766" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.92" />
+  </g>
+
+  <!-- 5. FOREGROUND HORIZONTAL TIMBER SUNBATHING DECK (y = 785..1000) -->
+  <g id="timber-deck" clip-path="url(#deck-clip)">
+    <!-- Base dark recessed seam color -->
+    <rect x="0" y="785" width="1600" height="215" fill="#6F4929" />
+
+    <!-- Sunlit Coping Board (y = 785..797) -->
+    <rect x="0" y="785" width="1600" height="12" fill="url(#deck-coping)" />
+    <line x1="0" y1="785.8" x2="1600" y2="785.8" stroke="#F4D3AE" stroke-width="1.8" opacity="0.92" />
+    <line x1="0" y1="796.5" x2="1600" y2="796.5" stroke="#8A5C35" stroke-width="1" opacity="0.7" />
+
+    <!-- Horizontal Planks Widening Gently in Perspective -->
+    <!-- Plank 1 (y = 799..818) -->
+    <rect x="0" y="799" width="1600" height="19" fill="url(#plank-light)" />
+    <line x1="0" y1="799.6" x2="1600" y2="799.6" stroke="#E5BE92" stroke-width="1" opacity="0.55" />
+
+    <!-- Plank 2 (y = 820..843) -->
+    <rect x="0" y="820" width="1600" height="23" fill="url(#plank-mid)" />
+    <line x1="0" y1="820.6" x2="1600" y2="820.6" stroke="#DFB587" stroke-width="1" opacity="0.5" />
+
+    <!-- Plank 3 (y = 845..872) -->
+    <rect x="0" y="845" width="1600" height="27" fill="url(#plank-light)" />
+    <line x1="0" y1="845.6" x2="1600" y2="845.6" stroke="#E5BE92" stroke-width="1.1" opacity="0.48" />
+
+    <!-- Plank 4 (y = 874..905) -->
+    <rect x="0" y="874" width="1600" height="31" fill="url(#plank-warm)" />
+    <line x1="0" y1="874.6" x2="1600" y2="874.6" stroke="#DAA97A" stroke-width="1.1" opacity="0.45" />
+
+    <!-- Plank 5 (y = 907..943) -->
+    <rect x="0" y="907" width="1600" height="36" fill="url(#plank-mid)" />
+    <line x1="0" y1="907.6" x2="1600" y2="907.6" stroke="#DFB486" stroke-width="1.2" opacity="0.44" />
+
+    <!-- Plank 6 (y = 945..986) -->
+    <rect x="0" y="945" width="1600" height="41" fill="url(#plank-light)" />
+    <line x1="0" y1="945.8" x2="1600" y2="945.8" stroke="#E5BC8E" stroke-width="1.2" opacity="0.42" />
+
+    <!-- Plank 7 (y = 988..1000) -->
+    <rect x="0" y="988" width="1600" height="12" fill="url(#plank-warm)" />
+    <line x1="0" y1="988.8" x2="1600" y2="988.8" stroke="#D9A878" stroke-width="1.2" opacity="0.4" />
+
+    <!-- Subtle Staggered Vertical Board End-Joints -->
+    <g stroke="#6E4828" stroke-width="1.6" opacity="0.72">
+      <!-- Coping joints -->
+      <line x1="412" y1="785" x2="412" y2="797" />
+      <line x1="1128" y1="785" x2="1128" y2="797" />
+      <!-- Plank 1 -->
+      <line x1="264" y1="799" x2="264" y2="818" />
+      <line x1="948" y1="799" x2="948" y2="818" />
+      <!-- Plank 2 -->
+      <line x1="696" y1="820" x2="696" y2="843" />
+      <line x1="1384" y1="820" x2="1384" y2="843" />
+      <!-- Plank 3 -->
+      <line x1="348" y1="845" x2="348" y2="872" />
+      <line x1="1082" y1="845" x2="1082" y2="872" />
+      <!-- Plank 4 -->
+      <line x1="168" y1="874" x2="168" y2="905" />
+      <line x1="846" y1="874" x2="846" y2="905" />
+      <line x1="1476" y1="874" x2="1476" y2="905" />
+      <!-- Plank 5 -->
+      <line x1="494" y1="907" x2="494" y2="943" />
+      <line x1="1216" y1="907" x2="1216" y2="943" />
+      <!-- Plank 6 -->
+      <line x1="224" y1="945" x2="224" y2="986" />
+      <line x1="964" y1="945" x2="964" y2="986" />
+    </g>
+
+    <!-- Subtle Editorial Wood-Grain Accents -->
+    <g stroke="#9B693D" stroke-width="1" opacity="0.22">
+      <line x1="40" y1="808" x2="245" y2="808" />
+      <line x1="720" y1="831" x2="1120" y2="831" />
+      <line x1="120" y1="858" x2="330" y2="858" />
+      <line x1="1120" y1="860" x2="1520" y2="860" />
+      <line x1="210" y1="890" x2="780" y2="890" />
+      <line x1="920" y1="888" x2="1410" y2="888" />
+      <line x1="60" y1="924" x2="460" y2="924" />
+      <line x1="560" y1="926" x2="1170" y2="926" />
+      <line x1="280" y1="966" x2="920" y2="966" />
+      <line x1="1030" y1="962" x2="1540" y2="962" />
+    </g>
+
+    <!-- Warm Morning Sun Wash across Deck -->
+    <rect x="0" y="785" width="1600" height="215" fill="url(#deck-sun-wash)" />
+
+    <!-- Soft Diagonal Morning Shadows Cast by Swim Ladder Handrails toward Lower-Left (Sun at x = 1140) -->
+    <g filter="url(#soft-shadow)" opacity="0.24">
+      <!-- Left handrail shadow -->
+      <path d="M 531 817 L 310 980 Q 292 992 276 984 L 284 976 L 526 809 Z" fill="#4E2F16" />
+      <!-- Right handrail shadow -->
+      <path d="M 631 817 L 410 980 Q 392 992 376 984 L 384 976 L 626 809 Z" fill="#4E2F16" />
+    </g>
+  </g>
+
+  <!-- 6. HERO STAINLESS-STEEL SWIM LADDER HANDRAILS & DECK FLANGES (x = 520..650) -->
+  <g id="swim-ladder-front">
+    <!-- Left Deck Mounting Flange (centered at x = 535, y = 815) -->
+    <g id="flange-left">
+      <ellipse cx="535" cy="817" rx="18" ry="6.5" fill="#5A391E" opacity="0.38" />
+      <ellipse cx="535" cy="815" rx="17" ry="6" fill="url(#chrome-flange)" stroke="#536877" stroke-width="1" />
+      <ellipse cx="535" cy="814" rx="13" ry="4" fill="none" stroke="#FFFFFF" stroke-width="0.9" opacity="0.65" />
+      <circle cx="523" cy="815" r="1.4" fill="#465A68" />
+      <circle cx="547" cy="815" r="1.4" fill="#465A68" />
+    </g>
+
+    <!-- Right Deck Mounting Flange (centered at x = 635, y = 815) -->
+    <g id="flange-right">
+      <ellipse cx="635" cy="817" rx="18" ry="6.5" fill="#5A391E" opacity="0.38" />
+      <ellipse cx="635" cy="815" rx="17" ry="6" fill="url(#chrome-flange)" stroke="#536877" stroke-width="1" />
+      <ellipse cx="635" cy="814" rx="13" ry="4" fill="none" stroke="#FFFFFF" stroke-width="0.9" opacity="0.65" />
+      <circle cx="623" cy="815" r="1.4" fill="#465A68" />
+      <circle cx="647" cy="815" r="1.4" fill="#465A68" />
+    </g>
+
+    <!-- Left Parallel Chrome Handrail Tube (x = 535, arching smoothly at y = 665 to back tube x = 543) -->
+    <g id="handrail-left">
+      <path d="M 535 815 L 535 679 C 535 660 543 660 543 674" fill="none" stroke="#445968" stroke-width="11.5" stroke-linecap="round" />
+      <path d="M 535 815 L 535 679 C 535 660 543 660 543 674" fill="none" stroke="url(#chrome-left)" stroke-width="10" stroke-linecap="round" />
+      <path d="M 534.5 813 L 534.5 679 C 534.5 664 541 663 542 669" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.88" />
+    </g>
+
+    <!-- Right Parallel Chrome Handrail Tube (x = 635, arching smoothly at y = 665 to back tube x = 627) -->
+    <g id="handrail-right">
+      <path d="M 635 815 L 635 679 C 635 660 627 660 627 674" fill="none" stroke="#445968" stroke-width="11.5" stroke-linecap="round" />
+      <path d="M 635 815 L 635 679 C 635 660 627 660 627 674" fill="none" stroke="url(#chrome-right)" stroke-width="10" stroke-linecap="round" />
+      <path d="M 635.5 813 L 635.5 679 C 635.5 664 629 663 628 669" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.92" />
+    </g>
+  </g>
 </svg>

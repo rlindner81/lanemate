@@ -1,127 +1,638 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sunlit German 50m outdoor Freibad lap lanes at morning">
-	<defs>
-		<linearGradient id="morningDeck" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#F6F3EC" />
-			<stop offset="78%" stop-color="#ECE7DC" />
-			<stop offset="100%" stop-color="#DDD6C7" />
-		</linearGradient>
-		<linearGradient id="poolGradient" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#199CB6" />
-			<stop offset="45%" stop-color="#0E7C94" />
-			<stop offset="100%" stop-color="#095E73" />
-		</linearGradient>
-		<linearGradient id="sunBeam" x1="0" y1="0" x2="0.85" y2="0.7">
-			<stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.32" />
-			<stop offset="60%" stop-color="#E3F4F7" stop-opacity="0.09" />
-			<stop offset="100%" stop-color="#E3F4F7" stop-opacity="0" />
-		</linearGradient>
-		<linearGradient id="gutterShadow" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0%" stop-color="#063946" stop-opacity="0.42" />
-			<stop offset="100%" stop-color="#063946" stop-opacity="0" />
-		</linearGradient>
-	</defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Editorial morning travel poster of AQWA Freibad Walldorf 50-meter outdoor Olympic lap pool at 07:00 AM, framed by sunlit Scots pines, a minimalist glass-and-concrete Waldbad pavilion, glassy turquoise water with floating lane ropes, and three competition starting blocks numbered 3, 4, and 5.">
+  <defs>
+    <!-- 07:00 AM Summer Morning Sky (cool cerulean-left to warm sunlit champagne-right) -->
+    <linearGradient id="sky-grad" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#BEDCEB"/>
+      <stop offset="45%" stop-color="#D9EAF2"/>
+      <stop offset="78%" stop-color="#F2EAE0"/>
+      <stop offset="100%" stop-color="#FBE3C2"/>
+    </linearGradient>
 
-	<!-- Warm architectural concrete pool deck -->
-	<rect width="800" height="122" fill="url(#morningDeck)" />
-	<!-- Subtle deck tile expansion joints in perspective -->
-	<g stroke="#DCD5C6" stroke-width="1.5" opacity="0.8">
-		<line x1="0" y1="54" x2="800" y2="54" />
-		<line x1="120" y1="0" x2="96" y2="122" />
-		<line x1="295" y1="0" x2="286" y2="122" />
-		<line x1="505" y1="0" x2="514" y2="122" />
-		<line x1="680" y1="0" x2="704" y2="122" />
-	</g>
-	<!-- Overflow stainless/stone coping edge -->
-	<rect y="114" width="800" height="10" fill="#FBF9F4" />
-	<line x1="0" y1="124" x2="800" y2="124" stroke="#C5BEB0" stroke-width="2" />
+    <!-- Soft low morning sun glow from upper-right -->
+    <radialGradient id="sun-glow" cx="92%" cy="18%" r="48%" fx="92%" fy="18%">
+      <stop offset="0%" stop-color="#FFF5DF" stop-opacity="0.92"/>
+      <stop offset="35%" stop-color="#FCE3BC" stop-opacity="0.48"/>
+      <stop offset="75%" stop-color="#F4D7B0" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#F4D7B0" stop-opacity="0"/>
+    </radialGradient>
 
-	<!-- Soft morning shadows under starting blocks -->
-	<g fill="#B8B0A0" opacity="0.35">
-		<polygon points="154,104 218,104 242,114 168,114" />
-		<polygon points="368,104 432,104 456,114 382,114" />
-		<polygon points="582,104 646,104 670,114 596,114" />
-	</g>
+    <!-- Distant Walldorf woodland atmospheric haze -->
+    <linearGradient id="far-forest-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#537E6E"/>
+      <stop offset="100%" stop-color="#3C6858"/>
+    </linearGradient>
 
-	<!-- Competition starting blocks (lanes 3, 4, 5) -->
-	<g>
-		<!-- Block 3 -->
-		<rect x="174" y="88" width="24" height="18" rx="3" fill="#B5C4CA" />
-		<rect x="150" y="56" width="72" height="36" rx="7" fill="#FFFFFF" stroke="#D7D1C4" stroke-width="2" />
-		<rect x="150" y="56" width="72" height="9" rx="4" fill="#E3F4F7" />
-		<text x="186" y="82" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="17" fill="#122026">3</text>
+    <!-- Midground pine & deciduous canopy -->
+    <linearGradient id="mid-forest-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#297055"/>
+      <stop offset="100%" stop-color="#1E523F"/>
+    </linearGradient>
 
-		<!-- Block 4 -->
-		<rect x="388" y="88" width="24" height="18" rx="3" fill="#B5C4CA" />
-		<rect x="364" y="56" width="72" height="36" rx="7" fill="#FFFFFF" stroke="#D7D1C4" stroke-width="2" />
-		<rect x="364" y="56" width="72" height="9" rx="4" fill="#E3F4F7" />
-		<text x="400" y="82" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="17" fill="#122026">4</text>
+    <!-- Sunlit Liegewiese lawn band -->
+    <linearGradient id="lawn-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5E8758"/>
+      <stop offset="55%" stop-color="#769E68"/>
+      <stop offset="100%" stop-color="#8EB075"/>
+    </linearGradient>
 
-		<!-- Block 5 -->
-		<rect x="602" y="88" width="24" height="18" rx="3" fill="#B5C4CA" />
-		<rect x="578" y="56" width="72" height="36" rx="7" fill="#FFFFFF" stroke="#D7D1C4" stroke-width="2" />
-		<rect x="578" y="56" width="72" height="9" rx="4" fill="#E3F4F7" />
-		<text x="614" y="82" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="17" fill="#122026">5</text>
-	</g>
+    <!-- 4a Architekten Waldbad pavilion glass reflection -->
+    <linearGradient id="glass-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A8CDD8" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#6B98A4" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#3A5F69" stop-opacity="0.92"/>
+    </linearGradient>
 
-	<!-- Turquoise 50m Olympic pool water -->
-	<rect y="124" width="800" height="376" fill="url(#poolGradient)" />
-	<rect y="124" width="800" height="22" fill="url(#gutterShadow)" />
+    <!-- Warm timber soffit under pavilion overhang -->
+    <linearGradient id="timber-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B98A5F"/>
+      <stop offset="100%" stop-color="#D4A97E"/>
+    </linearGradient>
 
-	<!-- Subtle underwater perspective tile lines -->
-	<g stroke="#2BB0C9" stroke-opacity="0.16" stroke-width="1.5">
-		<line x1="0" y1="184" x2="800" y2="184" />
-		<line x1="0" y1="252" x2="800" y2="252" />
-		<line x1="0" y1="334" x2="800" y2="334" />
-		<line x1="0" y1="428" x2="800" y2="428" />
-	</g>
+    <!-- 50m Olympic Pool Water Base (turquoise depth from far shallow-glare to rich foreground) -->
+    <linearGradient id="pool-water-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#34B8CE"/>
+      <stop offset="22%" stop-color="#1BA4BE"/>
+      <stop offset="62%" stop-color="#0E7C94"/>
+      <stop offset="100%" stop-color="#095B70"/>
+    </linearGradient>
 
-	<!-- Underwater competition lane T-lines in crisp 1-point perspective -->
-	<g stroke="#063B48" stroke-opacity="0.45" stroke-width="9" stroke-linecap="round">
-		<!-- Lane 3 -->
-		<line x1="158" y1="168" x2="210" y2="168" />
-		<line x1="184" y1="168" x2="108" y2="494" />
-		<!-- Lane 4 -->
-		<line x1="374" y1="168" x2="426" y2="168" />
-		<line x1="400" y1="168" x2="400" y2="494" />
-		<!-- Lane 5 -->
-		<line x1="590" y1="168" x2="642" y2="168" />
-		<line x1="616" y1="168" x2="692" y2="494" />
-	</g>
+    <!-- Subtle horizontal water depth vignette (cooler deep turquoise at edges) -->
+    <linearGradient id="pool-edge-vignette" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#064556" stop-opacity="0.28"/>
+      <stop offset="22%" stop-color="#0E7C94" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#0E7C94" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#064556" stop-opacity="0.26"/>
+    </linearGradient>
 
-	<!-- Morning diagonal sunlight shaft across the water -->
-	<polygon points="0,124 440,124 235,500 0,500" fill="url(#sunBeam)" />
+    <!-- Diagonal 07:00 AM sunlight slicing across the water from upper-right -->
+    <linearGradient id="water-sunbeam" x1="100%" y1="0%" x2="10%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5D9" stop-opacity="0.30"/>
+      <stop offset="45%" stop-color="#B7EEF6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1BA4BE" stop-opacity="0"/>
+    </linearGradient>
 
-	<!-- Delicate sunlit water caustics & surface shimmer -->
-	<g stroke="#E6F8FB" stroke-opacity="0.28" stroke-width="2.2" fill="none" stroke-linecap="round">
-		<path d="M52 214 q32 -5 64 0 t64 0" />
-		<path d="M312 248 q38 -6 76 0 t76 0" />
-		<path d="M518 202 q30 -4 60 0 t60 0" />
-		<path d="M132 348 q42 -6 84 0 t84 0" />
-		<path d="M484 366 q40 -6 80 0 t80 0" />
-		<path d="M294 446 q48 -7 96 0 t96 0" />
-	</g>
+    <!-- Soft pine shadow cast onto far-right water -->
+    <linearGradient id="water-pine-shadow" x1="100%" y1="0%" x2="25%" y2="75%">
+      <stop offset="0%" stop-color="#073D4C" stop-opacity="0.36"/>
+      <stop offset="65%" stop-color="#084B5D" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#095B70" stop-opacity="0"/>
+    </linearGradient>
 
-	<!-- Left floating lane rope (between lanes 3 & 4) with shadow + crisp buoy discs -->
-	<line x1="292" y1="128" x2="250" y2="500" stroke="#063946" stroke-opacity="0.3" stroke-width="11" stroke-linecap="round" />
-	<line x1="292" y1="124" x2="252" y2="500" stroke="#E3F4F7" stroke-width="3" />
-	<g stroke-width="9.5" stroke-linecap="round">
-		<!-- First 5m red/buoy-orange marker zone -->
-		<line x1="291" y1="130" x2="281" y2="220" stroke="#E86A33" stroke-dasharray="10 5" />
-		<!-- White & turquoise alternating segments -->
-		<line x1="280" y1="230" x2="269" y2="334" stroke="#F7F6F2" stroke-dasharray="12 5" />
-		<line x1="268" y1="344" x2="256" y2="454" stroke="#34B3CE" stroke-dasharray="14 5" />
-		<line x1="255" y1="464" x2="251" y2="500" stroke="#F7F6F2" stroke-dasharray="14 5" />
-	</g>
+    <!-- Far pool wall underwater shadow drop -->
+    <linearGradient id="far-wall-drop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#063F50" stop-opacity="0.62"/>
+      <stop offset="55%" stop-color="#095B70" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1BA4BE" stop-opacity="0"/>
+    </linearGradient>
 
-	<!-- Right floating lane rope (between lanes 4 & 5) with shadow + crisp buoy discs -->
-	<line x1="508" y1="128" x2="550" y2="500" stroke="#063946" stroke-opacity="0.3" stroke-width="11" stroke-linecap="round" />
-	<line x1="508" y1="124" x2="548" y2="500" stroke="#E3F4F7" stroke-width="3" />
-	<g stroke-width="9.5" stroke-linecap="round">
-		<!-- First 5m buoy-orange marker zone -->
-		<line x1="509" y1="130" x2="519" y2="220" stroke="#E86A33" stroke-dasharray="10 5" />
-		<!-- White & turquoise alternating segments -->
-		<line x1="520" y1="230" x2="531" y2="334" stroke="#F7F6F2" stroke-dasharray="12 5" />
-		<line x1="532" y1="344" x2="544" y2="454" stroke="#34B3CE" stroke-dasharray="14 5" />
-		<line x1="545" y1="464" x2="549" y2="500" stroke="#F7F6F2" stroke-dasharray="14 5" />
-	</g>
+    <!-- Warm limestone-tinted architectural concrete deck -->
+    <linearGradient id="deck-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EAE6DC"/>
+      <stop offset="45%" stop-color="#F7F6F2"/>
+      <stop offset="100%" stop-color="#EFECE4"/>
+    </linearGradient>
+
+    <!-- Side pool coping decks -->
+    <linearGradient id="side-deck-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E6E2D8"/>
+      <stop offset="100%" stop-color="#F4F2EC"/>
+    </linearGradient>
+
+    <!-- Stainless-steel overflow gutter -->
+    <linearGradient id="gutter-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B9C4C8"/>
+      <stop offset="35%" stop-color="#E5ECEE"/>
+      <stop offset="65%" stop-color="#96A4AA"/>
+      <stop offset="100%" stop-color="#CBD4D7"/>
+    </linearGradient>
+
+    <!-- Starting block body (powder-coated architectural white-stone) -->
+    <linearGradient id="block-front-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9F9F7"/>
+      <stop offset="60%" stop-color="#E6E7E2"/>
+      <stop offset="100%" stop-color="#CFD3CE"/>
+    </linearGradient>
+
+    <!-- Starting block shaded left face -->
+    <linearGradient id="block-shade-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8CDD0"/>
+      <stop offset="100%" stop-color="#9AA4AA"/>
+    </linearGradient>
+
+    <!-- Starting block non-slip top surface -->
+    <linearGradient id="block-top-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#485963"/>
+      <stop offset="100%" stop-color="#2D3C45"/>
+    </linearGradient>
+
+    <!-- Long 07:00 AM starting block cast shadow -->
+    <linearGradient id="block-shadow-grad" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7C8588" stop-opacity="0.44"/>
+      <stop offset="65%" stop-color="#8B9497" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#9CA4A7" stop-opacity="0.04"/>
+    </linearGradient>
+
+    <!-- Buoy-orange 5m lane marker disc gradient -->
+    <linearGradient id="buoy-orange" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F58D5B"/>
+      <stop offset="48%" stop-color="#E86A33"/>
+      <stop offset="100%" stop-color="#B3471B"/>
+    </linearGradient>
+
+    <!-- White wave-breaker disc gradient -->
+    <linearGradient id="disc-white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E9EFF1"/>
+      <stop offset="100%" stop-color="#B8C8CE"/>
+    </linearGradient>
+
+    <!-- Cobalt-blue wave-breaker disc gradient -->
+    <linearGradient id="disc-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2E8FB0"/>
+      <stop offset="52%" stop-color="#146582"/>
+      <stop offset="100%" stop-color="#0B4357"/>
+    </linearGradient>
+
+    <!-- Clip path for the 50m Olympic pool water basin -->
+    <clipPath id="pool-basin-clip">
+      <polygon points="355,340 1245,340 1600,455 1600,824 0,824 0,455"/>
+    </clipPath>
+
+    <!-- Soft Gaussian blur for water caustics and shadow softness -->
+    <filter id="soft-blur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- 1. UPPER ~30%: SUMMER MORNING SKY, WALDBAD FOREST & PAVILION          -->
+  <!-- ===================================================================== -->
+  <g id="layer-sky">
+    <rect x="0" y="0" width="1600" height="350" fill="url(#sky-grad)"/>
+    <rect x="0" y="0" width="1600" height="350" fill="url(#sun-glow)"/>
+    <!-- Subtle high morning cirrus wisps (extremely restrained) -->
+    <path d="M180,82 Q360,64 560,78 Q710,88 860,72" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.32" stroke-linecap="round"/>
+    <path d="M920,104 Q1120,90 1310,102" fill="none" stroke="#FFF9EE" stroke-width="2" stroke-opacity="0.36" stroke-linecap="round"/>
+  </g>
+
+  <!-- Distant hazy pine & deciduous ridge (Rhine plain Waldbad backdrop) -->
+  <g id="layer-far-woodland">
+    <path d="M0,295 L0,185 C45,168 85,172 130,188 C175,152 240,148 295,176 C345,146 410,154 455,182 C515,158 580,162 630,188 C685,162 750,156 805,180 C860,154 930,150 990,178 C1050,148 1120,144 1185,172 C1245,142 1320,136 1385,168 C1450,140 1530,138 1600,162 L1600,295 Z" fill="url(#far-forest-grad)" opacity="0.62"/>
+  </g>
+
+  <!-- Midground dense Walldorf summer woodland canopy -->
+  <g id="layer-mid-woodland">
+    <!-- Deciduous oak/beech massing -->
+    <path d="M0,305 L0,210 C55,190 120,192 175,215 C225,186 300,186 355,214 C415,194 480,198 535,222 C590,195 665,190 725,218 C775,192 845,186 905,212 C960,180 1040,178 1105,208 C1165,174 1245,172 1310,204 C1380,170 1470,166 1545,196 C1568,188 1585,185 1600,188 L1600,305 Z" fill="url(#mid-forest-grad)"/>
+    <!-- Sunlit right-facing canopy rim highlights (07:00 AM warm morning sun) -->
+    <path d="M620,216 C655,194 705,194 732,216 C700,210 658,210 620,216 Z" fill="#468A66" opacity="0.65"/>
+    <path d="M785,206 C825,186 880,186 912,210 C875,202 828,200 785,206 Z" fill="#4E916A" opacity="0.7"/>
+    <path d="M960,198 C1010,176 1072,178 1110,206 C1065,196 1010,192 960,198 Z" fill="#5D9A6E" opacity="0.72"/>
+    <path d="M1155,192 C1210,170 1278,172 1315,202 C1268,192 1210,188 1155,192 Z" fill="#6AA573" opacity="0.72"/>
+    <path d="M1370,186 C1430,164 1500,166 1548,194 C1495,184 1430,180 1370,186 Z" fill="#7AB079" opacity="0.75"/>
+  </g>
+
+  <!-- Signature Tall Scots Pines (Walldorf Kiefern) rising behind the treeline -->
+  <g id="layer-scots-pines">
+    <!-- Left-side framing Scots pines -->
+    <g id="pines-left">
+      <!-- Tall pine 1 (far left) -->
+      <path d="M62,296 C64,230 66,160 63,92" fill="none" stroke="#4D3B32" stroke-width="9" stroke-linecap="round"/>
+      <path d="M65,296 C67,230 69,160 66,92" fill="none" stroke="#85634B" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+      <path d="M63,118 L34,104 M64,138 L94,126 M63,98 L88,88" stroke="#4D3B32" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Flat, layered Scots pine parasol crowns -->
+      <path d="M-10,96 C15,72 58,64 102,74 C128,80 144,96 130,108 C108,118 22,118 -10,96 Z" fill="#1B4B39"/>
+      <path d="M22,74 C52,54 96,52 128,68 C142,76 136,88 118,90 C84,92 48,88 22,74 Z" fill="#246B50"/>
+      <path d="M64,62 C88,54 114,56 128,68 C110,72 86,70 64,62 Z" fill="#4C8E67" opacity="0.7"/>
+      <path d="M4,126 C26,114 66,112 98,122 C112,128 106,138 88,140 C56,142 22,138 4,126 Z" fill="#163F30"/>
+
+      <!-- Tall pine 2 (mid-left) -->
+      <path d="M158,295 C154,235 150,175 156,118" fill="none" stroke="#534036" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M161,295 C157,235 153,175 159,118" fill="none" stroke="#967054" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+      <path d="M155,142 L130,130 M155,156 L182,146" stroke="#534036" stroke-width="3" stroke-linecap="round"/>
+      <path d="M98,124 C120,104 164,98 206,110 C226,116 232,130 212,138 C178,146 124,142 98,124 Z" fill="#1E523F"/>
+      <path d="M126,108 C154,94 190,94 214,108 C200,116 154,116 126,108 Z" fill="#3B7E5C" opacity="0.75"/>
+      <path d="M118,154 C142,144 176,144 198,154 C188,164 134,164 118,154 Z" fill="#174232"/>
+
+      <!-- Slender pine 3 behind pavilion left -->
+      <path d="M236,272 C239,224 242,182 238,144" fill="none" stroke="#57463C" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M196,152 C214,136 250,134 280,144 C292,150 288,162 270,166 C244,170 210,166 196,152 Z" fill="#23644B"/>
+      <path d="M222,140 C246,132 270,134 284,144 C268,148 242,148 222,140 Z" fill="#4B8B65" opacity="0.7"/>
+    </g>
+
+    <!-- Subtle central-right distant pines breaking the horizon cleanly -->
+    <g id="pines-center-right">
+      <path d="M982,270 C980,224 978,180 982,136" fill="none" stroke="#5A483E" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M984,270 C982,224 980,180 984,136" fill="none" stroke="#A67F61" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+      <path d="M936,142 C958,124 996,120 1028,132 C1044,140 1038,152 1018,156 C988,160 952,156 936,142 Z" fill="#22634A"/>
+      <path d="M968,128 C994,120 1020,122 1034,134 C1016,138 990,136 968,128 Z" fill="#639E6E" opacity="0.75"/>
+
+      <path d="M1076,280 C1078,228 1082,174 1076,118" fill="none" stroke="#544238" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M1079,280 C1081,228 1085,174 1079,118" fill="none" stroke="#AE8463" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+      <path d="M1022,126 C1048,104 1094,98 1134,114 C1150,122 1144,136 1122,140 C1086,146 1042,142 1022,126 Z" fill="#1F5B44"/>
+      <path d="M1060,110 C1092,98 1124,102 1142,116 C1120,120 1088,118 1060,110 Z" fill="#70A774" opacity="0.78"/>
+      <path d="M1044,158 C1068,148 1102,148 1124,158 C1112,168 1062,168 1044,158 Z" fill="#1A4B38"/>
+    </g>
+
+    <!-- Right-side hero Scots pines catching warm 07:00 AM sunlight -->
+    <g id="pines-right">
+      <!-- Tall pine right-1 -->
+      <path d="M1268,296 C1264,228 1260,156 1266,88" fill="none" stroke="#4D3A30" stroke-width="8.5" stroke-linecap="round"/>
+      <path d="M1272,296 C1268,228 1264,156 1270,88" fill="none" stroke="#B68A66" stroke-width="2.6" stroke-linecap="round" opacity="0.82"/>
+      <path d="M1265,118 L1234,106 M1266,136 L1298,124" stroke="#4D3A30" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M1198,96 C1226,72 1278,66 1326,80 C1348,88 1344,104 1320,110 C1278,118 1222,114 1198,96 Z" fill="#1B4D3A"/>
+      <path d="M1238,78 C1276,64 1316,68 1338,84 C1312,90 1274,88 1238,78 Z" fill="#79AE78" opacity="0.82"/>
+      <path d="M1214,132 C1242,118 1286,118 1316,130 C1306,142 1238,144 1214,132 Z" fill="#164030"/>
+
+      <!-- Tall pine right-2 (dramatic outer right frame) -->
+      <path d="M1426,302 C1432,226 1436,142 1428,62" fill="none" stroke="#46352C" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M1431,302 C1437,226 1441,142 1433,62" fill="none" stroke="#C2956D" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+      <path d="M1431,96 L1392,84 M1432,126 L1472,114" stroke="#46352C" stroke-width="4" stroke-linecap="round"/>
+      <path d="M1344,72 C1380,44 1446,38 1502,54 C1532,64 1528,84 1496,92 C1446,102 1378,96 1344,72 Z" fill="#184635"/>
+      <path d="M1396,52 C1442,36 1492,42 1518,60 C1488,68 1438,64 1396,52 Z" fill="#82B47A" opacity="0.85"/>
+      <path d="M1370,114 C1404,98 1458,98 1494,112 C1482,126 1398,128 1370,114 Z" fill="#143B2C"/>
+
+      <!-- Far right pine edge -->
+      <path d="M1546,306 C1542,238 1540,174 1548,108" fill="none" stroke="#44332A" stroke-width="9" stroke-linecap="round"/>
+      <path d="M1486,118 C1516,96 1564,92 1612,106 L1612,136 C1568,142 1512,138 1486,118 Z" fill="#1B4D3A"/>
+      <path d="M1522,102 C1556,90 1588,92 1610,104 C1586,110 1550,108 1522,102 Z" fill="#87B87E" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- Minimalist 4a Architekten Waldbad Pavilion nestled quietly in the left-center treeline -->
+  <g id="layer-waldbad-pavilion">
+    <!-- Subtle architectural concrete terrace plinth -->
+    <rect x="266" y="294" width="372" height="10" fill="#DDDAD1"/>
+    <rect x="266" y="302" width="372" height="3" fill="#B9B6AC"/>
+
+    <!-- Warm interior backdrop behind floor-to-ceiling glazing -->
+    <rect x="282" y="248" width="336" height="46" fill="#29464E"/>
+
+    <!-- Floor-to-ceiling glass facade -->
+    <rect x="282" y="248" width="336" height="46" fill="url(#glass-grad)"/>
+
+    <!-- Subtle diagonal morning sky reflections across the glass panes -->
+    <polygon points="315,248 345,248 320,294 290,294" fill="#EAF5F8" opacity="0.22"/>
+    <polygon points="435,248 478,248 452,294 409,294" fill="#FFF7E6" opacity="0.20"/>
+    <polygon points="555,248 585,248 560,294 530,294" fill="#FFF5DF" opacity="0.26"/>
+
+    <!-- Slim dark-anthracite vertical mullions -->
+    <g stroke="#2F3B3F" stroke-width="2">
+      <line x1="282" y1="248" x2="282" y2="294"/>
+      <line x1="338" y1="248" x2="338" y2="294"/>
+      <line x1="394" y1="248" x2="394" y2="294"/>
+      <line x1="450" y1="248" x2="450" y2="294"/>
+      <line x1="506" y1="248" x2="506" y2="294"/>
+      <line x1="562" y1="248" x2="562" y2="294"/>
+      <line x1="618" y1="248" x2="618" y2="294"/>
+    </g>
+
+    <!-- Warm timber soffit under cantilevered roof -->
+    <rect x="256" y="244" width="394" height="5" fill="url(#timber-grad)"/>
+
+    <!-- Low cantilevered pale architectural concrete roof slab -->
+    <rect x="250" y="234" width="406" height="10" fill="#F2F0EA"/>
+    <rect x="250" y="234" width="406" height="2.5" fill="#FFFFFF"/>
+    <rect x="250" y="242" width="406" height="2" fill="#C9C5BB"/>
+
+    <!-- Clean vertical pale concrete side shear-wall on the left -->
+    <rect x="266" y="244" width="16" height="50" fill="#E6E3DA"/>
+    <rect x="266" y="244" width="4" height="50" fill="#CAC6BC"/>
+  </g>
+
+  <!-- Sunlit Liegewiese (summer lawn) & low hedged perimeter behind pool -->
+  <g id="layer-liegewiese">
+    <rect x="0" y="298" width="1600" height="28" fill="url(#lawn-grad)"/>
+    <!-- Soft morning shadow cast by the treeline along the lawn -->
+    <path d="M0,298 L1600,298 L1600,308 C1420,312 1260,306 1080,310 C860,305 640,308 420,312 C240,306 110,310 0,307 Z" fill="#1E523F" opacity="0.28"/>
+    <!-- Low warm-stone perimeter curb separating lawn from pool deck -->
+    <rect x="0" y="324" width="1600" height="5" fill="#E5E1D7"/>
+    <rect x="0" y="329" width="1600" height="2" fill="#C7C2B7"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MIDDLE ~52%: 50m OLYMPIABECKEN & PERSPECTIVE SIDE COPING           -->
+  <!-- ===================================================================== -->
+
+  <!-- Far & Side Pool Perimeter Stone Coping (visible flanking the far pool basin) -->
+  <g id="layer-pool-perimeter">
+    <!-- Far horizontal coping strip (y = 331..340) -->
+    <rect x="0" y="331" width="1600" height="126" fill="url(#side-deck-grad)"/>
+    <!-- Subtle perspective joints on the left & right side decks -->
+    <g stroke="#CFCBC0" stroke-width="1.2" opacity="0.75">
+      <line x1="0" y1="362" x2="320" y2="362"/>
+      <line x1="0" y1="398" x2="220" y2="398"/>
+      <line x1="1280" y1="362" x2="1600" y2="362"/>
+      <line x1="1380" y1="398" x2="1600" y2="398"/>
+    </g>
+    <!-- Crisp inner stainless-steel gutter rim along far and side pool walls -->
+    <polygon points="348,337 1252,337 1600,450 1600,457 1245,340 355,340 0,457 0,450" fill="#B5C1C6"/>
+  </g>
+
+  <!-- 50-Meter Olympic Lap Pool Basin (clipped cleanly in 1-point perspective) -->
+  <g id="layer-pool-basin" clip-path="url(#pool-basin-clip)">
+    <!-- Base turquoise water gradient -->
+    <rect x="0" y="340" width="1600" height="484" fill="url(#pool-water-grad)"/>
+    <rect x="0" y="340" width="1600" height="484" fill="url(#pool-edge-vignette)"/>
+
+    <!-- Far submerged pool wall shadow drop -->
+    <rect x="0" y="340" width="1600" height="22" fill="url(#far-wall-drop)"/>
+
+    <!-- Underwater Pool Tile Grid in Exact 1-Point Perspective (VP = 800, 200) -->
+    <g id="underwater-tile-grid" stroke="#45C8DD" stroke-opacity="0.16" stroke-width="1.2">
+      <!-- Radial perspective longitudinal tile lines -->
+      <line x1="800" y1="200" x2="800" y2="824"/>
+      <line x1="800" y1="200" x2="680" y2="824"/>
+      <line x1="800" y1="200" x2="560" y2="824"/>
+      <line x1="800" y1="200" x2="440" y2="824"/>
+      <line x1="800" y1="200" x2="320" y2="824"/>
+      <line x1="800" y1="200" x2="200" y2="824"/>
+      <line x1="800" y1="200" x2="80" y2="824"/>
+      <line x1="800" y1="200" x2="-40" y2="824"/>
+      <line x1="800" y1="200" x2="-220" y2="824"/>
+      <line x1="800" y1="200" x2="920" y2="824"/>
+      <line x1="800" y1="200" x2="1040" y2="824"/>
+      <line x1="800" y1="200" x2="1160" y2="824"/>
+      <line x1="800" y1="200" x2="1280" y2="824"/>
+      <line x1="800" y1="200" x2="1400" y2="824"/>
+      <line x1="800" y1="200" x2="1520" y2="824"/>
+      <line x1="800" y1="200" x2="1640" y2="824"/>
+      <line x1="800" y1="200" x2="1820" y2="824"/>
+
+      <!-- Horizontal transverse tile lines spaced by real-world perspective meters -->
+      <line x1="0" y1="352" x2="1600" y2="352"/>
+      <line x1="0" y1="366" x2="1600" y2="366"/>
+      <line x1="0" y1="383" x2="1600" y2="383"/>
+      <line x1="0" y1="404" x2="1600" y2="404"/>
+      <line x1="0" y1="429" x2="1600" y2="429"/>
+      <line x1="0" y1="462" x2="1600" y2="462"/>
+      <line x1="0" y1="506" x2="1600" y2="506"/>
+      <line x1="0" y1="569" x2="1600" y2="569"/>
+      <line x1="0" y1="664" x2="1600" y2="664"/>
+      <line x1="0" y1="748" x2="1600" y2="748"/>
+    </g>
+
+    <!-- Dark-Navy Underwater Competition Lane T-Lines (Lanes 3, 4, 5 + subtle outer lanes 2 & 6) -->
+    <g id="underwater-lane-t-lines" fill="#06374A" opacity="0.62">
+      <!-- Lane 4 (Center, x_near = 800, x_far = 800) -->
+      <polygon points="797.5,353 802.5,353 812,748 788,748"/>
+      <!-- Near T crossbar (z = 2m, y = 748) -->
+      <polygon points="712,746 888,746 892,761 708,761"/>
+      <!-- Far T crossbar (z = 48m, y = 353) -->
+      <rect x="780" y="351" width="40" height="3.5"/>
+
+      <!-- Lane 3 (Left, x_near = 320, x_far = 692.3; at y=748: x=378.4; at y=353: x=682.3) -->
+      <polygon points="680,353 685,353 390,748 366,748"/>
+      <!-- Near T crossbar (Lane 3) -->
+      <polygon points="292,746 464,746 456,761 280,761"/>
+      <!-- Far T crossbar (Lane 3) -->
+      <rect x="664" y="351" width="38" height="3.5"/>
+
+      <!-- Lane 5 (Right, x_near = 1280, x_far = 907.7; at y=748: x=1221.6; at y=353: x=917.7) -->
+      <polygon points="915,353 920,353 1234,748 1210,748"/>
+      <!-- Near T crossbar (Lane 5) -->
+      <polygon points="1136,746 1308,746 1320,761 1144,761"/>
+      <!-- Far T crossbar (Lane 5) -->
+      <rect x="898" y="351" width="38" height="3.5"/>
+
+      <!-- Subtle distant flanking Lane 2 & Lane 6 lines (receding toward edges) -->
+      <polygon points="564,353 569,353 -20,748 -44,748" opacity="0.42"/>
+      <polygon points="1031,353 1036,353 1644,748 1620,748" opacity="0.42"/>
+    </g>
+
+    <!-- Soft Diagonal 07:00 AM Morning Light Shafts & Pine Shadows across the Water -->
+    <g id="water-morning-light">
+      <!-- Cool pine canopy shadow reaching from upper-right edge -->
+      <polygon points="1160,340 1600,340 1600,660 980,460" fill="url(#water-pine-shadow)"/>
+      <!-- Three serene diagonal golden-aqua morning sunbeams slicing through the pines -->
+      <polygon points="1140,340 1340,340 820,824 480,824" fill="url(#water-sunbeam)"/>
+      <polygon points="860,340 990,340 420,824 190,824" fill="url(#water-sunbeam)" opacity="0.72"/>
+      <polygon points="1460,340 1600,340 1340,824 1060,824" fill="url(#water-sunbeam)" opacity="0.65"/>
+    </g>
+
+    <!-- Delicate, glassy water-surface reflections & crisp horizontal morning ripples -->
+    <g id="water-ripples" fill="none" stroke-linecap="round">
+      <!-- Fine horizontal morning sheen near far end -->
+      <g stroke="#DCF8FC" stroke-opacity="0.34">
+        <line x1="510" y1="362" x2="660" y2="362" stroke-width="1.2"/>
+        <line x1="870" y1="376" x2="1080" y2="376" stroke-width="1.4"/>
+        <line x1="620" y1="402" x2="770" y2="402" stroke-width="1.5"/>
+        <line x1="940" y1="424" x2="1170" y2="424" stroke-width="1.6"/>
+        <line x1="410" y1="458" x2="585" y2="458" stroke-width="1.6"/>
+      </g>
+      <!-- Mid-pool sunlit caustic shimmer ribbons (very restrained) -->
+      <g stroke="#E9FBFE" stroke-opacity="0.28">
+        <path d="M680,504 Q745,498 815,505 T930,502" stroke-width="2"/>
+        <path d="M470,548 Q540,542 615,549 T740,546" stroke-width="2.2"/>
+        <path d="M1060,564 Q1135,558 1220,566 T1340,562" stroke-width="2"/>
+        <path d="M610,618 Q695,610 780,620 T925,615" stroke-width="2.4"/>
+        <path d="M290,668 Q370,661 450,670" stroke-width="2.2"/>
+        <path d="M1110,692 Q1210,683 1315,694" stroke-width="2.4"/>
+        <path d="M645,738 Q740,730 845,740" stroke-width="2.6"/>
+        <path d="M140,776 Q245,768 345,778" stroke-width="2.4"/>
+        <path d="M1185,786 Q1295,777 1410,788" stroke-width="2.6"/>
+      </g>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- TWO CRISP FLOATING COMPETITION LANE ROPES (DIVIDING LANES 3 | 4 | 5) -->
+    <!-- =================================================================== -->
+    <!-- Left Rope: (746.15, 340) -> (560, 824)  |  Right Rope: (853.85, 340) -> (1040, 824) -->
+    <g id="lane-ropes">
+      <!-- Subtle dark-teal water reflections beneath both ropes -->
+      <line x1="744" y1="340" x2="552" y2="824" stroke="#05394A" stroke-width="14" stroke-opacity="0.28" filter="url(#soft-blur)"/>
+      <line x1="851" y1="340" x2="1032" y2="824" stroke="#05394A" stroke-width="14" stroke-opacity="0.28" filter="url(#soft-blur)"/>
+
+      <!-- Taut stainless cable cores -->
+      <line x1="746.15" y1="340" x2="560" y2="824" stroke="#0C4A5E" stroke-width="3"/>
+      <line x1="853.85" y1="340" x2="1040" y2="824" stroke="#0C4A5E" stroke-width="3"/>
+
+      <!-- FAR 5m BUOY-ORANGE END MARKERS (z = 45..50m, y = 340..352) -->
+      <line x1="746.15" y1="340" x2="741.6" y2="351.8" stroke="#E86A33" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="853.85" y1="340" x2="858.4" y2="351.8" stroke="#E86A33" stroke-width="5.5" stroke-linecap="round"/>
+
+      <!-- MID-POOL ALTERNATING WHITE & COBALT-BLUE WAVE-BREAKER DISCS (z = 5..45m, y = 352..664) -->
+      <!-- Left Rope (between Lane 3 & Lane 4) -->
+      <g id="rope-left-mid">
+        <!-- Far alternating segments (z = 25..45m) -->
+        <line x1="741.6" y1="351.8" x2="736.2" y2="365.7" stroke="#F4F7F8" stroke-width="6.2" stroke-linecap="round"/>
+        <line x1="736.2" y1="365.7" x2="729.8" y2="382.5" stroke="#166987" stroke-width="7" stroke-linecap="round"/>
+        <line x1="729.8" y1="382.5" x2="723.6" y2="398.5" stroke="#F4F7F8" stroke-width="7.8" stroke-linecap="round"/>
+        <line x1="723.6" y1="398.5" x2="718.2" y2="412.5" stroke="#166987" stroke-width="8.4" stroke-linecap="round"/>
+        <line x1="718.2" y1="412.5" x2="712.0" y2="428.7" stroke="#F4F7F8" stroke-width="9" stroke-linecap="round"/>
+        <!-- 25m subtle buoy-orange mid-pool marker -->
+        <ellipse cx="712.0" cy="428.7" rx="6.2" ry="3.8" transform="rotate(-21 712 428.7)" fill="url(#buoy-orange)"/>
+
+        <!-- Individual sculpted wave-breaker discs (z = 5..25m, growing smoothly in perspective) -->
+        <ellipse cx="706.0" cy="444.2" rx="6.8" ry="4.4" transform="rotate(-21 706 444.2)" fill="url(#disc-blue)"/>
+        <ellipse cx="699.2" cy="461.9" rx="7.4" ry="4.8" transform="rotate(-21 699.2 461.9)" fill="url(#disc-white)"/>
+        <ellipse cx="691.4" cy="482.3" rx="8.0" ry="5.3" transform="rotate(-21 691.4 482.3)" fill="url(#disc-blue)"/>
+        <!-- 15m mark -->
+        <ellipse cx="682.2" cy="506.3" rx="8.8" ry="5.8" transform="rotate(-21 682.2 506.3)" fill="url(#buoy-orange)"/>
+        <ellipse cx="673.6" cy="528.6" rx="9.4" ry="6.2" transform="rotate(-21 673.6 528.6)" fill="url(#disc-white)"/>
+        <ellipse cx="666.3" cy="547.6" rx="10.0" ry="6.6" transform="rotate(-21 666.3 547.6)" fill="url(#disc-blue)"/>
+        <ellipse cx="658.1" cy="568.9" rx="10.6" ry="7.0" transform="rotate(-21 658.1 568.9)" fill="url(#disc-white)"/>
+        <ellipse cx="652.0" cy="584.7" rx="11.1" ry="7.4" transform="rotate(-21 652 584.7)" fill="url(#disc-blue)"/>
+        <ellipse cx="645.4" cy="601.8" rx="11.6" ry="7.8" transform="rotate(-21 645.4 601.8)" fill="url(#disc-white)"/>
+        <ellipse cx="638.2" cy="620.5" rx="12.2" ry="8.2" transform="rotate(-21 638.2 620.5)" fill="url(#disc-blue)"/>
+        <ellipse cx="630.3" cy="641.0" rx="12.8" ry="8.6" transform="rotate(-21 630.3 641)" fill="url(#disc-white)"/>
+      </g>
+
+      <!-- NEAR 5m BUOY-ORANGE END MARKERS — Left Rope (z = 0..5m, y = 664..824) -->
+      <g id="rope-left-5m-orange">
+        <ellipse cx="621.6" cy="663.7" rx="13.5" ry="9.1" transform="rotate(-21 621.6 663.7)" fill="url(#buoy-orange)"/>
+        <ellipse cx="616.9" cy="675.9" rx="13.9" ry="9.4" transform="rotate(-21 616.9 675.9)" fill="url(#buoy-orange)"/>
+        <ellipse cx="612.0" cy="688.8" rx="14.3" ry="9.7" transform="rotate(-21 612 688.8)" fill="url(#buoy-orange)"/>
+        <ellipse cx="606.7" cy="702.4" rx="14.7" ry="10.0" transform="rotate(-21 606.7 702.4)" fill="url(#buoy-orange)"/>
+        <ellipse cx="601.2" cy="716.8" rx="15.2" ry="10.3" transform="rotate(-21 601.2 716.8)" fill="url(#buoy-orange)"/>
+        <ellipse cx="595.3" cy="732.0" rx="15.6" ry="10.6" transform="rotate(-21 595.3 732)" fill="url(#buoy-orange)"/>
+        <ellipse cx="589.1" cy="748.2" rx="16.1" ry="11.0" transform="rotate(-21 589.1 748.2)" fill="url(#buoy-orange)"/>
+        <ellipse cx="582.5" cy="765.4" rx="16.6" ry="11.4" transform="rotate(-21 582.5 765.4)" fill="url(#buoy-orange)"/>
+        <ellipse cx="575.5" cy="783.6" rx="17.2" ry="11.8" transform="rotate(-21 575.5 783.6)" fill="url(#buoy-orange)"/>
+        <ellipse cx="568.0" cy="803.1" rx="17.8" ry="12.2" transform="rotate(-21 568 803.1)" fill="url(#buoy-orange)"/>
+        <ellipse cx="560.5" cy="822.5" rx="18.3" ry="12.6" transform="rotate(-21 560.5 822.5)" fill="url(#buoy-orange)"/>
+      </g>
+
+      <!-- Right Rope (between Lane 4 & Lane 5) -->
+      <g id="rope-right-mid">
+        <!-- Far alternating segments (z = 25..45m) -->
+        <line x1="858.4" y1="351.8" x2="863.8" y2="365.7" stroke="#F4F7F8" stroke-width="6.2" stroke-linecap="round"/>
+        <line x1="863.8" y1="365.7" x2="870.2" y2="382.5" stroke="#166987" stroke-width="7" stroke-linecap="round"/>
+        <line x1="870.2" y1="382.5" x2="876.4" y2="398.5" stroke="#F4F7F8" stroke-width="7.8" stroke-linecap="round"/>
+        <line x1="876.4" y1="398.5" x2="881.8" y2="412.5" stroke="#166987" stroke-width="8.4" stroke-linecap="round"/>
+        <line x1="881.8" y1="412.5" x2="888.0" y2="428.7" stroke="#F4F7F8" stroke-width="9" stroke-linecap="round"/>
+        <!-- 25m subtle buoy-orange mid-pool marker -->
+        <ellipse cx="888.0" cy="428.7" rx="6.2" ry="3.8" transform="rotate(21 888 428.7)" fill="url(#buoy-orange)"/>
+
+        <!-- Individual sculpted wave-breaker discs (z = 5..25m) -->
+        <ellipse cx="894.0" cy="444.2" rx="6.8" ry="4.4" transform="rotate(21 894 444.2)" fill="url(#disc-blue)"/>
+        <ellipse cx="900.8" cy="461.9" rx="7.4" ry="4.8" transform="rotate(21 900.8 461.9)" fill="url(#disc-white)"/>
+        <ellipse cx="908.6" cy="482.3" rx="8.0" ry="5.3" transform="rotate(21 908.6 482.3)" fill="url(#disc-blue)"/>
+        <!-- 15m mark -->
+        <ellipse cx="917.8" cy="506.3" rx="8.8" ry="5.8" transform="rotate(21 917.8 506.3)" fill="url(#buoy-orange)"/>
+        <ellipse cx="926.4" cy="528.6" rx="9.4" ry="6.2" transform="rotate(21 926.4 528.6)" fill="url(#disc-white)"/>
+        <ellipse cx="933.7" cy="547.6" rx="10.0" ry="6.6" transform="rotate(21 933.7 547.6)" fill="url(#disc-blue)"/>
+        <ellipse cx="941.9" cy="568.9" rx="10.6" ry="7.0" transform="rotate(21 941.9 568.9)" fill="url(#disc-white)"/>
+        <ellipse cx="948.0" cy="584.7" rx="11.1" ry="7.4" transform="rotate(21 948 584.7)" fill="url(#disc-blue)"/>
+        <ellipse cx="954.6" cy="601.8" rx="11.6" ry="7.8" transform="rotate(21 954.6 601.8)" fill="url(#disc-white)"/>
+        <ellipse cx="961.8" cy="620.5" rx="12.2" ry="8.2" transform="rotate(21 961.8 620.5)" fill="url(#disc-blue)"/>
+        <ellipse cx="969.7" cy="641.0" rx="12.8" ry="8.6" transform="rotate(21 969.7 641)" fill="url(#disc-white)"/>
+      </g>
+
+      <!-- NEAR 5m BUOY-ORANGE END MARKERS — Right Rope (z = 0..5m, y = 664..824) -->
+      <g id="rope-right-5m-orange">
+        <ellipse cx="978.4" cy="663.7" rx="13.5" ry="9.1" transform="rotate(21 978.4 663.7)" fill="url(#buoy-orange)"/>
+        <ellipse cx="983.1" cy="675.9" rx="13.9" ry="9.4" transform="rotate(21 983.1 675.9)" fill="url(#buoy-orange)"/>
+        <ellipse cx="988.0" cy="688.8" rx="14.3" ry="9.7" transform="rotate(21 988 688.8)" fill="url(#buoy-orange)"/>
+        <ellipse cx="993.3" cy="702.4" rx="14.7" ry="10.0" transform="rotate(21 993.3 702.4)" fill="url(#buoy-orange)"/>
+        <ellipse cx="998.8" cy="716.8" rx="15.2" ry="10.3" transform="rotate(21 998.8 716.8)" fill="url(#buoy-orange)"/>
+        <ellipse cx="1004.7" cy="732.0" rx="15.6" ry="10.6" transform="rotate(21 1004.7 732)" fill="url(#buoy-orange)"/>
+        <ellipse cx="1010.9" cy="748.2" rx="16.1" ry="11.0" transform="rotate(21 1010.9 748.2)" fill="url(#buoy-orange)"/>
+        <ellipse cx="1017.5" cy="765.4" rx="16.6" ry="11.4" transform="rotate(21 1017.5 765.4)" fill="url(#buoy-orange)"/>
+        <ellipse cx="1024.5" cy="783.6" rx="17.2" ry="11.8" transform="rotate(21 1024.5 783.6)" fill="url(#buoy-orange)"/>
+        <ellipse cx="1032.0" cy="803.1" rx="17.8" ry="12.2" transform="rotate(21 1032 803.1)" fill="url(#buoy-orange)"/>
+        <ellipse cx="1039.5" cy="822.5" rx="18.3" ry="12.6" transform="rotate(21 1039.5 822.5)" fill="url(#buoy-orange)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- 3. FOREGROUND (~BOTTOM 18%): DECK, GUTTER & STARTING BLOCKS 3, 4, 5   -->
+  <!-- ===================================================================== -->
+  <g id="layer-foreground-deck">
+    <!-- Crisp pool water lip / stainless-steel overflow gutter (y = 824..842) -->
+    <rect x="0" y="824" width="1600" height="18" fill="url(#gutter-grad)"/>
+    <!-- Subtle dark drainage channels along the stainless gutter -->
+    <line x1="0" y1="829" x2="1600" y2="829" stroke="#62737A" stroke-width="1.4" opacity="0.6"/>
+    <line x1="0" y1="834" x2="1600" y2="834" stroke="#62737A" stroke-width="1.4" opacity="0.6"/>
+    <line x1="0" y1="839" x2="1600" y2="839" stroke="#54656C" stroke-width="1.5" opacity="0.7"/>
+    <!-- Highlight edge where deck meets gutter -->
+    <line x1="0" y1="842" x2="1600" y2="842" stroke="#FFFFFF" stroke-width="1.8" opacity="0.9"/>
+
+    <!-- Warm limestone-tinted architectural concrete pool deck (y = 842..1000) -->
+    <rect x="0" y="842" width="1600" height="158" fill="url(#deck-grad)"/>
+
+    <!-- Perspective expansion joints radiating cleanly from VP (800, 200) -->
+    <g stroke="#D5D0C5" stroke-width="1.5" opacity="0.85">
+      <line x1="560" y1="842" x2="500" y2="1000"/>
+      <line x1="1040" y1="842" x2="1100" y2="1000"/>
+      <line x1="80" y1="842" x2="-102" y2="1000"/>
+      <line x1="1520" y1="842" x2="1702" y2="1000"/>
+      <!-- Transverse architectural slab joint -->
+      <line x1="0" y1="924" x2="1600" y2="924"/>
+    </g>
+
+    <!-- Long, soft 07:00 AM cast shadows from starting blocks (sun low on upper-right -> shadows stretch lower-left) -->
+    <g id="starting-block-shadows">
+      <!-- Shadow for Block 3 -->
+      <polygon points="274,904 374,904 202,994 82,980" fill="url(#block-shadow-grad)"/>
+      <!-- Shadow for Block 4 -->
+      <polygon points="750,904 850,904 678,994 558,980" fill="url(#block-shadow-grad)"/>
+      <!-- Shadow for Block 5 -->
+      <polygon points="1226,904 1326,904 1154,994 1034,980" fill="url(#block-shadow-grad)"/>
+    </g>
+
+    <!-- STARTING BLOCK 3 (Left, centered at x = 320, slight perspective right-side reveal) -->
+    <g id="starting-block-3">
+      <!-- Stainless base plate anchored to deck -->
+      <polygon points="276,902 368,902 376,912 268,912" fill="#9AA6AC"/>
+      <!-- Pedestal body (angled slightly right toward VP) -->
+      <polygon points="282,902 360,902 356,842 292,842" fill="url(#block-front-grad)"/>
+      <!-- Right-facing sunlit side bevel -->
+      <polygon points="360,902 372,894 366,838 356,842" fill="#F4F4F0"/>
+      <!-- Subtle stainless grab bar -->
+      <path d="M294,858 L352,858" stroke="#85949B" stroke-width="3" stroke-linecap="round"/>
+      <!-- Angled competition platform top -->
+      <polygon points="270,830 374,830 384,845 264,845" fill="url(#block-top-grad)"/>
+      <!-- Adjustable track-start rear kickplate wedge -->
+      <polygon points="288,836 356,836 350,824 294,824" fill="#3B4B54"/>
+      <polygon points="294,824 350,824 348,828 296,828" fill="#63747E"/>
+      <!-- Platform front fascia lip -->
+      <polygon points="264,845 384,845 384,852 264,852" fill="#DCE0DC"/>
+      <!-- Crisp Lane Numeral "3" -->
+      <text x="322" y="889" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-weight="700" font-size="30" fill="#1F323B" letter-spacing="-0.5">3</text>
+    </g>
+
+    <!-- STARTING BLOCK 4 (Center, centered at x = 800, clean symmetrical frontal elevation) -->
+    <g id="starting-block-4">
+      <!-- Stainless base plate -->
+      <polygon points="752,902 848,902 854,912 746,912" fill="#9AA6AC"/>
+      <!-- Pedestal body -->
+      <polygon points="760,902 840,902 834,842 766,842" fill="url(#block-front-grad)"/>
+      <!-- Subtle left shading for 07:00 AM directional light from right -->
+      <polygon points="760,902 770,902 773,842 766,842" fill="#D5D9D5" opacity="0.65"/>
+      <!-- Stainless grab bar -->
+      <path d="M770,858 L830,858" stroke="#85949B" stroke-width="3" stroke-linecap="round"/>
+      <!-- Angled competition platform top -->
+      <polygon points="748,830 852,830 860,845 740,845" fill="url(#block-top-grad)"/>
+      <!-- Adjustable track-start rear kickplate wedge -->
+      <polygon points="766,836 834,836 828,824 772,824" fill="#3B4B54"/>
+      <polygon points="772,824 828,824 826,828 774,828" fill="#63747E"/>
+      <!-- Platform front fascia lip -->
+      <polygon points="740,845 860,845 860,852 740,852" fill="#E3E6E2"/>
+      <!-- Crisp Lane Numeral "4" -->
+      <text x="800" y="889" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-weight="700" font-size="30" fill="#1F323B" letter-spacing="-0.5">4</text>
+    </g>
+
+    <!-- STARTING BLOCK 5 (Right, centered at x = 1280, slight perspective left-side shaded reveal) -->
+    <g id="starting-block-5">
+      <!-- Stainless base plate -->
+      <polygon points="1232,902 1324,902 1332,912 1224,912" fill="#9AA6AC"/>
+      <!-- Left-facing shaded side bevel -->
+      <polygon points="1240,902 1228,894 1234,838 1244,842" fill="url(#block-shade-grad)"/>
+      <!-- Pedestal body -->
+      <polygon points="1240,902 1318,902 1308,842 1244,842" fill="url(#block-front-grad)"/>
+      <!-- Stainless grab bar -->
+      <path d="M1248,858 L1306,858" stroke="#85949B" stroke-width="3" stroke-linecap="round"/>
+      <!-- Angled competition platform top -->
+      <polygon points="1226,830 1330,830 1336,845 1216,845" fill="url(#block-top-grad)"/>
+      <!-- Adjustable track-start rear kickplate wedge -->
+      <polygon points="1244,836 1312,836 1306,824 1250,824" fill="#3B4B54"/>
+      <polygon points="1250,824 1306,824 1304,828 1252,828" fill="#63747E"/>
+      <!-- Platform front fascia lip -->
+      <polygon points="1216,845 1336,845 1336,852 1216,852" fill="#E3E6E2"/>
+      <!-- Crisp Lane Numeral "5" -->
+      <text x="1278" y="889" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-weight="700" font-size="30" fill="#1F323B" letter-spacing="-0.5">5</text>
+    </g>
+  </g>
 </svg>
